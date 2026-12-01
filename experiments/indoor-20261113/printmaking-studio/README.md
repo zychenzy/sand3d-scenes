@@ -1,30 +1,30 @@
-# Intaglio printmaking studio
+# Copperplate Atelier / 版画工坊
 
-Cutaway single-printer etching shop. A floor-model roller press sits in the middle with the bed running east-west and the spoked wheel on the near side. East of it, across a clear aisle, is a glass inking slab. Paper soaking, flat files, and portfolios stay on the back wall. Two drying racks face the open front. The wash alcove and a lidded ferric cart are on the east wall, off the paper path.
+Intaglio shop cutaway: etching press with a star wheel, standing inking slab, seated paper table, flat files, a paper soak sink, a separate ink sink, ferric hood, hot plate, drying lines, and a drying rack. Clean paper stays on the west. Ink and acid stay on the east. They meet at the bed.
 
-Toon-hard is the default. `U` switches to unlit (`MeshBasicMaterial`).
+Toon-hard Three.js (`MeshToonMaterial`, uneven 4-step gradient, one hard key shadow) with a real unlit mode (`MeshBasicMaterial`). Vendor and catalog GLBs are symlinks into this folder. Nothing outside `experiments/indoor-20261113/printmaking-studio/` is modified.
 
-## Open
+## Launch
 
-Shared GLBs and the vendored renderer live elsewhere in the repo. Start the server at the **repository root**.
+Serve from the **repository root** so the symlinks resolve inside the server tree:
 
 ```bash
-python3 -m http.server 8873 --bind 127.0.0.1
+python3 -m http.server 8793 --bind 127.0.0.1
 ```
 
-- http://127.0.0.1:8873/experiments/indoor-20261113/printmaking-studio/
+Open http://127.0.0.1:8793/experiments/indoor-20261113/printmaking-studio/
+
 - `T` toon · `U` unlit
 - `?mode=unlit`
-- `?cam=corner` — wash alcove, ferric cart, inking slab
-- `?cam=close` — press bed, plate, blankets, wheel
-- `?hud=0` or `?shot=1` hides the overlay
+- `?cam=corner` · `?cam=close`
+- `?shot=1` hides the HUD for stills
 
-## Check
+## Test
 
 ```bash
 node --test experiments/indoor-20261113/printmaking-studio/tests/layout.test.mjs
 ```
 
-Screenshots: `shots/toon_default.png`, `shots/toon_corner.png`, `shots/toon_close.png`, `shots/unlit_default.png`.
+## Gaps
 
-Credits: `ATTRIBUTIONS.md`. Gaps: `refs/GAP.md`. Links: `refs/SOURCES.md`. What was actually checked: `QA.md`.
+See `refs/GAP.md`. The press, flat files, sinks, hood, and drying gear are procedural. Catalog furniture is reused, not re-baked.
