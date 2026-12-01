@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "title": "Padel court",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 13.2,
+      "depth": 18.8,
+      "height": 5.8
+    },
+    "notes": [
+      "Indoor padel club: a vivid blue artificial-turf court sits inside a panoramic tempered-glass and black welded-mesh cage.",
+      "Slim dark metal frames divide the glass back and corner walls. Side cages are black welded mesh, with a wide mid-court player door on the walkway side.",
+      "Crisp white court lines, a center net and posts, two side player benches with padel rackets and ball tubes, an overhead LED floodlight truss, and a high-contrast scoreboard sign."
+    ]
+  },
+  "anchors": {
+    "court": {
+      "x": -1.15,
+      "z": 0,
+      "w": 8.4,
+      "d": 16.0
+    },
+    "net": {
+      "x": -1.15,
+      "z": 0,
+      "w": 8.4,
+      "h": 0.88
+    },
+    "benchA": {
+      "x": 4.55,
+      "z": -2.15
+    },
+    "benchB": {
+      "x": 4.55,
+      "z": 2.15
+    },
+    "scoreboard": {
+      "x": 4.85,
+      "y": 2.55,
+      "z": 0
+    }
+  },
+  "assets": {},
+  "instances": [],
+  "shell": {
+    "floorColor": "#8a8e92",
+    "wallColor": "#e8e6de",
+    "brickColor": "#4a5560",
+    "woodColor": "#2a2e32",
+    "beamColor": "#2a2e32",
+    "ceilingColor": "#d8dce0",
+    "soffitColor": "#cfd4d8",
+    "foundColor": "#2a3036",
+    "wallOuter": "#3a4248",
+    "outsideColor": "#3a444c",
+    "clearColor": "#4a5a68",
+    "fogColor": "#c8d0d6",
+    "fogNear": 30,
+    "fogFar": 75,
+    "corniceColor": "#3a4046"
+  },
+  "camera": {
+    "fov": 44,
+    "position": [
+      2.15,
+      2.55,
+      5.65
+    ],
+    "target": [
+      -1.35,
+      1.05,
+      -3.4
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "position": [
+        2.15,
+        2.55,
+        5.65
+      ],
+      "target": [
+        -1.35,
+        1.05,
+        -3.4
+      ],
+      "fov": 44
+    },
+    "corner": {
+      "position": [
+        5.25,
+        2.45,
+        -7.65
+      ],
+      "target": [
+        -1.0,
+        1.15,
+        0.6
+      ],
+      "fov": 44
+    },
+    "close": {
+      "position": [
+        5.25,
+        1.32,
+        0.15
+      ],
+      "target": [
+        4.55,
+        0.7,
+        -2.15
+      ],
+      "fov": 34
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775592,
+      "ground": 6187370,
+      "intensity": 0.82
+    },
+    "key": {
+      "color": 16776170,
+      "intensity": 1.15,
+      "position": [
+        6,
+        14,
+        5
+      ]
+    },
+    "fill": {
+      "color": 12636480,
+      "intensity": 0.55,
+      "position": [
+        -7,
+        8,
+        -4
+      ]
+    },
+    "points": [
+      {
+        "color": 16777215,
+        "intensity": 0.5,
+        "position": [
+          -1.15,
+          5.15,
+          -4.2
+        ],
+        "distance": 10,
+        "decay": 2
+      },
+      {
+        "color": 16777215,
+        "intensity": 0.5,
+        "position": [
+          -1.15,
+          5.15,
+          0
+        ],
+        "distance": 10,
+        "decay": 2
+      },
+      {
+        "color": 16777215,
+        "intensity": 0.5,
+        "position": [
+          -1.15,
+          5.15,
+          4.2
+        ],
+        "distance": 10,
+        "decay": 2
+      }
+    ]
+  },
+  "acceptance": {
+    "shots": [
+      "toon default",
+      "toon corner",
+      "toon close",
+      "unlit default"
+    ],
+    "must_read": [
+      "A padel court in a glass and mesh cage on vivid blue turf with white lines and a center net.",
+      "Side benches hold padel rackets and ball tubes. An LED truss hangs over the court. The scoreboard is legible."
+    ]
+  }
+}

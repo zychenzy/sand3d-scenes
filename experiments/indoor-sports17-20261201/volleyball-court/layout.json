@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "title": "Volleyball court",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 13.6,
+      "depth": 20.2,
+      "height": 7.4
+    },
+    "notes": [
+      "Indoor volleyball hall: a polished maple hardwood floor with painted boundary and 3 m attack lines.",
+      "A tall volleyball net with red/white striped antennas and padded posts, an elevated referee stand, and a scorer's table with a flip scoreboard.",
+      "A rolling ball cart with multi-panel volleyballs, team benches, and a high ceiling steel truss with gym lights."
+    ]
+  },
+  "anchors": {
+    "court": {
+      "x": -0.35,
+      "z": 0,
+      "w": 8.6,
+      "d": 16.8
+    },
+    "net": {
+      "x": -0.35,
+      "z": 0,
+      "w": 8.6,
+      "h": 2.24
+    },
+    "referee": {
+      "x": 4.55,
+      "z": 0.15
+    },
+    "scorer": {
+      "x": 5.15,
+      "z": 2.35
+    },
+    "benchA": {
+      "x": 5.15,
+      "z": -4.4
+    },
+    "benchB": {
+      "x": 5.15,
+      "z": 5.2
+    }
+  },
+  "assets": {},
+  "instances": [],
+  "shell": {
+    "floorColor": "#c4a06a",
+    "wallColor": "#efe8dc",
+    "brickColor": "#6a5040",
+    "woodColor": "#5a3c28",
+    "beamColor": "#3a3e44",
+    "ceilingColor": "#e4e0d8",
+    "soffitColor": "#ddd8d0",
+    "foundColor": "#3a322c",
+    "wallOuter": "#5a4a40",
+    "outsideColor": "#4a4038",
+    "clearColor": "#5a5048",
+    "fogColor": "#d4c8b8",
+    "fogNear": 32,
+    "fogFar": 80,
+    "corniceColor": "#4a4038"
+  },
+  "camera": {
+    "fov": 44,
+    "position": [
+      5.85,
+      3.85,
+      8.55
+    ],
+    "target": [
+      -0.2,
+      1.55,
+      -1.0
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "position": [
+        5.85,
+        3.85,
+        8.55
+      ],
+      "target": [
+        -0.2,
+        1.55,
+        -1.0
+      ],
+      "fov": 44
+    },
+    "corner": {
+      "position": [
+        -5.65,
+        2.85,
+        -8.15
+      ],
+      "target": [
+        0.6,
+        1.35,
+        1.2
+      ],
+      "fov": 44
+    },
+    "close": {
+      "position": [
+        3.85,
+        1.55,
+        1.35
+      ],
+      "target": [
+        5.05,
+        1.15,
+        2.25
+      ],
+      "fov": 36
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775598,
+      "ground": 7354506,
+      "intensity": 0.78
+    },
+    "key": {
+      "color": 16776180,
+      "intensity": 1.12,
+      "position": [
+        7,
+        16,
+        6
+      ]
+    },
+    "fill": {
+      "color": 12632256,
+      "intensity": 0.5,
+      "position": [
+        -8,
+        9,
+        -5
+      ]
+    },
+    "points": [
+      {
+        "color": 16777200,
+        "intensity": 0.45,
+        "position": [
+          -0.35,
+          6.6,
+          -4.2
+        ],
+        "distance": 12,
+        "decay": 2
+      },
+      {
+        "color": 16777200,
+        "intensity": 0.45,
+        "position": [
+          -0.35,
+          6.6,
+          0
+        ],
+        "distance": 12,
+        "decay": 2
+      },
+      {
+        "color": 16777200,
+        "intensity": 0.45,
+        "position": [
+          -0.35,
+          6.6,
+          4.2
+        ],
+        "distance": 12,
+        "decay": 2
+      }
+    ]
+  },
+  "acceptance": {
+    "shots": [
+      "toon default",
+      "toon corner",
+      "toon close",
+      "unlit default"
+    ],
+    "must_read": [
+      "A maple volleyball court with a tall net, red/white antennas, padded posts, and an elevated referee stand.",
+      "The scorer's flip scoreboard, ball cart, and team benches stay readable."
+    ]
+  }
+}

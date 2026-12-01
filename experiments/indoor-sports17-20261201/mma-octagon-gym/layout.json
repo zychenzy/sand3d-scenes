@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "title": "MMA Octagon Gym",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 13.0,
+      "depth": 11.0,
+      "height": 4.35
+    },
+    "notes": [
+      "Indoor MMA training hall centered on a raised octagon cage: eight black chain-link fence panels, red/blue/black padded corner posts, and a canvas mat with a painted center octagon ring.",
+      "A steel beam along the +X wall hangs a row of heavy punching bags. Perimeter walls are vinyl-padded. A digital ROUND timer sits on the back wall. A glove and shin-guard rack stands along the front-left.",
+      "Waiting benches on the +Z side face the cage (rotation near 0, default bench faces -Z)."
+    ]
+  },
+  "anchors": {
+    "cage": {
+      "x": 0.0,
+      "z": -0.35,
+      "r": 3.05,
+      "platformH": 0.5,
+      "fenceH": 1.72
+    },
+    "bagBeam": {
+      "x": 5.35,
+      "z0": -3.15,
+      "z1": 2.35,
+      "y": 3.55
+    },
+    "timer": {
+      "x": 0.0,
+      "y": 2.72,
+      "z": -5.38
+    },
+    "gloveRack": {
+      "x": -4.05,
+      "z": 5.05
+    }
+  },
+  "assets": {
+    "museum_bench": {
+      "glb": "assets/museum_bench__0025f9484fc6.glb",
+      "targetHeight": 0.48,
+      "tint": "#3a2a24"
+    }
+  },
+  "instances": [
+    {
+      "id": "bench_wait_1",
+      "kind": "museum_bench",
+      "position": [
+        -2.35,
+        0,
+        4.55
+      ],
+      "rotationY": 0.04
+    },
+    {
+      "id": "bench_wait_2",
+      "kind": "museum_bench",
+      "position": [
+        2.35,
+        0,
+        4.55
+      ],
+      "rotationY": -0.05
+    }
+  ],
+  "camera": {
+    "fov": 46,
+    "position": [
+      3.2,
+      2.55,
+      4.52
+    ],
+    "target": [
+      0.2,
+      1.22,
+      -0.55
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "fov": 46,
+      "position": [
+        3.2,
+        2.55,
+        4.52
+      ],
+      "target": [
+        0.2,
+        1.22,
+        -0.55
+      ]
+    },
+    "corner": {
+      "fov": 44,
+      "position": [
+        -4.85,
+        2.22,
+        4.35
+      ],
+      "target": [
+        0.7,
+        1.15,
+        -0.7
+      ]
+    },
+    "close": {
+      "fov": 40,
+      "position": [
+        0.22,
+        1.5,
+        3.55
+      ],
+      "target": [
+        0.0,
+        1.15,
+        -0.15
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": "#fff2e0",
+      "ground": "#3a342c",
+      "intensity": 0.62
+    },
+    "key": {
+      "color": "#fff4e8",
+      "intensity": 1.08,
+      "position": [
+        4.5,
+        12.5,
+        6.5
+      ]
+    },
+    "fill": {
+      "color": "#b8c4d4",
+      "intensity": 0.36,
+      "position": [
+        -6,
+        6.5,
+        4
+      ]
+    },
+    "points": [
+      {
+        "color": "#ffe0b0",
+        "intensity": 0.7,
+        "position": [
+          0,
+          3.35,
+          -0.35
+        ],
+        "distance": 6.5,
+        "decay": 2
+      },
+      {
+        "color": "#ffe0b0",
+        "intensity": 0.4,
+        "position": [
+          5.0,
+          3.1,
+          -0.4
+        ],
+        "distance": 5.0,
+        "decay": 2
+      },
+      {
+        "color": "#ffd8a0",
+        "intensity": 0.35,
+        "position": [
+          -3.2,
+          3.15,
+          2.4
+        ],
+        "distance": 5.0,
+        "decay": 2
+      },
+      {
+        "color": "#ffe8c0",
+        "intensity": 0.32,
+        "position": [
+          0.0,
+          3.2,
+          -4.2
+        ],
+        "distance": 4.5,
+        "decay": 2
+      }
+    ]
+  },
+  "shell": {
+    "floorColor": "#2a2a2c",
+    "wallColor": "#d8cfc4",
+    "brickColor": "#4a322c",
+    "woodColor": "#3a2a22",
+    "beamColor": "#2a2a2e",
+    "ceilingColor": "#e6dfd4",
+    "soffitColor": "#ece6dc",
+    "foundColor": "#2a2220",
+    "wallOuter": "#3a2a26",
+    "outsideColor": "#3a342c",
+    "clearColor": "#1c1816",
+    "fogColor": "#c8b8a8",
+    "fogNear": 24,
+    "fogFar": 52
+  }
+}

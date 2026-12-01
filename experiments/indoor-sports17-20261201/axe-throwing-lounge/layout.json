@@ -1,0 +1,206 @@
+{
+  "meta": {
+    "title": "Axe Throwing Lounge",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 12.0,
+      "depth": 10.4,
+      "height": 3.85
+    },
+    "notes": [
+      "Warm timber and industrial axe-throwing lounge with three chain-link divided throwing lanes.",
+      "Each lane ends in a large end-grain wooden bullseye with crisp red, blue, and black painted rings and clutch dots. Wall axe racks hold wooden-handled hatchets. Chalkboard scoreboards sit at each lane. Heavy timber benches and warm cage pendants complete the lounge."
+    ]
+  },
+  "anchors": {
+    "lanes": [
+      -2.7,
+      0.0,
+      2.7
+    ],
+    "throwZ": 2.55,
+    "targetZ": -4.85,
+    "targetY": 1.38
+  },
+  "assets": {
+    "museum_bench": {
+      "glb": "assets/museum_bench__0025f9484fc6.glb",
+      "targetHeight": 0.5,
+      "tint": "#5a3a24"
+    }
+  },
+  "instances": [
+    {
+      "id": "bench_lane_1",
+      "kind": "museum_bench",
+      "position": [
+        -2.7,
+        0,
+        3.55
+      ],
+      "rotationY": 0.03
+    },
+    {
+      "id": "bench_lane_2",
+      "kind": "museum_bench",
+      "position": [
+        0.0,
+        0,
+        3.55
+      ],
+      "rotationY": -0.04
+    },
+    {
+      "id": "bench_lane_3",
+      "kind": "museum_bench",
+      "position": [
+        2.7,
+        0,
+        3.55
+      ],
+      "rotationY": 0.05
+    }
+  ],
+  "camera": {
+    "fov": 44,
+    "position": [
+      3.45,
+      1.72,
+      4.7
+    ],
+    "target": [
+      0.1,
+      1.15,
+      -2.4
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "fov": 44,
+      "position": [
+        3.45,
+        1.72,
+        4.7
+      ],
+      "target": [
+        0.1,
+        1.15,
+        -2.4
+      ]
+    },
+    "corner": {
+      "fov": 44,
+      "position": [
+        -3.55,
+        1.68,
+        4.6
+      ],
+      "target": [
+        0.2,
+        1.12,
+        -2.3
+      ]
+    },
+    "close": {
+      "fov": 36,
+      "position": [
+        0.05,
+        1.38,
+        1.05
+      ],
+      "target": [
+        0.0,
+        1.32,
+        -4.7
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": "#fff0d8",
+      "ground": "#4a3a28",
+      "intensity": 0.58
+    },
+    "key": {
+      "color": "#ffe8c0",
+      "intensity": 1.0,
+      "position": [
+        3,
+        11.5,
+        5
+      ]
+    },
+    "fill": {
+      "color": "#c8b090",
+      "intensity": 0.34,
+      "position": [
+        -5,
+        5.5,
+        3
+      ]
+    },
+    "points": [
+      {
+        "color": "#ffcc80",
+        "intensity": 0.55,
+        "position": [
+          -2.7,
+          2.55,
+          -0.6
+        ],
+        "distance": 4.5,
+        "decay": 2
+      },
+      {
+        "color": "#ffcc80",
+        "intensity": 0.55,
+        "position": [
+          0.0,
+          2.55,
+          -0.6
+        ],
+        "distance": 4.5,
+        "decay": 2
+      },
+      {
+        "color": "#ffcc80",
+        "intensity": 0.55,
+        "position": [
+          2.7,
+          2.55,
+          -0.6
+        ],
+        "distance": 4.5,
+        "decay": 2
+      },
+      {
+        "color": "#ffd8a0",
+        "intensity": 0.3,
+        "position": [
+          0,
+          2.6,
+          3.4
+        ],
+        "distance": 4,
+        "decay": 2
+      }
+    ]
+  },
+  "shell": {
+    "floorColor": "#5a3a24",
+    "wallColor": "#c8a882",
+    "brickColor": "#5a3a2c",
+    "woodColor": "#4a2e1c",
+    "beamColor": "#3a2418",
+    "ceilingColor": "#e8d8c0",
+    "soffitColor": "#eeddc8",
+    "foundColor": "#3a2418",
+    "wallOuter": "#4a2e22",
+    "outsideColor": "#3a2a20",
+    "clearColor": "#1c1612",
+    "fogColor": "#c8b090",
+    "fogNear": 22,
+    "fogFar": 48
+  }
+}

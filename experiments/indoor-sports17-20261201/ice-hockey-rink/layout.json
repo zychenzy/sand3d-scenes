@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "title": "Ice hockey rink",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 13.6,
+      "depth": 20.4,
+      "height": 7.2
+    },
+    "notes": [
+      "Indoor ice hockey rink: a glossy pale-blue and white ice sheet with a red center line, blue zone lines, red face-off circles, and a goal crease.",
+      "White dasher boards have a yellow kickplate and clear acrylic shield panels. Two red hockey goals have white nets.",
+      "Player and penalty benches sit behind the boards. An overhead center scoreboard hangs from the ceiling truss."
+    ]
+  },
+  "anchors": {
+    "rink": {
+      "x": -0.55,
+      "z": 0,
+      "w": 9.2,
+      "d": 16.6
+    },
+    "goalA": {
+      "x": -0.55,
+      "z": -7.15
+    },
+    "goalB": {
+      "x": -0.55,
+      "z": 7.15
+    },
+    "benches": {
+      "x": 5.05,
+      "z": 0
+    },
+    "scoreboard": {
+      "x": -0.55,
+      "y": 4.55,
+      "z": 0
+    }
+  },
+  "assets": {},
+  "instances": [],
+  "shell": {
+    "floorColor": "#8a8e94",
+    "wallColor": "#dce2e8",
+    "brickColor": "#3a4450",
+    "woodColor": "#2a3038",
+    "beamColor": "#2a3038",
+    "ceilingColor": "#c8d0d6",
+    "soffitColor": "#c2c8ce",
+    "foundColor": "#242a30",
+    "wallOuter": "#2e3640",
+    "outsideColor": "#2e3640",
+    "clearColor": "#2a3540",
+    "fogColor": "#b8c4d0",
+    "fogNear": 32,
+    "fogFar": 80,
+    "corniceColor": "#2a3038"
+  },
+  "camera": {
+    "fov": 44,
+    "position": [
+      5.55,
+      3.95,
+      8.15
+    ],
+    "target": [
+      -0.5,
+      2.05,
+      -0.5
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "position": [
+        5.55,
+        3.95,
+        8.15
+      ],
+      "target": [
+        -0.5,
+        2.05,
+        -0.5
+      ],
+      "fov": 44
+    },
+    "corner": {
+      "position": [
+        -5.65,
+        2.75,
+        -8.15
+      ],
+      "target": [
+        0.4,
+        1.45,
+        1.5
+      ],
+      "fov": 44
+    },
+    "close": {
+      "position": [
+        2.15,
+        1.55,
+        -5.15
+      ],
+      "target": [
+        -0.55,
+        0.85,
+        -7.05
+      ],
+      "fov": 36
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 15724527,
+      "ground": 6187370,
+      "intensity": 0.82
+    },
+    "key": {
+      "color": 16119285,
+      "intensity": 1.1,
+      "position": [
+        6,
+        16,
+        5
+      ]
+    },
+    "fill": {
+      "color": 11599840,
+      "intensity": 0.52,
+      "position": [
+        -7,
+        8,
+        -5
+      ]
+    },
+    "points": [
+      {
+        "color": 16777215,
+        "intensity": 0.5,
+        "position": [
+          -0.55,
+          6.3,
+          -4
+        ],
+        "distance": 12,
+        "decay": 2
+      },
+      {
+        "color": 16777215,
+        "intensity": 0.55,
+        "position": [
+          -0.55,
+          5.6,
+          0
+        ],
+        "distance": 12,
+        "decay": 2
+      },
+      {
+        "color": 16777215,
+        "intensity": 0.5,
+        "position": [
+          -0.55,
+          6.3,
+          4
+        ],
+        "distance": 12,
+        "decay": 2
+      }
+    ]
+  },
+  "acceptance": {
+    "shots": [
+      "toon default",
+      "toon corner",
+      "toon close",
+      "unlit default"
+    ],
+    "must_read": [
+      "An ice hockey rink with red and blue ice markings, dasher boards, acrylic shields, and two red goals.",
+      "The hanging center scoreboard and player benches stay readable."
+    ]
+  }
+}

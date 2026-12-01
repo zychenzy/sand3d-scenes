@@ -1,0 +1,23 @@
+# Sumo Stable (Three.js + sand3d)
+
+Japanese sumo heya: a raised clay dohyo with a tawara ring and shikirisen, a suspended tsuriyane canopy with four fusa tassels, a teppo post, and a tatami viewing edge.
+
+## Open
+
+Serve this directory so the symlinked vendor and GLBs resolve:
+
+```bash
+cd experiments/indoor-sports17-20261201/sumo-stable
+python3 -m http.server 8893 --bind 127.0.0.1
+```
+
+`T` toon · `U` unlit · `1` / `2` / `3` cameras · `?mode=unlit` · `?cam=default|corner|close` · `?shot=1` hides the HUD.
+
+## Check and render
+
+```bash
+node tests/check_layout.mjs
+SHOT_PORT=8893 CDP_PORT=9893 node tests/render_shots.mjs
+```
+
+GLBs are symlinks into `museum/` or `cafe/`. Do not copy them or Three.js.
