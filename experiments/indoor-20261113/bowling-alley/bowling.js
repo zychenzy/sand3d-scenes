@@ -279,13 +279,33 @@ function addLanes(g, layout) {
     const cap = addBox(g, ret.w * 0.72, 0.055, len, toon('#243038'), ret.x, 0.048, (ret.foulZ + ret.pitZ) / 2);
     cap.userData.noShadow = true;
   }
-  for (const cap of [...layout.caps, ...layout.gaps]) {
+  for (const cap of layout.caps) {
     const len = layout.plan.approachEndZ - cap.pitZ;
-    const strip = addBox(g, cap.w, 0.05, len, toon('#241c18'), cap.x, 0.04, (layout.plan.approachEndZ + cap.pitZ) / 2);
+    const strip = addBox(g, cap.w, 0.07, len, toon('#241c18'), cap.x, 0.045, (layout.plan.approachEndZ + cap.pitZ) / 2);
     strip.userData.noShadow = true;
+  }
+  for (const gap of layout.gaps) {
+    const len = layout.plan.approachEndZ - gap.pitZ;
+    const plinth = addBox(g, gap.w * 0.88, 0.12, len, toon('#1a1c20'), gap.x, 0.07, (layout.plan.approachEndZ + gap.pitZ) / 2);
+    plinth.userData.noShadow = true;
+    addBox(g, gap.w * 0.92, 0.02, len, toon('#2c3238'), gap.x, 0.135, (layout.plan.approachEndZ + gap.pitZ) / 2).userData.noShadow = true;
+    addBox(g, 0.03, 0.015, len, toon('#d4a24a'), gap.x, 0.148, (layout.plan.approachEndZ + gap.pitZ) / 2).userData.noShadow = true;
   }
   for (const lane of layout.lanes) {
     addBox(g, lane.w * 0.72, 0.01, 0.55, pitMat, lane.x, 0.05, lane.pitZ + 0.35).userData.noShadow = true;
+  }
+}
+
+function addKickbacks(g, layout) {
+  for (const k of layout.kickbacks || []) {
+    const body = k.style === 'lane' ? toon('#1c1e22') : toon('#141618');
+    const rail = k.style === 'lane' ? toon('#c4312e') : toon('#d4a24a');
+    const wall = addBox(g, k.w, k.h, k.d, body, k.x, k.h / 2, k.z);
+    if (k.style !== 'lane') wall.userData.noShadow = true;
+    addBox(g, k.w + 0.02, 0.035, k.d + 0.01, rail, k.x, k.h + 0.01, k.z).userData.noShadow = true;
+    if (k.style === 'masking' || k.style === 'end') {
+      addBox(g, k.w + 0.01, 0.04, k.d, toon('#d4a24a'), k.x, 1.12, k.z).userData.noShadow = true;
+    }
   }
 }
 
@@ -457,6 +477,7 @@ function makeProcedural(layout) {
   addFloors(g, layout);
   addApproaches(g, layout);
   addLanes(g, layout);
+  addKickbacks(g, layout);
   for (const block of layout.blocks) placeBlock(g, block);
   addLights(g, layout);
   return g;

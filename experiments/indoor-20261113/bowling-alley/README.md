@@ -1,6 +1,6 @@
 # North Pins bowling alley
 
-Four-lane house alley, cut away on the concourse side. Lanes 7–10 run toward −Z. Approaches, gutters, ball returns, scoring consoles, masking, settees, a snack counter, a shoe desk, and a ball rack are in the same room.
+Six-lane house alley, cut away on the concourse side. Lanes 7–12 run toward −Z with a uniform pitch: every adjacent bed is separated by the same gutter + channel + gutter rhythm, and solid kickback / masking dividers at the pin end keep a ball from crossing into the next lane. Approaches, gutters, ball returns, scoring consoles, masking, settees, a snack counter, a shoe desk, and a ball rack are in the same room. The snack and shoe counters stay tucked along the left wall.
 
 Serve from the repo root so the vendor and asset symlinks resolve:
 

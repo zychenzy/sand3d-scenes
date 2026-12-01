@@ -1,38 +1,31 @@
+/**
+ * Local adapter for the Copperplate Atelier. Vendored Three.js is symlinked
+ * into this folder. Do not import this from other rooms.
+ */
 import * as THREE from 'three';
-import { OrbitControls } from '../../../workshop/vendor/controls/OrbitControls.js';
-import { GLTFLoader } from '../../../workshop/vendor/loaders/GLTFLoader.js';
+import { OrbitControls } from './vendor/controls/OrbitControls.js';
+import { GLTFLoader } from './vendor/loaders/GLTFLoader.js';
 
-export function makeToonGradient(steps = 4) {
-  const data = new Uint8Array(steps * 4);
-  for (let i = 0; i < steps; i++) {
-    const v = Math.round((i / (steps - 1)) * 255);
-    data[i * 4] = v;
-    data[i * 4 + 1] = v;
-    data[i * 4 + 2] = v;
+export function makeToonGradient() {
+  const bands = [24, 86, 158, 236];
+  const data = new Uint8Array(bands.length * 4);
+  for (let i = 0; i < bands.length; i++) {
+    data[i * 4 + 0] = bands[i];
+    data[i * 4 + 1] = bands[i];
+    data[i * 4 + 2] = bands[i];
     data[i * 4 + 3] = 255;
   }
-  const tex = new THREE.DataTexture(data, steps, 1, THREE.RGBAFormat);
+  const tex = new THREE.DataTexture(data, bands.length, 1, THREE.RGBAFormat);
   tex.minFilter = THREE.NearestFilter;
   tex.magFilter = THREE.NearestFilter;
   tex.needsUpdate = true;
   tex.colorSpace = THREE.NoColorSpace;
+  tex.generateMipmaps = false;
   return tex;
 }
 
-export const toonGradient = makeToonGradient(4);
+export const toonGradient = makeToonGradient();
 const materialBackup = new WeakMap();
-
-export function canvasTexture(source, wrap = false) {
-  const tex = new THREE.CanvasTexture(source);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  if (wrap) {
-    tex.wrapS = THREE.RepeatWrapping;
-    tex.wrapT = THREE.RepeatWrapping;
-  }
-  tex.needsUpdate = true;
-  return tex;
-}
 
 function colorFromMaterial(mat) {
   if (!mat) return new THREE.Color(0xaaaaaa);
@@ -40,20 +33,14 @@ function colorFromMaterial(mat) {
   return new THREE.Color(0xaaaaaa);
 }
 
-function applyEmissive(m, src, mesh) {
-  const name = (mesh && mesh.name) || '';
-  const tagged = src && src.userData && src.userData.emissive;
-  if (tagged) {
-    m.emissive = new THREE.Color(src.userData.emissive);
-    m.emissiveIntensity = src.userData.emissiveIntensity ?? 1;
-  } else if (/^(bulb|light_tube)$/i.test(name)) {
-    m.emissive = new THREE.Color('#fff1cc');
-    m.emissiveIntensity = 1.35;
-    m.color.set('#fff6e4');
+function copyEmissive(dst, src) {
+  if (src && src.emissive && src.emissive.isColor && src.emissive.getHex() !== 0) {
+    dst.emissive = src.emissive.clone();
+    dst.emissiveIntensity = src.emissiveIntensity ?? 1;
   }
 }
 
-export function toToonMaterial(src, mesh) {
+export function toToonMaterial(src) {
   const m = new THREE.MeshToonMaterial({
     color: colorFromMaterial(src),
     gradientMap: toonGradient,
@@ -65,16 +52,14 @@ export function toToonMaterial(src, mesh) {
     m.opacity = src.opacity ?? 1;
     m.depthWrite = src.depthWrite !== false;
   }
-  if (src && src.alphaTest) m.alphaTest = src.alphaTest;
-  applyEmissive(m, src, mesh);
+  copyEmissive(m, src);
   return m;
 }
 
-export function toUnlitMaterial(src, mesh) {
-  const color = colorFromMaterial(src);
-  const name = (mesh && mesh.name) || '';
-  if (/^(bulb|light_tube)$/i.test(name) || (src && src.userData && src.userData.emissive)) {
-    color.set('#fff4dc');
+export function toUnlitMaterial(src) {
+  let color = colorFromMaterial(src);
+  if (src && src.emissive && src.emissive.isColor && src.emissive.getHex() !== 0) {
+    color = src.emissive.clone();
   }
   return new THREE.MeshBasicMaterial({
     color,
@@ -82,33 +67,24 @@ export function toUnlitMaterial(src, mesh) {
     side: (src && src.side) || THREE.FrontSide,
     transparent: !!(src && src.transparent),
     opacity: src && src.opacity != null ? src.opacity : 1,
-    depthWrite: src ? src.depthWrite !== false : true,
+    depthWrite: !src || src.depthWrite !== false,
   });
 }
 
 export function applyShading(root, mode) {
   root.traverse((obj) => {
     if (!obj.isMesh) return;
-    obj.castShadow = !obj.userData.noShadow;
-    obj.receiveShadow = !obj.userData.noReceive;
-    if (obj.userData.keepBasic) return;
+    if (obj.userData && obj.userData.keepBasic) {
+      obj.castShadow = false;
+      obj.receiveShadow = false;
+      return;
+    }
+    obj.castShadow = obj.userData?.castShadow !== false;
+    obj.receiveShadow = obj.userData?.receiveShadow !== false;
     const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
     if (!materialBackup.has(obj)) materialBackup.set(obj, mats.map((m) => m));
     const originals = materialBackup.get(obj);
-    const next = originals.map((src) => (mode === 'toon' ? toToonMaterial(src, obj) : toUnlitMaterial(src, obj)));
-    obj.material = Array.isArray(obj.material) ? next : next[0];
-  });
-}
-
-function cloneMaterials(root) {
-  root.traverse((obj) => {
-    if (!obj.isMesh) return;
-    const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-    const next = mats.map((m) => {
-      const c = m.clone();
-      c.userData = { ...(m.userData || {}) };
-      return c;
-    });
+    const next = originals.map((src) => (mode === 'toon' ? toToonMaterial(src) : toUnlitMaterial(src)));
     obj.material = Array.isArray(obj.material) ? next : next[0];
   });
 }
@@ -129,9 +105,6 @@ export function prepareAsset(scene, targetHeight) {
   scene.position.z += -center.z;
   scene.position.y += -box.min.y;
   scene.updateWorldMatrix(true, true);
-  box = new THREE.Box3().setFromObject(scene);
-  box.getSize(size);
-  outer.userData.measured = { x: size.x, y: size.y, z: size.z };
   return outer;
 }
 
@@ -144,293 +117,211 @@ export function toon(color, opts = {}) {
     opacity: opts.opacity ?? 1,
     side: opts.side || THREE.FrontSide,
     depthWrite: opts.depthWrite !== false,
-    alphaTest: opts.alphaTest || 0,
   });
   if (opts.emissive) {
     m.emissive = new THREE.Color(opts.emissive);
     m.emissiveIntensity = opts.emissiveIntensity ?? 1;
-    m.userData.emissive = opts.emissive;
-    m.userData.emissiveIntensity = opts.emissiveIntensity ?? 1;
   }
   return m;
 }
 
-export function addBox(g, w, h, d, mat, x, y, z, rot = null) {
+export function addBox(g, w, h, d, mat, x, y, z) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
   m.position.set(x, y, z);
-  if (rot) m.rotation.set(rot[0] || 0, rot[1] || 0, rot[2] || 0);
   m.castShadow = true;
   m.receiveShadow = true;
   g.add(m);
   return m;
 }
 
-export function addCyl(g, rTop, rBot, h, mat, x, y, z, seg = 16, rot = null) {
+export function addCyl(g, rTop, rBot, h, mat, x, y, z, seg = 16) {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, seg), mat);
   m.position.set(x, y, z);
-  if (rot) m.rotation.set(rot[0] || 0, rot[1] || 0, rot[2] || 0);
   m.castShadow = true;
   m.receiveShadow = true;
   g.add(m);
   return m;
 }
 
-let contactMap = null;
-function contactTexture() {
-  if (contactMap) return contactMap;
-  const c = document.createElement('canvas');
-  c.width = 128;
-  c.height = 128;
-  const g = c.getContext('2d');
-  const grd = g.createRadialGradient(64, 64, 8, 64, 64, 64);
-  grd.addColorStop(0, '#8a8a8a');
-  grd.addColorStop(0.55, '#c8c8c8');
-  grd.addColorStop(1, '#ffffff');
-  g.fillStyle = grd;
-  g.fillRect(0, 0, 128, 128);
-  contactMap = new THREE.CanvasTexture(c);
-  contactMap.colorSpace = THREE.NoColorSpace;
-  return contactMap;
-}
-
-/** Soft multiply blob so feet meet the floor even where the shadow map is soft. */
-export function addContact(parent, x, z, w, d, rotY = 0) {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({
-    map: contactTexture(),
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.MultiplyBlending,
-    toneMapped: false,
-  }));
-  m.rotation.x = -Math.PI / 2;
-  m.rotation.z = -rotY;
-  m.position.set(x, 0.02, z);
-  m.userData.keepBasic = true;
-  m.userData.noShadow = true;
-  m.receiveShadow = false;
-  m.castShadow = false;
-  m.renderOrder = 2;
-  parent.add(m);
-  return m;
-}
-
-function stripMeshes(root, names) {
-  const drop = [];
-  root.traverse((o) => {
-    if (o.isMesh && names.includes(o.name)) drop.push(o);
-  });
-  drop.forEach((o) => o.removeFromParent());
-}
-
-function footprintScale(inst) {
-  if (Array.isArray(inst.scale)) return [inst.scale[0] || 1, inst.scale[2] || inst.scale[0] || 1];
-  if (typeof inst.scale === 'number') return [inst.scale, inst.scale];
-  return [1, 1];
+function addDirectional(scene, spec, { cast = false } = {}) {
+  if (!spec) return null;
+  const light = new THREE.DirectionalLight(spec.color, spec.intensity);
+  light.position.set(...spec.position);
+  if (spec.target) {
+    const t = new THREE.Object3D();
+    t.position.set(...spec.target);
+    scene.add(t);
+    light.target = t;
+  }
+  if (cast) {
+    const sh = spec.shadow || {};
+    light.castShadow = true;
+    light.shadow.mapSize.set(sh.mapSize || 2048, sh.mapSize || 2048);
+    light.shadow.camera.near = sh.near ?? 0.5;
+    light.shadow.camera.far = sh.far ?? 36;
+    light.shadow.camera.left = sh.left ?? -9;
+    light.shadow.camera.right = sh.right ?? 9;
+    light.shadow.camera.top = sh.top ?? 9;
+    light.shadow.camera.bottom = sh.bottom ?? -9;
+    light.shadow.bias = sh.bias ?? -0.0004;
+    light.shadow.normalBias = sh.normalBias ?? 0.03;
+  }
+  scene.add(light);
+  return light;
 }
 
 export async function boot(opts) {
   const statusEl = document.getElementById('status');
   const setStatus = (t) => { if (statusEl) statusEl.textContent = t; };
-  const errors = [];
-  window.__errors = errors;
-  window.addEventListener('error', (e) => errors.push(String(e.message || e.error || 'error')));
-  window.addEventListener('unhandledrejection', (e) => errors.push(String(e.reason || 'rejection')));
-
-  let shadingMode = 'toon';
-  setStatus('loading layout…');
-  const layout = await fetch('./layout.json', { cache: 'no-store' }).then((r) => r.json());
-
-  const canvasEl = document.getElementById('c');
-  const renderer = new THREE.WebGLRenderer({ canvas: canvasEl, antialias: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  renderer.setSize(innerWidth, innerHeight);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const clear = (layout.shell && layout.shell.clearColor) || '#d5dee8';
-  renderer.setClearColor(clear, 1);
-
-  const scene = new THREE.Scene();
-  const fogCol = (layout.shell && layout.shell.fogColor) || clear;
-  scene.fog = new THREE.Fog(fogCol, layout.shell?.fogNear ?? 16, layout.shell?.fogFar ?? 36);
-
-  const cam = layout.camera;
-  const camera = new THREE.PerspectiveCamera(cam.fov, innerWidth / innerHeight, 0.08, 80);
-  camera.position.set(...cam.position);
-
-  const controls = new OrbitControls(camera, canvasEl);
-  controls.target.set(...cam.target);
-  controls.enableDamping = true;
-  controls.maxPolarAngle = Math.PI * 0.49;
-  controls.minDistance = 1.2;
-  controls.maxDistance = 22;
-  controls.update();
-
-  const hemi = layout.lights?.hemi || { sky: 0xe7eef8, ground: 0xb08968, intensity: 0.55 };
-  scene.add(new THREE.HemisphereLight(hemi.sky, hemi.ground, hemi.intensity));
-
-  const keySpec = layout.lights?.key || {};
-  const key = new THREE.DirectionalLight(keySpec.color ?? 0xf7f5ff, keySpec.intensity ?? 1.4);
-  key.position.set(...(keySpec.position || [-8, 3.4, 0.4]));
-  if (keySpec.target) key.target.position.set(...keySpec.target);
-  scene.add(key.target);
-  key.castShadow = true;
-  const shadow = keySpec.shadow || {};
-  const frustum = shadow.frustum ?? 12;
-  key.shadow.mapSize.set(shadow.mapSize ?? 4096, shadow.mapSize ?? 4096);
-  key.shadow.camera.near = shadow.near ?? 0.4;
-  key.shadow.camera.far = shadow.far ?? 28;
-  key.shadow.camera.left = -frustum;
-  key.shadow.camera.right = frustum;
-  key.shadow.camera.top = frustum;
-  key.shadow.camera.bottom = -frustum;
-  key.shadow.bias = shadow.bias ?? -0.0004;
-  key.shadow.normalBias = shadow.normalBias ?? 0.03;
-  key.shadow.camera.updateProjectionMatrix();
-  scene.add(key);
-
-  const fillSpec = layout.lights?.fill || { color: 0xffe6cc, intensity: 0.28, position: [5, 3, 5] };
-  const fill = new THREE.DirectionalLight(fillSpec.color, fillSpec.intensity);
-  fill.position.set(...fillSpec.position);
-  scene.add(fill);
-
-  if (layout.lights?.points) {
-    for (const p of layout.lights.points) {
-      const pl = new THREE.PointLight(p.color || 0xffd8a8, p.intensity ?? 0.6, p.distance ?? 6, p.decay ?? 2);
-      pl.position.set(...p.position);
-      scene.add(pl);
-    }
-  }
-
-  const shell = opts.makeShell(layout);
-  scene.add(shell);
-  applyShading(shell, shadingMode);
-
-  const procedural = opts.makeProcedural ? opts.makeProcedural(layout) : new THREE.Group();
-  scene.add(procedural);
-  applyShading(procedural, shadingMode);
-
-  const contacts = new THREE.Group();
-  contacts.name = 'contacts';
-  scene.add(contacts);
-
-  const loader = new GLTFLoader();
-  const prototypes = {};
-  const kinds = Object.keys(layout.assets || {});
-  setStatus(`loading ${kinds.length} GLBs…`);
-  try {
-    await Promise.all(kinds.map(async (kind) => {
-      const spec = layout.assets[kind];
-      const gltf = await loader.loadAsync(spec.glb);
-      if (spec.hideMeshes) stripMeshes(gltf.scene, spec.hideMeshes);
-      prototypes[kind] = prepareAsset(gltf.scene, spec.targetHeight);
-    }));
-  } catch (err) {
-    console.error(err);
-    errors.push(String(err && err.message ? err.message : err));
-    setStatus(`asset failed — ${err.message || err}`);
-    window.__sceneReady = true;
-    return;
-  }
-
-  const props = new THREE.Group();
-  props.name = 'props';
-  scene.add(props);
-  for (const inst of layout.instances || []) {
-    const proto = prototypes[inst.kind];
-    if (!proto) {
-      errors.push(`missing kind ${inst.kind}`);
-      continue;
-    }
-    const node = proto.clone(true);
-    cloneMaterials(node);
-    if (inst.hideInstanceMeshes) {
-      node.traverse((o) => {
-        if (o.isMesh && inst.hideInstanceMeshes.includes(o.name)) {
-          o.visible = false;
-          o.userData.noShadow = true;
-        }
-      });
-    }
-    if (inst.color) {
-      node.traverse((o) => {
-        if (!o.isMesh) return;
-        if (inst.colorMeshes && !inst.colorMeshes.includes(o.name)) return;
-        const mats = Array.isArray(o.material) ? o.material : [o.material];
-        mats.forEach((m) => m.color && m.color.set(inst.color));
-      });
-    }
-    applyShading(node, shadingMode);
-    node.position.set(inst.position[0], inst.position[1], inst.position[2]);
-    if (inst.rotationY) node.rotation.y = inst.rotationY;
-    if (Array.isArray(inst.scale)) node.scale.multiply(new THREE.Vector3(...inst.scale));
-    else if (typeof inst.scale === 'number') node.scale.multiplyScalar(inst.scale);
-    node.name = inst.id;
-    node.userData.kind = inst.kind;
-    node.userData.dress = inst.dress || null;
-    props.add(node);
-
-    const spec = layout.assets[inst.kind];
-    if (spec.contact && spec.footprint && inst.position[1] < 0.05) {
-      const [sx, sz] = footprintScale(inst);
-      addContact(contacts, inst.position[0], inst.position[2], spec.footprint[0] * sx * 0.92, spec.footprint[1] * sz * 0.92, inst.rotationY || 0);
-    }
-  }
-
-  for (const z of layout.zones || []) {
-    if (z.contact) addContact(contacts, z.x, z.z, z.w, z.d, z.rotY || 0);
-  }
-
-  if (opts.onReady) opts.onReady({ scene, layout, props, shell, procedural, renderer, camera, controls });
-
-  setStatus(opts.readyText || 'ready — drag orbit · U unlit · T toon');
-  window.__sceneReady = true;
-
-  function setMode(mode) {
-    shadingMode = mode;
-    applyShading(shell, mode);
-    applyShading(procedural, mode);
-    applyShading(props, mode);
-    const modeEl = document.getElementById('mode');
-    if (modeEl) modeEl.textContent = mode.toUpperCase();
-  }
-
   const params = new URLSearchParams(location.search);
-  if (params.get('shot') === '1' || params.get('hud') === '0') {
+  window.__ready = false;
+  window.__bootError = null;
+  if (params.get('shot') === '1') {
     const hud = document.getElementById('hud');
     if (hud) hud.style.display = 'none';
   }
-  if (params.get('mode') === 'unlit') setMode('unlit');
-  const presets = layout.cameraPresets || {};
-  const camKey = params.get('cam');
-  if (camKey && presets[camKey]) {
-    const p = presets[camKey];
-    camera.position.set(...p.position);
-    controls.target.set(...p.target);
-    controls.update();
-  }
+  let shadingMode = 'toon';
 
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'u' || e.key === 'U') setMode('unlit');
-    if (e.key === 't' || e.key === 'T') setMode('toon');
-  });
-  document.getElementById('btn-toon')?.addEventListener('click', () => setMode('toon'));
-  document.getElementById('btn-unlit')?.addEventListener('click', () => setMode('unlit'));
+  try {
+    setStatus('loading layout…');
+    const layout = await fetch('./layout.json').then((r) => {
+      if (!r.ok) throw new Error(`layout.json ${r.status}`);
+      return r.json();
+    });
 
-  window.addEventListener('resize', () => {
-    camera.aspect = innerWidth / innerHeight;
-    camera.updateProjectionMatrix();
+    const canvas = document.getElementById('c');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(innerWidth, innerHeight);
-  });
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NoToneMapping;
+    const clear = (layout.shell && layout.shell.clearColor) || '#d4dce2';
+    renderer.setClearColor(clear, 1);
 
-  let meshCount = 0;
-  scene.traverse((o) => { if (o.isMesh) meshCount += 1; });
-  window.__scene = { renderer, scene, camera, controls, setMode, layout, meshCount, errors };
+    const scene = new THREE.Scene();
+    const fogCol = (layout.shell && layout.shell.fogColor) || clear;
+    scene.fog = new THREE.Fog(fogCol, layout.shell?.fogNear ?? 18, layout.shell?.fogFar ?? 40);
 
-  function tick() {
+    const cam = layout.camera;
+    const camera = new THREE.PerspectiveCamera(cam.fov, innerWidth / innerHeight, 0.05, 80);
+    camera.position.set(...cam.position);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.target.set(...cam.target);
+    controls.enableDamping = true;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.minDistance = 0.8;
+    controls.maxDistance = 28;
     controls.update();
-    renderer.render(scene, camera);
-    requestAnimationFrame(tick);
+
+    const hemi = layout.lights?.hemi || { sky: 0xe7eef2, ground: 0x3a403c, intensity: 0.48 };
+    scene.add(new THREE.HemisphereLight(hemi.sky, hemi.ground, hemi.intensity));
+    addDirectional(scene, layout.lights?.key, { cast: true });
+    addDirectional(scene, layout.lights?.fill, { cast: false });
+    addDirectional(scene, layout.lights?.window, { cast: false });
+    if (layout.lights?.points) {
+      for (const p of layout.lights.points) {
+        const pl = new THREE.PointLight(p.color || 0xffd8a8, p.intensity ?? 0.5, p.distance ?? 12, p.decay ?? 2);
+        pl.position.set(...p.position);
+        scene.add(pl);
+      }
+    }
+    if (opts.makeLights) opts.makeLights(layout, scene);
+
+    const shell = opts.makeShell(layout);
+    scene.add(shell);
+    applyShading(shell, shadingMode);
+
+    const procedural = opts.makeProcedural ? opts.makeProcedural(layout) : new THREE.Group();
+    scene.add(procedural);
+    applyShading(procedural, shadingMode);
+
+    const loader = new GLTFLoader();
+    const prototypes = {};
+    const kinds = Object.keys(layout.assets || {});
+    setStatus(`loading ${kinds.length} GLBs…`);
+    await Promise.all(
+      kinds.map(async (kind) => {
+        const spec = layout.assets[kind];
+        let gltf;
+        try {
+          gltf = await loader.loadAsync(spec.glb);
+        } catch (err) {
+          throw new Error(`${kind} (${spec.glb}): ${err.message || err}`);
+        }
+        const prepared = prepareAsset(gltf.scene, spec.targetHeight);
+        applyShading(prepared, shadingMode);
+        prototypes[kind] = prepared;
+      })
+    );
+
+    const props = new THREE.Group();
+    props.name = 'props';
+    scene.add(props);
+    for (const inst of layout.instances || []) {
+      const proto = prototypes[inst.kind];
+      if (!proto) continue;
+      const node = proto.clone(true);
+      applyShading(node, shadingMode);
+      node.position.set(inst.position[0], inst.position[1], inst.position[2]);
+      if (inst.rotationY) node.rotation.y = inst.rotationY;
+      if (Array.isArray(inst.scale)) {
+        if (inst.scale.length === 3) node.scale.multiply(new THREE.Vector3(...inst.scale));
+        else node.scale.multiplyScalar(inst.scale[0]);
+      } else if (inst.scale) node.scale.multiplyScalar(inst.scale);
+      node.name = inst.id;
+      props.add(node);
+    }
+
+    setStatus(opts.readyText || 'ready — drag orbit · U unlit · T toon');
+
+    function setMode(mode) {
+      shadingMode = mode;
+      applyShading(shell, mode);
+      applyShading(procedural, mode);
+      applyShading(props, mode);
+      const modeEl = document.getElementById('mode');
+      if (modeEl) modeEl.textContent = mode.toUpperCase();
+    }
+
+    if (params.get('mode') === 'unlit') setMode('unlit');
+    const presets = { ...(layout.cameraPresets || {}), ...(opts.cameraPresets || {}) };
+    const camKey = params.get('cam');
+    if (camKey && presets[camKey]) {
+      const p = presets[camKey];
+      camera.position.set(...p.position);
+      controls.target.set(...p.target);
+      controls.update();
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'u' || e.key === 'U') setMode('unlit');
+      if (e.key === 't' || e.key === 'T') setMode('toon');
+    });
+    document.getElementById('btn-toon')?.addEventListener('click', () => setMode('toon'));
+    document.getElementById('btn-unlit')?.addEventListener('click', () => setMode('unlit'));
+
+    window.addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    window.__scene = { renderer, scene, camera, controls, setMode, layout };
+    if (opts.onReady) opts.onReady({ scene, layout, camera, setMode });
+
+    function tick() {
+      controls.update();
+      renderer.render(scene, camera);
+      requestAnimationFrame(tick);
+    }
+    tick();
+    window.__ready = true;
+  } catch (err) {
+    console.error(err);
+    window.__bootError = String(err && err.message ? err.message : err);
+    setStatus(`error — ${window.__bootError}`);
   }
-  tick();
 }

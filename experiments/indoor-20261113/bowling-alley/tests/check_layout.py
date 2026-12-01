@@ -177,10 +177,39 @@ def main():
     for need in ("counter", "cubby", "rack", "tray", "console", "masking", "hood", "sign"):
         if need not in kinds:
             errors.append(f"missing block kind {need}")
-    if len(layout["lanes"]) != 4:
-        errors.append("expected 4 lanes")
-    if {lane["number"] for lane in layout["lanes"]} != {7, 8, 9, 10}:
+    if len(layout["lanes"]) != 6:
+        errors.append("expected 6 lanes")
+    if {lane["number"] for lane in layout["lanes"]} != {7, 8, 9, 10, 11, 12}:
         errors.append("lane numbers drifted")
+
+    xs = [lane["x"] for lane in layout["lanes"]]
+    pitches = [xs[i + 1] - xs[i] for i in range(len(xs) - 1)]
+    if max(pitches) - min(pitches) > 0.02:
+        errors.append(f"lane spacing is not uniform: {[round(p, 4) for p in pitches]}")
+
+    kickbacks = layout.get("kickbacks") or []
+    if len(kickbacks) < 12:
+        errors.append("missing pin-deck kickbacks")
+    for a, b in zip(layout["lanes"], layout["lanes"][1:]):
+        mid_lo, mid_hi = a["x"], b["x"]
+        found = False
+        for k in kickbacks:
+            if not (mid_lo < k["x"] < mid_hi):
+                continue
+            if k["h"] < 0.5:
+                continue
+            z0, z1 = k["z"] - k["d"] / 2, k["z"] + k["d"] / 2
+            if z0 < plan["headZ"] and z1 > plan["pitZ"] - 0.4:
+                found = True
+                break
+        if not found:
+            errors.append(f"no pin-end divider between lanes {a['number']} and {b['number']}")
+    deck = (
+        min(c["x"] - c["w"] / 2 for c in layout["caps"]),
+        max(c["x"] + c["w"] / 2 for c in layout["caps"]),
+    )
+    if (deck[1] - deck[0]) / room["width"] < 0.68:
+        errors.append("lanes do not fill enough of the room width")
 
     for console in (b for b in layout["blocks"] if b["kind"] == "console"):
         if console["facing"] != "+z" or abs(console["yaw"]) > 0.01:
