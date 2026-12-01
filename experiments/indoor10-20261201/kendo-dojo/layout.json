@@ -1,0 +1,297 @@
+{
+  "meta": {
+    "title": "Kendo Dojo",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 12.0,
+      "depth": 9.4,
+      "height": 4.15
+    },
+    "notes": [
+      "Traditional Japanese kendo dojo: polished spring floor with a marked shiai-jo, raised tatami viewing strip on the +X side, shomen wall with a \u5263\u9053 scroll and kamidana, shinai racks and bogu stands off the court, and a taiko in the corner.",
+      "Benches on the tatami face -X toward the court. The training floor stays clear.",
+      "Distinct from a boxing ring, fencing piste, or dance studio."
+    ]
+  },
+  "anchors": {
+    "shomenZ": -4.62,
+    "court": {
+      "x": -0.55,
+      "z": -0.15,
+      "w": 7.2,
+      "d": 6.6
+    },
+    "tatamiX": 4.85,
+    "taiko": {
+      "x": 3.3,
+      "z": 0.55
+    }
+  },
+  "walkways": [
+    {
+      "id": "shiai_jo",
+      "x": [
+        -3.9,
+        2.8
+      ],
+      "z": [
+        -3.2,
+        2.9
+      ]
+    }
+  ],
+  "assets": {
+    "museum_bench": {
+      "glb": "assets/museum_bench__0025f9484fc6.glb",
+      "targetHeight": 0.46,
+      "tint": "#6a4630"
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.28,
+      "tint": "#8a5a38"
+    },
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.42
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.48
+    },
+    "museum_plinth": {
+      "glb": "assets/museum_plinth__6bce39246b2c.glb",
+      "targetHeight": 0.55,
+      "tint": "#d9d3c7"
+    }
+  },
+  "instances": [
+    {
+      "id": "bench_view_1",
+      "kind": "museum_bench",
+      "position": [
+        4.7,
+        0.16,
+        -2.4
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "bench_view_2",
+      "kind": "museum_bench",
+      "position": [
+        4.7,
+        0.16,
+        -0.2
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "bench_view_3",
+      "kind": "museum_bench",
+      "position": [
+        4.7,
+        0.16,
+        2.0
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "ikebana",
+      "kind": "flowerpot",
+      "position": [
+        1.55,
+        0,
+        -4.35
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "shelf_side",
+      "kind": "wall_shelf",
+      "position": [
+        2.2,
+        1.55,
+        -4.55
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_l",
+      "kind": "pendant_lamp",
+      "position": [
+        -2.2,
+        3.15,
+        -0.2
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_r",
+      "kind": "pendant_lamp",
+      "position": [
+        1.3,
+        3.15,
+        -0.2
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "corner_plinth",
+      "kind": "museum_plinth",
+      "position": [
+        -5.15,
+        0,
+        3.85
+      ],
+      "rotationY": 0.2
+    }
+  ],
+  "shell": {
+    "floorColor": "#c08e48",
+    "wallColor": "#efe4d0",
+    "woodColor": "#4a2e1c",
+    "ceilingColor": "#f3ead8",
+    "clearColor": "#1c1814"
+  },
+  "camera": {
+    "fov": 46,
+    "position": [
+      2.45,
+      2.28,
+      3.85
+    ],
+    "target": [
+      -0.6,
+      1.2,
+      -0.85
+    ]
+  },
+  "cameraPresets": {
+    "corner": {
+      "position": [
+        -4.65,
+        2.2,
+        3.65
+      ],
+      "target": [
+        0.5,
+        1.25,
+        -0.7
+      ]
+    },
+    "close": {
+      "position": [
+        0.0,
+        1.55,
+        -0.35
+      ],
+      "target": [
+        0.0,
+        1.65,
+        -4.5
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775370,
+      "ground": 6908262,
+      "intensity": 0.5
+    },
+    "key": {
+      "color": 16773340,
+      "intensity": 1.08,
+      "position": [
+        1.6,
+        3.55,
+        1.8
+      ],
+      "target": [
+        -0.4,
+        0.2,
+        -0.4
+      ],
+      "shadowSpan": 10
+    },
+    "fill": {
+      "color": 11919840,
+      "intensity": 0.28,
+      "position": [
+        -3.2,
+        3.2,
+        2.0
+      ]
+    },
+    "points": [
+      {
+        "color": 16770976,
+        "intensity": 0.45,
+        "position": [
+          -3.6,
+          3.15,
+          -3.4
+        ],
+        "distance": 5.5,
+        "decay": 2
+      },
+      {
+        "color": 16770976,
+        "intensity": 0.45,
+        "position": [
+          2.4,
+          3.15,
+          -3.4
+        ],
+        "distance": 5.5,
+        "decay": 2
+      },
+      {
+        "color": 16770976,
+        "intensity": 0.4,
+        "position": [
+          -3.6,
+          3.15,
+          3.2
+        ],
+        "distance": 5.5,
+        "decay": 2
+      },
+      {
+        "color": 16770976,
+        "intensity": 0.4,
+        "position": [
+          2.4,
+          3.15,
+          3.2
+        ],
+        "distance": 5.5,
+        "decay": 2
+      },
+      {
+        "color": 16773340,
+        "intensity": 0.3,
+        "position": [
+          0,
+          2.4,
+          -3.8
+        ],
+        "distance": 4.5,
+        "decay": 2
+      }
+    ]
+  },
+  "acceptance": {
+    "shots": [
+      "toon default",
+      "toon corner",
+      "toon close",
+      "unlit default"
+    ],
+    "must_read": [
+      "Shomen wall with \u5263\u9053 scroll and kamidana, marked shiai-jo, tatami viewing strip, shinai racks, bogu stands, and a taiko.",
+      "Clear training floor. Timber trusses and shoji clerestory. All cameras stand inside under the ceiling."
+    ]
+  }
+}

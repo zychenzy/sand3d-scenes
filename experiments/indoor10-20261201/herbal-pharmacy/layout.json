@@ -1,0 +1,365 @@
+{
+  "meta": {
+    "title": "济世堂 · 中药房",
+    "units": "metres",
+    "style": "Toon hard stepped",
+    "room": {
+      "width": 10.2,
+      "depth": 7.4,
+      "height": 3.36
+    },
+    "notes": [
+      "Traditional Chinese herbal pharmacy: floor-to-ceiling 百子柜 of labeled drawers, 戥秤, mortar, 药包, hanging herb bundles. Not a western perfumery.",
+      "Dining-chair front is +Z at rotation 0. Waiting chairs face the counter (-Z)."
+    ]
+  },
+  "places": {
+    "cabinet": {
+      "x": 0.0,
+      "z": -3.42,
+      "w": 9.2,
+      "d": 0.42,
+      "h": 2.55
+    },
+    "counter": {
+      "x": 0.0,
+      "z": -1.85,
+      "w": 5.9,
+      "d": 0.74,
+      "h": 0.94
+    },
+    "scale": {
+      "x": -0.15,
+      "y": 0.94,
+      "z": -1.72
+    },
+    "plaque": {
+      "x": 0.0,
+      "y": 2.78,
+      "z": -3.16,
+      "w": 2.4,
+      "h": 0.55
+    },
+    "wait": {
+      "x": 0.0,
+      "z": 1.85
+    },
+    "tables": []
+  },
+  "assets": {
+    "museum_bench": {
+      "glb": "assets/museum_bench__0025f9484fc6.glb",
+      "targetHeight": 0.78,
+      "hx": 0.7,
+      "hz": 0.28,
+      "tint": "#7a5a3a"
+    },
+    "dining_chair": {
+      "glb": "assets/dining_chair__5e1f7a56da4a.glb",
+      "targetHeight": 0.9,
+      "hx": 0.26,
+      "hz": 0.28
+    },
+    "bar_stool": {
+      "glb": "assets/bar_stool__319fcb56afe8.glb",
+      "targetHeight": 0.95,
+      "hx": 0.2,
+      "hz": 0.2
+    },
+    "library_lamp": {
+      "glb": "assets/library_lamp__06accd4e0351.glb",
+      "targetHeight": 0.4,
+      "hx": 0.12,
+      "hz": 0.12
+    },
+    "jam_jar": {
+      "glb": "assets/jam_jar__4e43eb29aa14.glb",
+      "targetHeight": 0.16,
+      "hx": 0.05,
+      "hz": 0.05
+    },
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.7,
+      "hx": 0.18,
+      "hz": 0.35
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.3,
+      "hx": 0.12,
+      "hz": 0.12,
+      "tint": "#6a7a48"
+    }
+  },
+  "instances": [
+    {
+      "id": "bench",
+      "kind": "museum_bench",
+      "position": [
+        0.0,
+        0,
+        1.85
+      ],
+      "rotationY": 3.1416,
+      "zone": "wait"
+    },
+    {
+      "id": "chair_wait_l",
+      "kind": "dining_chair",
+      "position": [
+        -1.35,
+        0,
+        1.85
+      ],
+      "rotationY": 3.1416,
+      "zone": "wait",
+      "faces": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "chair_wait_r",
+      "kind": "dining_chair",
+      "position": [
+        1.35,
+        0,
+        1.85
+      ],
+      "rotationY": 3.1416,
+      "zone": "wait",
+      "faces": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "stool_l",
+      "kind": "bar_stool",
+      "position": [
+        -1.55,
+        0,
+        -1.15
+      ],
+      "rotationY": 3.1416,
+      "zone": "counter"
+    },
+    {
+      "id": "stool_r",
+      "kind": "bar_stool",
+      "position": [
+        1.35,
+        0,
+        -1.15
+      ],
+      "rotationY": 3.05,
+      "zone": "counter"
+    },
+    {
+      "id": "lamp",
+      "kind": "library_lamp",
+      "position": [
+        1.55,
+        0.94,
+        -1.85
+      ],
+      "rotationY": 3.1416,
+      "zone": "counter"
+    },
+    {
+      "id": "jar_c_a",
+      "kind": "jam_jar",
+      "position": [
+        1.95,
+        0.94,
+        -1.72
+      ],
+      "rotationY": 0.3,
+      "zone": "counter"
+    },
+    {
+      "id": "jar_c_b",
+      "kind": "jam_jar",
+      "position": [
+        2.18,
+        0.94,
+        -1.88
+      ],
+      "rotationY": -0.2,
+      "zone": "counter"
+    },
+    {
+      "id": "shelf_side",
+      "kind": "wall_shelf",
+      "position": [
+        4.85,
+        1.45,
+        0.4
+      ],
+      "rotationY": -1.5708,
+      "zone": "decor"
+    },
+    {
+      "id": "jar_s_a",
+      "kind": "jam_jar",
+      "position": [
+        4.72,
+        1.58,
+        0.2
+      ],
+      "rotationY": 0.2,
+      "zone": "decor"
+    },
+    {
+      "id": "jar_s_b",
+      "kind": "jam_jar",
+      "position": [
+        4.72,
+        1.58,
+        0.55
+      ],
+      "rotationY": 0.5,
+      "zone": "decor"
+    },
+    {
+      "id": "pot_l",
+      "kind": "flowerpot",
+      "position": [
+        -4.7,
+        0,
+        3.2
+      ],
+      "rotationY": 0.4,
+      "zone": "decor"
+    },
+    {
+      "id": "pot_r",
+      "kind": "flowerpot",
+      "position": [
+        4.7,
+        0,
+        3.2
+      ],
+      "rotationY": 0.9,
+      "zone": "decor"
+    }
+  ],
+  "shell": {
+    "floorColor": "#6a4a30",
+    "wallColor": "#efe4d0",
+    "dadoColor": "#5a3a24",
+    "trimColor": "#4a2e1c",
+    "ceilingColor": "#f3ead8",
+    "beamColor": "#4a2e1c",
+    "clearColor": "#c4b08c",
+    "fogColor": "#c4b08c",
+    "fogNear": 16,
+    "fogFar": 38
+  },
+  "camera": {
+    "fov": 50,
+    "position": [
+      3.2,
+      1.58,
+      2.7
+    ],
+    "target": [
+      -0.15,
+      1.2,
+      -2.0
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "fov": 50,
+      "position": [
+        3.2,
+        1.58,
+        2.7
+      ],
+      "target": [
+        -0.15,
+        1.2,
+        -2.0
+      ]
+    },
+    "corner": {
+      "fov": 48,
+      "position": [
+        -3.85,
+        1.6,
+        2.65
+      ],
+      "target": [
+        0.4,
+        1.15,
+        -2.05
+      ]
+    },
+    "close": {
+      "fov": 34,
+      "position": [
+        0.4,
+        1.22,
+        -0.5
+      ],
+      "target": [
+        0.0,
+        1.08,
+        -2.15
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": "#ffe8c8",
+      "ground": "#6a5038",
+      "intensity": 0.5
+    },
+    "key": {
+      "color": "#ffd6a0",
+      "intensity": 1.08,
+      "position": [
+        2.4,
+        4.5,
+        2.8
+      ],
+      "extent": 9,
+      "far": 26
+    },
+    "fill": {
+      "color": "#c8d4e0",
+      "intensity": 0.28,
+      "position": [
+        -3.0,
+        3.1,
+        -0.8
+      ]
+    },
+    "points": [
+      {
+        "color": "#ffd4a0",
+        "intensity": 0.55,
+        "distance": 4.0,
+        "position": [
+          -0.15,
+          1.7,
+          -1.7
+        ]
+      },
+      {
+        "color": "#ffd4a0",
+        "intensity": 0.4,
+        "distance": 3.6,
+        "position": [
+          1.55,
+          1.7,
+          -1.85
+        ]
+      }
+    ]
+  }
+}

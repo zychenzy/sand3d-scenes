@@ -1,0 +1,353 @@
+{
+  "meta": {
+    "title": "Hardware & Tools",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 11.2,
+      "depth": 8.6,
+      "height": 3.45
+    },
+    "notes": [
+      "Neighborhood hardware shop: pegboard tool wall at the back, fastener gondolas along a yellow center aisle, paint bay on the right, timber/pipe cutting counter, and a key/checkout desk near the door.",
+      "Staff stool sits behind the checkout and faces +Z toward arriving customers.",
+      "Keep the center aisle and the door path clear."
+    ]
+  },
+  "anchors": {
+    "pegboardZ": -4.24,
+    "checkout": {
+      "x": -2.7,
+      "z": 3.15,
+      "w": 2.15,
+      "d": 0.72,
+      "h": 1.05
+    },
+    "cutting": {
+      "x": 2.95,
+      "z": 2.35,
+      "w": 2.35,
+      "d": 0.78,
+      "h": 1.02
+    },
+    "paintX": 5.05
+  },
+  "walkways": [
+    {
+      "id": "center_aisle",
+      "x": [
+        -1.05,
+        0.85
+      ],
+      "z": [
+        -2.2,
+        2.35
+      ]
+    },
+    {
+      "id": "door_path",
+      "x": [
+        -1.15,
+        1.15
+      ],
+      "z": [
+        2.45,
+        4.15
+      ]
+    }
+  ],
+  "assets": {
+    "cash_register": {
+      "glb": "assets/cash_register__870f6ebb115a.glb",
+      "targetHeight": 0.34
+    },
+    "pos_terminal": {
+      "glb": "assets/pos_terminal__91c277a25bc3.glb",
+      "targetHeight": 0.28
+    },
+    "bar_stool": {
+      "glb": "assets/bar_stool__319fcb56afe8.glb",
+      "targetHeight": 0.78
+    },
+    "library_lamp": {
+      "glb": "assets/library_lamp__06accd4e0351.glb",
+      "targetHeight": 0.38
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.32,
+      "tint": "#c4784a"
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.5
+    },
+    "jam_jar": {
+      "glb": "assets/jam_jar__4e43eb29aa14.glb",
+      "targetHeight": 0.14
+    },
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.55
+    }
+  },
+  "instances": [
+    {
+      "id": "register",
+      "kind": "cash_register",
+      "position": [
+        -2.05,
+        1.05,
+        3.22
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "pos",
+      "kind": "pos_terminal",
+      "position": [
+        -1.72,
+        1.05,
+        3.18
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "stool_staff",
+      "kind": "bar_stool",
+      "position": [
+        -2.55,
+        0,
+        2.52
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "lamp_checkout",
+      "kind": "library_lamp",
+      "position": [
+        -3.35,
+        1.05,
+        3.0
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "pendant_checkout",
+      "kind": "pendant_lamp",
+      "position": [
+        -2.7,
+        2.55,
+        3.15
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pot_door_l",
+      "kind": "flowerpot",
+      "position": [
+        -1.55,
+        0,
+        3.85
+      ],
+      "rotationY": 0.3
+    },
+    {
+      "id": "pot_door_r",
+      "kind": "flowerpot",
+      "position": [
+        1.55,
+        0,
+        3.85
+      ],
+      "rotationY": 1.1
+    },
+    {
+      "id": "jar_cut_1",
+      "kind": "jam_jar",
+      "position": [
+        3.55,
+        1.02,
+        2.55
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "jar_cut_2",
+      "kind": "jam_jar",
+      "position": [
+        3.72,
+        1.02,
+        2.48
+      ],
+      "rotationY": -0.3
+    },
+    {
+      "id": "jar_counter",
+      "kind": "jam_jar",
+      "position": [
+        -3.45,
+        1.05,
+        3.25
+      ],
+      "rotationY": 0.6
+    },
+    {
+      "id": "shelf_impulse",
+      "kind": "wall_shelf",
+      "position": [
+        -5.42,
+        1.55,
+        2.35
+      ],
+      "rotationY": -1.5708
+    }
+  ],
+  "shell": {
+    "floorColor": "#b7b1a6",
+    "wallColor": "#efe6d4",
+    "woodColor": "#5a3c28",
+    "ceilingColor": "#f3eee4",
+    "clearColor": "#1c1814"
+  },
+  "camera": {
+    "fov": 46,
+    "position": [
+      0.95,
+      2.08,
+      3.48
+    ],
+    "target": [
+      0.2,
+      1.22,
+      -1.1
+    ]
+  },
+  "cameraPresets": {
+    "corner": {
+      "position": [
+        -4.2,
+        1.88,
+        3.45
+      ],
+      "target": [
+        0.9,
+        1.08,
+        0.15
+      ]
+    },
+    "close": {
+      "position": [
+        -1.7,
+        1.7,
+        -1.7
+      ],
+      "target": [
+        -1.7,
+        1.55,
+        -4.2
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775370,
+      "ground": 6908262,
+      "intensity": 0.48
+    },
+    "key": {
+      "color": 16773340,
+      "intensity": 1.05,
+      "position": [
+        2.1,
+        3.05,
+        1.7
+      ],
+      "target": [
+        0,
+        0.2,
+        -0.4
+      ],
+      "shadowSpan": 9
+    },
+    "fill": {
+      "color": 11919840,
+      "intensity": 0.26,
+      "position": [
+        -3.4,
+        2.7,
+        2.0
+      ]
+    },
+    "points": [
+      {
+        "color": 16775128,
+        "intensity": 0.55,
+        "position": [
+          -2.8,
+          3.05,
+          0.0
+        ],
+        "distance": 5.5,
+        "decay": 2
+      },
+      {
+        "color": 16775128,
+        "intensity": 0.55,
+        "position": [
+          0.0,
+          3.05,
+          0.0
+        ],
+        "distance": 5.5,
+        "decay": 2
+      },
+      {
+        "color": 16775128,
+        "intensity": 0.55,
+        "position": [
+          2.8,
+          3.05,
+          0.0
+        ],
+        "distance": 5.5,
+        "decay": 2
+      },
+      {
+        "color": 16775128,
+        "intensity": 0.4,
+        "position": [
+          -2.7,
+          2.7,
+          3.15
+        ],
+        "distance": 4.2,
+        "decay": 2
+      },
+      {
+        "color": 16775128,
+        "intensity": 0.35,
+        "position": [
+          2.55,
+          2.5,
+          -2.55
+        ],
+        "distance": 4.0,
+        "decay": 2
+      }
+    ]
+  },
+  "acceptance": {
+    "shots": [
+      "toon default",
+      "toon corner",
+      "toon close",
+      "unlit default"
+    ],
+    "must_read": [
+      "Pegboard tool wall with hammers, saws, wrenches, pliers, and screwdrivers neatly hung.",
+      "Colorful fastener bins with aisle labels, paint cans and rollers, cutting counter with a measuring rule, key/checkout with a staff stool behind it.",
+      "Signage reads HARDWARE & TOOLS. Ceiling is beamed with fluorescent troffers. All cameras stand inside under the ceiling."
+    ]
+  }
+}
