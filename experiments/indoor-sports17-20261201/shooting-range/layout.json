@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "title": "Indoor Shooting Range",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 10.4,
+      "depth": 13.6,
+      "height": 3.55
+    },
+    "notes": [
+      "Acoustic baffled indoor shooting hall with five divided booths: wooden and steel stalls, a shooting bench, ear-muff hooks, and an ammo tray in each lane.",
+      "Overhead target-carrier rails hang paper bullseye targets at varied distances. An angled steel backstop trap closes the downrange end. A high-contrast RANGE SAFETY sign is readable from the firing line."
+    ]
+  },
+  "anchors": {
+    "boothZ": 3.85,
+    "boothBackZ": 5.35,
+    "boothXs": [
+      -3.2,
+      -1.6,
+      0.0,
+      1.6,
+      3.2
+    ],
+    "targetZs": [
+      -0.7,
+      -2.4,
+      -4.15
+    ],
+    "backstopZ": -6.15,
+    "sign": {
+      "x": 0.0,
+      "y": 2.55,
+      "z": -6.68
+    }
+  },
+  "assets": {},
+  "instances": [],
+  "camera": {
+    "fov": 42,
+    "position": [
+      2.35,
+      1.92,
+      6.15
+    ],
+    "target": [
+      0.15,
+      1.18,
+      -2.1
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "fov": 42,
+      "position": [
+        2.35,
+        1.92,
+        6.15
+      ],
+      "target": [
+        0.15,
+        1.18,
+        -2.1
+      ]
+    },
+    "corner": {
+      "fov": 42,
+      "position": [
+        -1.55,
+        1.88,
+        6.1
+      ],
+      "target": [
+        0.35,
+        1.15,
+        -2.0
+      ]
+    },
+    "close": {
+      "fov": 38,
+      "position": [
+        1.28,
+        1.3,
+        5.05
+      ],
+      "target": [
+        1.55,
+        1.08,
+        -1.2
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": "#f0f4e8",
+      "ground": "#3a4034",
+      "intensity": 0.6
+    },
+    "key": {
+      "color": "#fff8e8",
+      "intensity": 1.0,
+      "position": [
+        2,
+        11,
+        4
+      ]
+    },
+    "fill": {
+      "color": "#b0c0c8",
+      "intensity": 0.36,
+      "position": [
+        -5,
+        5.5,
+        3
+      ]
+    },
+    "points": [
+      {
+        "color": "#f0ffe0",
+        "intensity": 0.4,
+        "position": [
+          0,
+          2.7,
+          4.4
+        ],
+        "distance": 5,
+        "decay": 2
+      },
+      {
+        "color": "#f0ffe0",
+        "intensity": 0.35,
+        "position": [
+          -2.4,
+          2.7,
+          0.5
+        ],
+        "distance": 5,
+        "decay": 2
+      },
+      {
+        "color": "#f0ffe0",
+        "intensity": 0.35,
+        "position": [
+          2.4,
+          2.7,
+          0.5
+        ],
+        "distance": 5,
+        "decay": 2
+      },
+      {
+        "color": "#fff0c0",
+        "intensity": 0.4,
+        "position": [
+          0,
+          2.6,
+          -3.6
+        ],
+        "distance": 5,
+        "decay": 2
+      }
+    ]
+  },
+  "shell": {
+    "floorColor": "#3a3a36",
+    "wallColor": "#c8c2b4",
+    "brickColor": "#4a463c",
+    "woodColor": "#3a3228",
+    "beamColor": "#3a3a38",
+    "ceilingColor": "#d8d4c8",
+    "soffitColor": "#e0dcd0",
+    "foundColor": "#2a2a26",
+    "wallOuter": "#3a3a34",
+    "outsideColor": "#3a3c34",
+    "clearColor": "#1c1e18",
+    "fogColor": "#c0bcaa",
+    "fogNear": 22,
+    "fogFar": 48
+  }
+}

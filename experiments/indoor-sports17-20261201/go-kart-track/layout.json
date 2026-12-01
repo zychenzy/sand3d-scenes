@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "title": "Indoor Go-Kart Track",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 14.0,
+      "depth": 11.6,
+      "height": 4.15
+    },
+    "notes": [
+      "Indoor asphalt hairpin with red and white painted curbing, stacked black/red/white tire barriers, and an overhead START / FINISH light gantry.",
+      "A pit-lane bay holds detailed low-slung go-karts (chassis, seat, steering wheel, side pods, slick wheels, rear engine). A helmet rack and a digital lap-time leaderboard sit at the pit."
+    ]
+  },
+  "anchors": {
+    "hairpin": {
+      "x": -3.7,
+      "z": -0.35,
+      "r": 2.85
+    },
+    "gantry": {
+      "x": 1.6,
+      "z": -3.55
+    },
+    "pit": {
+      "x": 4.15,
+      "z": 4.35
+    },
+    "leaderboard": {
+      "x": -3.35,
+      "y": 2.85,
+      "z": -5.68
+    }
+  },
+  "assets": {
+    "museum_bench": {
+      "glb": "assets/museum_bench__0025f9484fc6.glb",
+      "targetHeight": 0.48,
+      "tint": "#3a3a40"
+    }
+  },
+  "instances": [
+    {
+      "id": "bench_pit_1",
+      "kind": "museum_bench",
+      "position": [
+        6.15,
+        0,
+        3.55
+      ],
+      "rotationY": -1.5708
+    }
+  ],
+  "camera": {
+    "fov": 46,
+    "position": [
+      5.35,
+      2.62,
+      5.35
+    ],
+    "target": [
+      -0.6,
+      0.7,
+      -1.0
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "fov": 46,
+      "position": [
+        5.35,
+        2.62,
+        5.35
+      ],
+      "target": [
+        -0.6,
+        0.7,
+        -1.0
+      ]
+    },
+    "corner": {
+      "fov": 46,
+      "position": [
+        -6.15,
+        2.38,
+        4.35
+      ],
+      "target": [
+        -0.4,
+        0.95,
+        -1.5
+      ]
+    },
+    "close": {
+      "fov": 40,
+      "position": [
+        4.55,
+        0.98,
+        3.2
+      ],
+      "target": [
+        3.05,
+        0.4,
+        4.45
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": "#e8eef6",
+      "ground": "#2a2c30",
+      "intensity": 0.58
+    },
+    "key": {
+      "color": "#fff8f0",
+      "intensity": 1.05,
+      "position": [
+        5,
+        12.5,
+        6
+      ]
+    },
+    "fill": {
+      "color": "#a8b8c8",
+      "intensity": 0.34,
+      "position": [
+        -6,
+        6,
+        4
+      ]
+    },
+    "points": [
+      {
+        "color": "#ffe0a0",
+        "intensity": 0.4,
+        "position": [
+          1.6,
+          3.2,
+          -3.5
+        ],
+        "distance": 5.5,
+        "decay": 2
+      },
+      {
+        "color": "#e0f0ff",
+        "intensity": 0.35,
+        "position": [
+          -3.7,
+          3.0,
+          -0.3
+        ],
+        "distance": 5.5,
+        "decay": 2
+      },
+      {
+        "color": "#ffe0a0",
+        "intensity": 0.4,
+        "position": [
+          4.2,
+          2.6,
+          4.2
+        ],
+        "distance": 4.5,
+        "decay": 2
+      },
+      {
+        "color": "#fff0c0",
+        "intensity": 0.3,
+        "position": [
+          0,
+          3.1,
+          1.5
+        ],
+        "distance": 5,
+        "decay": 2
+      }
+    ]
+  },
+  "shell": {
+    "floorColor": "#2a2a2c",
+    "wallColor": "#c8c4bc",
+    "brickColor": "#3a3a3e",
+    "woodColor": "#3a3a3e",
+    "beamColor": "#3a3a40",
+    "ceilingColor": "#d8d6d0",
+    "soffitColor": "#e0ded8",
+    "foundColor": "#2a2a2c",
+    "wallOuter": "#3a3a3e",
+    "outsideColor": "#2a2c30",
+    "clearColor": "#16181c",
+    "fogColor": "#b0b4b8",
+    "fogNear": 24,
+    "fogFar": 52
+  }
+}

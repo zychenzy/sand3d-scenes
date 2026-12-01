@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "title": "Batting cage",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 11.2,
+      "depth": 16.8,
+      "height": 4.6
+    },
+    "notes": [
+      "Indoor baseball batting cage: a green turf floor with two suspended dark nylon-netting lanes hung from overhead cables.",
+      "A wheeled pitching machine sits behind a protective L-screen at the far end of each lane, aimed at a white home plate and batter's box mat.",
+      "A wall bat rack holds aluminum and wood bats, a bucket of baseballs and a helmet shelf sit near the plates, under bright industrial cage lighting."
+    ]
+  },
+  "anchors": {
+    "laneA": {
+      "x": -2.5,
+      "z": 0,
+      "w": 3.2,
+      "d": 14.4
+    },
+    "laneB": {
+      "x": 1.7,
+      "z": 0,
+      "w": 3.2,
+      "d": 14.4
+    },
+    "machine": {
+      "x": -2.5,
+      "z": 5.85
+    },
+    "homePlate": {
+      "x": -2.5,
+      "z": -6.15
+    },
+    "batRack": {
+      "x": -5.35,
+      "z": -5.4
+    }
+  },
+  "assets": {},
+  "instances": [],
+  "shell": {
+    "floorColor": "#3a5a32",
+    "wallColor": "#d8d2c6",
+    "brickColor": "#5a5850",
+    "woodColor": "#3a3a36",
+    "beamColor": "#2e2e2c",
+    "ceilingColor": "#c8c6be",
+    "soffitColor": "#c2c0b8",
+    "foundColor": "#2a2c28",
+    "wallOuter": "#3a3c38",
+    "outsideColor": "#3a3c38",
+    "clearColor": "#4a4c46",
+    "fogColor": "#c4c2b8",
+    "fogNear": 26,
+    "fogFar": 65,
+    "corniceColor": "#3a3c38"
+  },
+  "camera": {
+    "fov": 42,
+    "position": [
+      -0.4,
+      2.05,
+      -7.65
+    ],
+    "target": [
+      0.15,
+      0.95,
+      2.2
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "position": [
+        -0.4,
+        2.05,
+        -7.65
+      ],
+      "target": [
+        0.15,
+        0.95,
+        2.2
+      ],
+      "fov": 42
+    },
+    "corner": {
+      "position": [
+        -0.4,
+        2.15,
+        7.45
+      ],
+      "target": [
+        -0.2,
+        0.95,
+        -2.6
+      ],
+      "fov": 42
+    },
+    "close": {
+      "position": [
+        -4.35,
+        1.38,
+        -7.7
+      ],
+      "target": [
+        -2.7,
+        0.42,
+        -6.0
+      ],
+      "fov": 36
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16776620,
+      "ground": 5270090,
+      "intensity": 0.85
+    },
+    "key": {
+      "color": 16777200,
+      "intensity": 1.2,
+      "position": [
+        5,
+        12,
+        -3
+      ]
+    },
+    "fill": {
+      "color": 11599808,
+      "intensity": 0.55,
+      "position": [
+        -6,
+        6,
+        4
+      ]
+    },
+    "points": [
+      {
+        "color": 16777180,
+        "intensity": 0.55,
+        "position": [
+          -2.35,
+          4.05,
+          -3
+        ],
+        "distance": 8,
+        "decay": 2
+      },
+      {
+        "color": 16777180,
+        "intensity": 0.55,
+        "position": [
+          1.55,
+          4.05,
+          -3
+        ],
+        "distance": 8,
+        "decay": 2
+      },
+      {
+        "color": 16777180,
+        "intensity": 0.5,
+        "position": [
+          -2.35,
+          4.05,
+          3
+        ],
+        "distance": 8,
+        "decay": 2
+      },
+      {
+        "color": 16777180,
+        "intensity": 0.5,
+        "position": [
+          1.55,
+          4.05,
+          3
+        ],
+        "distance": 8,
+        "decay": 2
+      }
+    ]
+  },
+  "acceptance": {
+    "shots": [
+      "toon default",
+      "toon corner",
+      "toon close",
+      "unlit default"
+    ],
+    "must_read": [
+      "Two nylon batting-cage lanes on green turf, each with a pitching machine, L-screen, and home plate.",
+      "A bat rack, baseball bucket, and helmet shelf stay readable in the close shot."
+    ]
+  }
+}

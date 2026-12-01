@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "title": "Futsal pitch",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 13.0,
+      "depth": 19.0,
+      "height": 6.2
+    },
+    "notes": [
+      "Indoor five-a-side futsal hall: a blue court with a wood runoff, crisp white center circle, penalty arcs, and touchlines.",
+      "Low perimeter dasher boards carry clean club and sponsor panels. Two red-and-white goals have fine net planes.",
+      "A rolling ball rack, a team bench, and a digital wall scoreboard sit along the sideline."
+    ]
+  },
+  "anchors": {
+    "pitch": {
+      "x": -0.45,
+      "z": 0,
+      "w": 9.0,
+      "d": 16.0
+    },
+    "goalA": {
+      "x": -0.45,
+      "z": -8.0
+    },
+    "goalB": {
+      "x": -0.45,
+      "z": 8.0
+    },
+    "bench": {
+      "x": 5.15,
+      "z": -1.6
+    },
+    "scoreboard": {
+      "x": 6.32,
+      "y": 2.7,
+      "z": 0
+    }
+  },
+  "assets": {},
+  "instances": [],
+  "shell": {
+    "floorColor": "#c4a06a",
+    "wallColor": "#e8e6e0",
+    "brickColor": "#4a5060",
+    "woodColor": "#3a3e44",
+    "beamColor": "#2e3238",
+    "ceilingColor": "#d8dce0",
+    "soffitColor": "#d0d4d8",
+    "foundColor": "#2a2e34",
+    "wallOuter": "#3a4048",
+    "outsideColor": "#3a4248",
+    "clearColor": "#3a4a58",
+    "fogColor": "#c8d0d6",
+    "fogNear": 30,
+    "fogFar": 75,
+    "corniceColor": "#3a4046"
+  },
+  "camera": {
+    "fov": 44,
+    "position": [
+      -5.35,
+      2.65,
+      -7.55
+    ],
+    "target": [
+      0.5,
+      1.15,
+      1.6
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "position": [
+        -5.35,
+        2.65,
+        -7.55
+      ],
+      "target": [
+        0.5,
+        1.15,
+        1.6
+      ],
+      "fov": 44
+    },
+    "corner": {
+      "position": [
+        5.25,
+        3.15,
+        6.85
+      ],
+      "target": [
+        -0.4,
+        1.05,
+        -1.2
+      ],
+      "fov": 42
+    },
+    "close": {
+      "position": [
+        2.85,
+        1.45,
+        -5.85
+      ],
+      "target": [
+        -0.35,
+        0.95,
+        -7.85
+      ],
+      "fov": 36
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775598,
+      "ground": 6187370,
+      "intensity": 0.8
+    },
+    "key": {
+      "color": 16777200,
+      "intensity": 1.08,
+      "position": [
+        6,
+        15,
+        5
+      ]
+    },
+    "fill": {
+      "color": 11599840,
+      "intensity": 0.4,
+      "position": [
+        -7,
+        8,
+        -4
+      ]
+    },
+    "points": [
+      {
+        "color": 16777215,
+        "intensity": 0.48,
+        "position": [
+          -0.45,
+          5.5,
+          -4
+        ],
+        "distance": 11,
+        "decay": 2
+      },
+      {
+        "color": 16777215,
+        "intensity": 0.48,
+        "position": [
+          -0.45,
+          5.5,
+          0
+        ],
+        "distance": 11,
+        "decay": 2
+      },
+      {
+        "color": 16777215,
+        "intensity": 0.48,
+        "position": [
+          -0.45,
+          5.5,
+          4
+        ],
+        "distance": 11,
+        "decay": 2
+      }
+    ]
+  },
+  "acceptance": {
+    "shots": [
+      "toon default",
+      "toon corner",
+      "toon close",
+      "unlit default"
+    ],
+    "must_read": [
+      "A blue futsal pitch with white markings, dasher boards, and two red-and-white goals.",
+      "The digital scoreboard, team bench, and ball rack stay readable."
+    ]
+  }
+}

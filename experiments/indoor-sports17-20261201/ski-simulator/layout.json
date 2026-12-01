@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "title": "Ski simulator",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 11.0,
+      "depth": 8.6,
+      "height": 3.5
+    },
+    "notes": [
+      "Indoor ski-simulator studio: a large tilted white endless belt with raised side bumpers, front safety handrail and control console.",
+      "A full-width pale-framed mirror and a slope display occupy the front wall. A wall rack holds colorful skis, snowboards and poles. A boot-changing bench sits by the door."
+    ]
+  },
+  "anchors": {
+    "simulator": {
+      "x": 0,
+      "z": -0.2
+    },
+    "mirror": {
+      "z": -4.22
+    },
+    "rack": {
+      "x": 5.15,
+      "z": -1.35
+    },
+    "bench": {
+      "x": -2.05,
+      "z": 3.35
+    },
+    "screen": {
+      "x": 0,
+      "y": 2.62,
+      "z": -4.16
+    }
+  },
+  "assets": {
+    "museum_bench": {
+      "glb": "assets/museum_bench__0025f9484fc6.glb",
+      "targetHeight": 0.46
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.46
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.3,
+      "tint": "#3a6a8a"
+    }
+  },
+  "instances": [
+    {
+      "id": "bench_boots",
+      "kind": "museum_bench",
+      "position": [
+        -2.05,
+        0,
+        3.35
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pot_door_l",
+      "kind": "flowerpot",
+      "position": [
+        -1.55,
+        0,
+        3.9
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "pot_door_r",
+      "kind": "flowerpot",
+      "position": [
+        1.55,
+        0,
+        3.9
+      ],
+      "rotationY": 1.1
+    },
+    {
+      "id": "pendant_sim",
+      "kind": "pendant_lamp",
+      "position": [
+        -2.4,
+        2.7,
+        -0.4
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_mid",
+      "kind": "pendant_lamp",
+      "position": [
+        2.2,
+        2.7,
+        1.0
+      ],
+      "rotationY": 0
+    }
+  ],
+  "shell": {
+    "floorColor": "#c8d0d6",
+    "wallColor": "#e8eef3",
+    "woodColor": "#3a4a58",
+    "ceilingColor": "#eef3f6",
+    "clearColor": "#1a2836",
+    "fog": false
+  },
+  "camera": {
+    "position": [
+      0.3,
+      2.12,
+      3.62
+    ],
+    "target": [
+      1.25,
+      1.18,
+      -0.8
+    ],
+    "fov": 50
+  },
+  "cameraPresets": {
+    "default": {
+      "position": [
+        0.3,
+        2.12,
+        3.62
+      ],
+      "target": [
+        1.25,
+        1.18,
+        -0.8
+      ],
+      "fov": 50
+    },
+    "corner": {
+      "position": [
+        -4.15,
+        2.05,
+        3.25
+      ],
+      "target": [
+        0.7,
+        1.15,
+        -0.7
+      ],
+      "fov": 48
+    },
+    "close": {
+      "position": [
+        0.22,
+        1.48,
+        0.42
+      ],
+      "target": [
+        0.0,
+        1.2,
+        -2.28
+      ],
+      "fov": 40
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775370,
+      "ground": 4342338,
+      "intensity": 0.5
+    },
+    "key": {
+      "color": 16773340,
+      "intensity": 1.12,
+      "position": [
+        2.0,
+        3.05,
+        1.7
+      ],
+      "target": [
+        0,
+        0.4,
+        -0.5
+      ],
+      "shadowSpan": 9.5,
+      "shadowFar": 32,
+      "shadowNear": 0.5
+    },
+    "fill": {
+      "color": 11919840,
+      "intensity": 0.32,
+      "position": [
+        -3.0,
+        2.7,
+        2.0
+      ]
+    },
+    "points": [
+      {
+        "color": 16775128,
+        "intensity": 0.42,
+        "position": [
+          0,
+          3.15,
+          -2.4
+        ],
+        "distance": 6,
+        "decay": 2
+      },
+      {
+        "color": 14281472,
+        "intensity": 0.38,
+        "position": [
+          -2.2,
+          3.15,
+          0.4
+        ],
+        "distance": 6,
+        "decay": 2
+      },
+      {
+        "color": 14281472,
+        "intensity": 0.38,
+        "position": [
+          2.2,
+          3.15,
+          0.4
+        ],
+        "distance": 6,
+        "decay": 2
+      },
+      {
+        "color": 16775128,
+        "intensity": 0.32,
+        "position": [
+          0,
+          3.15,
+          2.2
+        ],
+        "distance": 5.5,
+        "decay": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "title": "Pickleball court",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 11.4,
+      "depth": 16.6,
+      "height": 5.2
+    },
+    "notes": [
+      "Indoor pickleball gym: a two-tone blue and green hard court with crisp white non-volley (kitchen) lines, a center line, and baselines.",
+      "A low portable net sits on a metal frame. Dark green perimeter divider netting hangs along the hall sides.",
+      "A ball hopper of perforated yellow pickleballs, a wall paddle rack, a spectator bench, and bright gym ceiling lights complete the room."
+    ]
+  },
+  "anchors": {
+    "court": {
+      "x": -0.55,
+      "z": 0,
+      "w": 6.2,
+      "d": 13.4
+    },
+    "net": {
+      "x": -0.55,
+      "z": 0,
+      "w": 6.2,
+      "h": 0.86
+    },
+    "hopper": {
+      "x": 3.55,
+      "z": -1.85
+    },
+    "paddleRack": {
+      "x": 5.55,
+      "z": -3.2
+    },
+    "bench": {
+      "x": 4.15,
+      "z": 3.4
+    }
+  },
+  "assets": {},
+  "instances": [],
+  "shell": {
+    "floorColor": "#7a7e82",
+    "wallColor": "#ece8de",
+    "brickColor": "#4a5850",
+    "woodColor": "#2c322e",
+    "beamColor": "#2c322e",
+    "ceilingColor": "#e4e4dc",
+    "soffitColor": "#dddcd4",
+    "foundColor": "#2a302c",
+    "wallOuter": "#3a4440",
+    "outsideColor": "#3a4640",
+    "clearColor": "#4a5a50",
+    "fogColor": "#d0d4c8",
+    "fogNear": 28,
+    "fogFar": 70,
+    "corniceColor": "#3a403c"
+  },
+  "camera": {
+    "fov": 42,
+    "position": [
+      4.45,
+      3.05,
+      6.35
+    ],
+    "target": [
+      -0.5,
+      0.9,
+      -0.9
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "position": [
+        4.45,
+        3.05,
+        6.35
+      ],
+      "target": [
+        -0.5,
+        0.9,
+        -0.9
+      ],
+      "fov": 42
+    },
+    "corner": {
+      "position": [
+        -4.55,
+        2.15,
+        -6.55
+      ],
+      "target": [
+        0.4,
+        0.9,
+        1.2
+      ],
+      "fov": 44
+    },
+    "close": {
+      "position": [
+        3.05,
+        1.35,
+        0.35
+      ],
+      "target": [
+        3.85,
+        1.05,
+        -2.15
+      ],
+      "fov": 36
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16776656,
+      "ground": 6324880,
+      "intensity": 0.85
+    },
+    "key": {
+      "color": 16777200,
+      "intensity": 1.1,
+      "position": [
+        5,
+        13,
+        4
+      ]
+    },
+    "fill": {
+      "color": 12632256,
+      "intensity": 0.52,
+      "position": [
+        -6,
+        7,
+        -3
+      ]
+    },
+    "points": [
+      {
+        "color": 16777215,
+        "intensity": 0.48,
+        "position": [
+          -0.55,
+          4.55,
+          -3.4
+        ],
+        "distance": 9,
+        "decay": 2
+      },
+      {
+        "color": 16777215,
+        "intensity": 0.48,
+        "position": [
+          -0.55,
+          4.55,
+          0
+        ],
+        "distance": 9,
+        "decay": 2
+      },
+      {
+        "color": 16777215,
+        "intensity": 0.48,
+        "position": [
+          -0.55,
+          4.55,
+          3.4
+        ],
+        "distance": 9,
+        "decay": 2
+      }
+    ]
+  },
+  "acceptance": {
+    "shots": [
+      "toon default",
+      "toon corner",
+      "toon close",
+      "unlit default"
+    ],
+    "must_read": [
+      "A two-tone blue/green pickleball court with a low net and crisp white kitchen lines.",
+      "A hopper of yellow perforated balls, a wall paddle rack, and a spectator bench are clearly staged."
+    ]
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "title": "Weightlifting box",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 12.2,
+      "depth": 10.0,
+      "height": 4.0
+    },
+    "notes": [
+      "Industrial Olympic weightlifting gym with two oak-center black-rubber lifting platforms and steel squat racks loaded with barbells.",
+      "Color-coded bumper plate trees (red, blue, yellow, green), a standing chalk bowl, a wall LED gym timer, a kettlebell rack, and a clean wall banner."
+    ]
+  },
+  "anchors": {
+    "platformA": {
+      "x": -2.7,
+      "z": -0.25,
+      "w": 3.0,
+      "d": 3.0
+    },
+    "platformB": {
+      "x": 2.7,
+      "z": -0.25,
+      "w": 3.0,
+      "d": 3.0
+    },
+    "timer": {
+      "x": 0,
+      "y": 2.45,
+      "z": -4.88
+    },
+    "chalk": {
+      "x": 0,
+      "z": 1.2
+    },
+    "kettlebells": {
+      "x": -5.15,
+      "z": 1.55
+    }
+  },
+  "assets": {
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.48
+    },
+    "thermos": {
+      "glb": "assets/thermos__c85ee7b8828b.glb",
+      "targetHeight": 0.26
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.3,
+      "tint": "#c0392b"
+    }
+  },
+  "instances": [
+    {
+      "id": "thermos_1",
+      "kind": "thermos",
+      "position": [
+        0.28,
+        0,
+        1.55
+      ],
+      "rotationY": 0.2
+    },
+    {
+      "id": "pot_door_l",
+      "kind": "flowerpot",
+      "position": [
+        -1.6,
+        0,
+        4.55
+      ],
+      "rotationY": 0.3
+    },
+    {
+      "id": "pot_door_r",
+      "kind": "flowerpot",
+      "position": [
+        1.6,
+        0,
+        4.55
+      ],
+      "rotationY": 0.9
+    },
+    {
+      "id": "pendant_a",
+      "kind": "pendant_lamp",
+      "position": [
+        -2.7,
+        3.1,
+        -0.2
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_b",
+      "kind": "pendant_lamp",
+      "position": [
+        2.7,
+        3.1,
+        -0.2
+      ],
+      "rotationY": 0
+    }
+  ],
+  "shell": {
+    "floorColor": "#2c2c30",
+    "wallColor": "#d8d2c8",
+    "woodColor": "#3a3a3e",
+    "ceilingColor": "#e4e0d8",
+    "clearColor": "#1a1a1c",
+    "fog": false
+  },
+  "camera": {
+    "position": [
+      4.2,
+      2.2,
+      4.0
+    ],
+    "target": [
+      0.05,
+      1.05,
+      -0.7
+    ],
+    "fov": 46
+  },
+  "cameraPresets": {
+    "default": {
+      "position": [
+        4.2,
+        2.2,
+        4.0
+      ],
+      "target": [
+        0.05,
+        1.05,
+        -0.7
+      ],
+      "fov": 46
+    },
+    "corner": {
+      "position": [
+        -4.85,
+        2.18,
+        3.9
+      ],
+      "target": [
+        0.4,
+        1.0,
+        -0.55
+      ],
+      "fov": 48
+    },
+    "close": {
+      "position": [
+        1.4,
+        1.22,
+        1.7
+      ],
+      "target": [
+        0.05,
+        0.68,
+        0.25
+      ],
+      "fov": 40
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775370,
+      "ground": 4342338,
+      "intensity": 0.5
+    },
+    "key": {
+      "color": 16773340,
+      "intensity": 1.12,
+      "position": [
+        2.4,
+        3.5,
+        2.0
+      ],
+      "target": [
+        0,
+        0.3,
+        -0.4
+      ],
+      "shadowSpan": 11,
+      "shadowFar": 32,
+      "shadowNear": 0.5
+    },
+    "fill": {
+      "color": 11919840,
+      "intensity": 0.3,
+      "position": [
+        -3.2,
+        2.8,
+        2.2
+      ]
+    },
+    "points": [
+      {
+        "color": 16775128,
+        "intensity": 0.45,
+        "position": [
+          -2.6,
+          3.55,
+          -0.3
+        ],
+        "distance": 6,
+        "decay": 2
+      },
+      {
+        "color": 16775128,
+        "intensity": 0.45,
+        "position": [
+          2.6,
+          3.55,
+          -0.3
+        ],
+        "distance": 6,
+        "decay": 2
+      },
+      {
+        "color": 16775128,
+        "intensity": 0.35,
+        "position": [
+          0,
+          3.55,
+          2.0
+        ],
+        "distance": 6,
+        "decay": 2
+      },
+      {
+        "color": 16775128,
+        "intensity": 0.32,
+        "position": [
+          0,
+          3.55,
+          -2.6
+        ],
+        "distance": 5.5,
+        "decay": 2
+      }
+    ]
+  }
+}
