@@ -1,0 +1,517 @@
+{
+  "meta": {
+    "title": "Pizzeria Forno",
+    "units": "metres",
+    "style": "Toon hard stepped",
+    "room": {
+      "width": 10.6,
+      "depth": 8.0,
+      "height": 3.3
+    },
+    "notes": [
+      "Neighborhood pizzeria with a brick wood-fired oven, prep counter, hanging pans, and checkered dining tables.",
+      "Dining-chair front is +Z at rotation 0."
+    ]
+  },
+  "places": {
+    "tables": [
+      {
+        "id": "t1",
+        "x": 2.25,
+        "z": 1.55,
+        "w": 1.15,
+        "d": 1.15,
+        "top": 0.74
+      },
+      {
+        "id": "t2",
+        "x": 2.25,
+        "z": -0.65,
+        "w": 1.15,
+        "d": 1.15,
+        "top": 0.74
+      },
+      {
+        "id": "t3",
+        "x": -0.15,
+        "z": 1.85,
+        "w": 1.15,
+        "d": 1.15,
+        "top": 0.74
+      }
+    ],
+    "oven": {
+      "x": -2.45,
+      "z": -3.15,
+      "w": 2.4,
+      "d": 1.7,
+      "h": 1.15
+    },
+    "prep": {
+      "x": -2.05,
+      "z": -1.82,
+      "w": 3.4,
+      "d": 0.78,
+      "h": 0.95
+    },
+    "menu": {
+      "x": 5.08,
+      "y": 1.85,
+      "z": 0.7,
+      "w": 0.08,
+      "h": 1.15,
+      "d": 0.9
+    }
+  },
+  "assets": {
+    "dining_chair": {
+      "glb": "assets/dining_chair__5e1f7a56da4a.glb",
+      "targetHeight": 0.9,
+      "hx": 0.26,
+      "hz": 0.28
+    },
+    "square_table": {
+      "glb": "assets/square_table__7aaf2767b5f0.glb",
+      "targetHeight": 0.74,
+      "hx": 0.58,
+      "hz": 0.58
+    },
+    "tray_napkin": {
+      "glb": "assets/tray_napkin__86821ece655f.glb",
+      "targetHeight": 0.05,
+      "hx": 0.22,
+      "hz": 0.16
+    },
+    "jam_jar": {
+      "glb": "assets/jam_jar__4e43eb29aa14.glb",
+      "targetHeight": 0.16,
+      "hx": 0.05,
+      "hz": 0.05
+    },
+    "chalkboard": {
+      "glb": "assets/chalkboard__72286e591df6.glb",
+      "targetHeight": 1.35,
+      "hx": 0.08,
+      "hz": 0.55
+    },
+    "cup_mug": {
+      "glb": "assets/cup_mug__6da6f7f87b8d.glb",
+      "targetHeight": 0.09,
+      "hx": 0.05,
+      "hz": 0.05
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.3,
+      "hx": 0.12,
+      "hz": 0.12,
+      "tint": "#c45a3a"
+    }
+  },
+  "instances": [
+    {
+      "id": "table_t1",
+      "kind": "square_table",
+      "position": [
+        2.25,
+        0,
+        1.55
+      ],
+      "rotationY": 0.0,
+      "zone": "seating",
+      "table": "t1"
+    },
+    {
+      "id": "chair_t1_n",
+      "kind": "dining_chair",
+      "position": [
+        2.25,
+        0,
+        0.73
+      ],
+      "rotationY": 0.0,
+      "zone": "seating",
+      "table": "t1"
+    },
+    {
+      "id": "chair_t1_s",
+      "kind": "dining_chair",
+      "position": [
+        2.25,
+        0,
+        2.37
+      ],
+      "rotationY": 3.1416,
+      "zone": "seating",
+      "table": "t1"
+    },
+    {
+      "id": "chair_t1_e",
+      "kind": "dining_chair",
+      "position": [
+        3.07,
+        0,
+        1.55
+      ],
+      "rotationY": -1.5708,
+      "zone": "seating",
+      "table": "t1"
+    },
+    {
+      "id": "chair_t1_w",
+      "kind": "dining_chair",
+      "position": [
+        1.43,
+        0,
+        1.55
+      ],
+      "rotationY": 1.5708,
+      "zone": "seating",
+      "table": "t1"
+    },
+    {
+      "id": "cup_t1",
+      "kind": "cup_mug",
+      "position": [
+        2.37,
+        0.76,
+        1.47
+      ],
+      "rotationY": 0.4,
+      "zone": "seating"
+    },
+    {
+      "id": "table_t2",
+      "kind": "square_table",
+      "position": [
+        2.25,
+        0,
+        -0.65
+      ],
+      "rotationY": 0.0,
+      "zone": "seating",
+      "table": "t2"
+    },
+    {
+      "id": "chair_t2_n",
+      "kind": "dining_chair",
+      "position": [
+        2.25,
+        0,
+        -1.47
+      ],
+      "rotationY": 0.0,
+      "zone": "seating",
+      "table": "t2"
+    },
+    {
+      "id": "chair_t2_s",
+      "kind": "dining_chair",
+      "position": [
+        2.25,
+        0,
+        0.17
+      ],
+      "rotationY": 3.1416,
+      "zone": "seating",
+      "table": "t2"
+    },
+    {
+      "id": "chair_t2_e",
+      "kind": "dining_chair",
+      "position": [
+        3.07,
+        0,
+        -0.65
+      ],
+      "rotationY": -1.5708,
+      "zone": "seating",
+      "table": "t2"
+    },
+    {
+      "id": "chair_t2_w",
+      "kind": "dining_chair",
+      "position": [
+        1.43,
+        0,
+        -0.65
+      ],
+      "rotationY": 1.5708,
+      "zone": "seating",
+      "table": "t2"
+    },
+    {
+      "id": "cup_t2",
+      "kind": "cup_mug",
+      "position": [
+        2.37,
+        0.76,
+        -0.73
+      ],
+      "rotationY": 0.4,
+      "zone": "seating"
+    },
+    {
+      "id": "table_t3",
+      "kind": "square_table",
+      "position": [
+        -0.15,
+        0,
+        1.85
+      ],
+      "rotationY": 0.0,
+      "zone": "seating",
+      "table": "t3"
+    },
+    {
+      "id": "chair_t3_n",
+      "kind": "dining_chair",
+      "position": [
+        -0.15,
+        0,
+        1.03
+      ],
+      "rotationY": 0.0,
+      "zone": "seating",
+      "table": "t3"
+    },
+    {
+      "id": "chair_t3_s",
+      "kind": "dining_chair",
+      "position": [
+        -0.15,
+        0,
+        2.67
+      ],
+      "rotationY": 3.1416,
+      "zone": "seating",
+      "table": "t3"
+    },
+    {
+      "id": "chair_t3_e",
+      "kind": "dining_chair",
+      "position": [
+        0.67,
+        0,
+        1.85
+      ],
+      "rotationY": -1.5708,
+      "zone": "seating",
+      "table": "t3"
+    },
+    {
+      "id": "chair_t3_w",
+      "kind": "dining_chair",
+      "position": [
+        -0.97,
+        0,
+        1.85
+      ],
+      "rotationY": 1.5708,
+      "zone": "seating",
+      "table": "t3"
+    },
+    {
+      "id": "cup_t3",
+      "kind": "cup_mug",
+      "position": [
+        -0.03,
+        0.76,
+        1.77
+      ],
+      "rotationY": 0.4,
+      "zone": "seating"
+    },
+    {
+      "id": "tray_dough",
+      "kind": "tray_napkin",
+      "position": [
+        -1.15,
+        0.96,
+        -1.8
+      ],
+      "rotationY": 0.05,
+      "zone": "prep"
+    },
+    {
+      "id": "jar_oregano",
+      "kind": "jam_jar",
+      "position": [
+        -2.85,
+        0.96,
+        -1.72
+      ],
+      "rotationY": 0.3,
+      "zone": "prep"
+    },
+    {
+      "id": "jar_chili",
+      "kind": "jam_jar",
+      "position": [
+        -3.05,
+        0.96,
+        -1.84
+      ],
+      "rotationY": -0.4,
+      "zone": "prep"
+    },
+    {
+      "id": "board",
+      "kind": "chalkboard",
+      "position": [
+        4.85,
+        1.15,
+        -1.6
+      ],
+      "rotationY": -1.5708,
+      "zone": "decor"
+    },
+    {
+      "id": "pot_front",
+      "kind": "flowerpot",
+      "position": [
+        4.85,
+        0,
+        3.5
+      ],
+      "rotationY": 0.6,
+      "zone": "decor"
+    },
+    {
+      "id": "pot_left",
+      "kind": "flowerpot",
+      "position": [
+        -4.9,
+        0,
+        3.5
+      ],
+      "rotationY": 1.1,
+      "zone": "decor"
+    }
+  ],
+  "shell": {
+    "floorColor": "#c4a07a",
+    "wallColor": "#f3e6d4",
+    "dadoColor": "#8a4a32",
+    "trimColor": "#6a3a28",
+    "ceilingColor": "#f6eee4",
+    "beamColor": "#6a4030",
+    "clearColor": "#c8b09a",
+    "fogColor": "#c8b09a",
+    "fogNear": 16,
+    "fogFar": 40
+  },
+  "camera": {
+    "fov": 50,
+    "position": [
+      3.45,
+      1.58,
+      3.15
+    ],
+    "target": [
+      -0.6,
+      1.05,
+      -1.5
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "fov": 50,
+      "position": [
+        3.45,
+        1.58,
+        3.15
+      ],
+      "target": [
+        -0.6,
+        1.05,
+        -1.5
+      ]
+    },
+    "corner": {
+      "fov": 48,
+      "position": [
+        -4.35,
+        1.62,
+        3.15
+      ],
+      "target": [
+        -1.4,
+        1.1,
+        -1.9
+      ]
+    },
+    "close": {
+      "fov": 38,
+      "position": [
+        -1.05,
+        1.38,
+        -0.05
+      ],
+      "target": [
+        -2.85,
+        0.96,
+        -1.85
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": "#ffe6c8",
+      "ground": "#8a6248",
+      "intensity": 0.5
+    },
+    "key": {
+      "color": "#ffd4a0",
+      "intensity": 1.05,
+      "position": [
+        2.6,
+        4.4,
+        3.0
+      ],
+      "extent": 9,
+      "far": 26
+    },
+    "fill": {
+      "color": "#c8d4e8",
+      "intensity": 0.26,
+      "position": [
+        -3.2,
+        3.0,
+        -0.8
+      ]
+    },
+    "points": [
+      {
+        "color": "#ff8a32",
+        "intensity": 0.85,
+        "distance": 3.8,
+        "position": [
+          -2.45,
+          1.15,
+          -2.55
+        ]
+      },
+      {
+        "color": "#ffd7a0",
+        "intensity": 0.4,
+        "distance": 3.5,
+        "position": [
+          2.25,
+          1.9,
+          1.55
+        ]
+      },
+      {
+        "color": "#ffd7a0",
+        "intensity": 0.35,
+        "distance": 3.5,
+        "position": [
+          -0.15,
+          1.9,
+          1.85
+        ]
+      }
+    ]
+  }
+}

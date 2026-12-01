@@ -1,0 +1,489 @@
+{
+  "meta": {
+    "title": "Gelateria Artigianale",
+    "units": "metres",
+    "style": "Toon hard stepped",
+    "room": {
+      "width": 9.6,
+      "depth": 7.2,
+      "height": 3.18
+    },
+    "notes": [
+      "Bright Italian gelateria with a curved display case of pastel tubs, cone stacks, marble counter, and bistro seating.",
+      "Dining-chair front is +Z at rotation 0."
+    ]
+  },
+  "places": {
+    "tables": [
+      {
+        "id": "t1",
+        "x": -2.35,
+        "z": 1.55,
+        "w": 0.85,
+        "d": 0.85,
+        "top": 0.74
+      },
+      {
+        "id": "t2",
+        "x": 0.2,
+        "z": 1.85,
+        "w": 0.85,
+        "d": 0.85,
+        "top": 0.74
+      },
+      {
+        "id": "t3",
+        "x": 2.4,
+        "z": 1.45,
+        "w": 0.85,
+        "d": 0.85,
+        "top": 0.74
+      }
+    ],
+    "case": {
+      "x": 0.1,
+      "z": -2.55,
+      "w": 4.6,
+      "d": 0.9,
+      "h": 1.05
+    },
+    "counter": {
+      "x": 0.1,
+      "z": -2.08,
+      "w": 4.7,
+      "d": 0.42,
+      "h": 1.05
+    },
+    "menu": {
+      "x": 0.1,
+      "y": 2.02,
+      "z": -3.42,
+      "w": 2.85,
+      "h": 0.72
+    }
+  },
+  "assets": {
+    "dining_chair": {
+      "glb": "assets/dining_chair__5e1f7a56da4a.glb",
+      "targetHeight": 0.9,
+      "hx": 0.26,
+      "hz": 0.28
+    },
+    "round_table": {
+      "glb": "assets/round_table__49e5ede6a16d.glb",
+      "targetHeight": 0.74,
+      "hx": 0.42,
+      "hz": 0.42
+    },
+    "pos_terminal": {
+      "glb": "assets/pos_terminal__91c277a25bc3.glb",
+      "targetHeight": 0.18,
+      "hx": 0.12,
+      "hz": 0.08
+    },
+    "cash_register": {
+      "glb": "assets/cash_register__870f6ebb115a.glb",
+      "targetHeight": 0.28,
+      "hx": 0.16,
+      "hz": 0.14
+    },
+    "straw_holder": {
+      "glb": "assets/straw_holder__252f730f1a04.glb",
+      "targetHeight": 0.22,
+      "hx": 0.08,
+      "hz": 0.08
+    },
+    "jam_jar": {
+      "glb": "assets/jam_jar__4e43eb29aa14.glb",
+      "targetHeight": 0.16,
+      "hx": 0.05,
+      "hz": 0.05
+    },
+    "bar_stool": {
+      "glb": "assets/bar_stool__319fcb56afe8.glb",
+      "targetHeight": 0.95,
+      "hx": 0.2,
+      "hz": 0.2
+    },
+    "cup_mug": {
+      "glb": "assets/cup_mug__6da6f7f87b8d.glb",
+      "targetHeight": 0.09,
+      "hx": 0.05,
+      "hz": 0.05
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.3,
+      "hx": 0.12,
+      "hz": 0.12,
+      "tint": "#d98aa0"
+    }
+  },
+  "instances": [
+    {
+      "id": "chair_t1_s",
+      "kind": "dining_chair",
+      "position": [
+        -2.35,
+        0,
+        2.25
+      ],
+      "rotationY": 3.1416,
+      "zone": "seating",
+      "table": "t1"
+    },
+    {
+      "id": "chair_t1_n",
+      "kind": "dining_chair",
+      "position": [
+        -2.35,
+        0,
+        0.8500000000000001
+      ],
+      "rotationY": 0.0,
+      "zone": "seating",
+      "table": "t1"
+    },
+    {
+      "id": "table_t1",
+      "kind": "round_table",
+      "position": [
+        -2.35,
+        0,
+        1.55
+      ],
+      "rotationY": 0.2,
+      "zone": "seating",
+      "table": "t1"
+    },
+    {
+      "id": "cup_t1",
+      "kind": "cup_mug",
+      "position": [
+        -2.27,
+        0.74,
+        1.59
+      ],
+      "rotationY": 0.5,
+      "zone": "seating"
+    },
+    {
+      "id": "chair_t2_s",
+      "kind": "dining_chair",
+      "position": [
+        0.2,
+        0,
+        2.55
+      ],
+      "rotationY": 3.1416,
+      "zone": "seating",
+      "table": "t2"
+    },
+    {
+      "id": "chair_t2_n",
+      "kind": "dining_chair",
+      "position": [
+        0.2,
+        0,
+        1.1500000000000001
+      ],
+      "rotationY": 0.0,
+      "zone": "seating",
+      "table": "t2"
+    },
+    {
+      "id": "table_t2",
+      "kind": "round_table",
+      "position": [
+        0.2,
+        0,
+        1.85
+      ],
+      "rotationY": 0.2,
+      "zone": "seating",
+      "table": "t2"
+    },
+    {
+      "id": "cup_t2",
+      "kind": "cup_mug",
+      "position": [
+        0.28,
+        0.74,
+        1.8900000000000001
+      ],
+      "rotationY": 0.5,
+      "zone": "seating"
+    },
+    {
+      "id": "chair_t3_s",
+      "kind": "dining_chair",
+      "position": [
+        2.4,
+        0,
+        2.15
+      ],
+      "rotationY": 3.1416,
+      "zone": "seating",
+      "table": "t3"
+    },
+    {
+      "id": "chair_t3_n",
+      "kind": "dining_chair",
+      "position": [
+        2.4,
+        0,
+        0.75
+      ],
+      "rotationY": 0.0,
+      "zone": "seating",
+      "table": "t3"
+    },
+    {
+      "id": "table_t3",
+      "kind": "round_table",
+      "position": [
+        2.4,
+        0,
+        1.45
+      ],
+      "rotationY": 0.2,
+      "zone": "seating",
+      "table": "t3"
+    },
+    {
+      "id": "cup_t3",
+      "kind": "cup_mug",
+      "position": [
+        2.48,
+        0.74,
+        1.49
+      ],
+      "rotationY": 0.5,
+      "zone": "seating"
+    },
+    {
+      "id": "pos",
+      "kind": "pos_terminal",
+      "position": [
+        1.55,
+        1.05,
+        -2.05
+      ],
+      "rotationY": 3.1416,
+      "zone": "counter"
+    },
+    {
+      "id": "register",
+      "kind": "cash_register",
+      "position": [
+        1.95,
+        1.05,
+        -2.12
+      ],
+      "rotationY": 3.0,
+      "zone": "counter"
+    },
+    {
+      "id": "straws",
+      "kind": "straw_holder",
+      "position": [
+        -1.85,
+        1.05,
+        -2.08
+      ],
+      "rotationY": 0.2,
+      "zone": "counter"
+    },
+    {
+      "id": "jar_top_a",
+      "kind": "jam_jar",
+      "position": [
+        -1.45,
+        1.05,
+        -2.0
+      ],
+      "rotationY": 0.3,
+      "zone": "counter"
+    },
+    {
+      "id": "jar_top_b",
+      "kind": "jam_jar",
+      "position": [
+        -1.22,
+        1.05,
+        -2.1
+      ],
+      "rotationY": -0.4,
+      "zone": "counter"
+    },
+    {
+      "id": "stool_a",
+      "kind": "bar_stool",
+      "position": [
+        3.15,
+        0,
+        -1.15
+      ],
+      "rotationY": -1.2,
+      "zone": "counter"
+    },
+    {
+      "id": "stool_b",
+      "kind": "bar_stool",
+      "position": [
+        3.15,
+        0,
+        -0.35
+      ],
+      "rotationY": -1.4,
+      "zone": "counter"
+    },
+    {
+      "id": "pot_l",
+      "kind": "flowerpot",
+      "position": [
+        -4.35,
+        0,
+        3.15
+      ],
+      "rotationY": 0.5,
+      "zone": "decor"
+    },
+    {
+      "id": "pot_r",
+      "kind": "flowerpot",
+      "position": [
+        4.35,
+        0,
+        3.15
+      ],
+      "rotationY": 1.0,
+      "zone": "decor"
+    }
+  ],
+  "shell": {
+    "floorColor": "#e8d8cc",
+    "wallColor": "#fff6ee",
+    "dadoColor": "#f2c9d0",
+    "trimColor": "#d8b8a8",
+    "ceilingColor": "#fffaf4",
+    "beamColor": "#e6d0c4",
+    "clearColor": "#f0e0d4",
+    "fogColor": "#f0e0d4",
+    "fogNear": 16,
+    "fogFar": 38
+  },
+  "camera": {
+    "fov": 50,
+    "position": [
+      2.85,
+      1.55,
+      2.55
+    ],
+    "target": [
+      -0.1,
+      1.15,
+      -1.35
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "fov": 50,
+      "position": [
+        2.85,
+        1.55,
+        2.55
+      ],
+      "target": [
+        -0.1,
+        1.15,
+        -1.35
+      ]
+    },
+    "corner": {
+      "fov": 48,
+      "position": [
+        -3.55,
+        1.58,
+        2.65
+      ],
+      "target": [
+        0.3,
+        1.18,
+        -1.7
+      ]
+    },
+    "close": {
+      "fov": 36,
+      "position": [
+        -1.15,
+        1.44,
+        -1.18
+      ],
+      "target": [
+        -1.35,
+        1.2,
+        -2.4
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": "#fff6ea",
+      "ground": "#c9a090",
+      "intensity": 0.6
+    },
+    "key": {
+      "color": "#ffe9c8",
+      "intensity": 1.08,
+      "position": [
+        2.2,
+        4.2,
+        2.8
+      ],
+      "extent": 8,
+      "far": 24
+    },
+    "fill": {
+      "color": "#c8d8f0",
+      "intensity": 0.32,
+      "position": [
+        -3.0,
+        3.0,
+        -1.2
+      ]
+    },
+    "points": [
+      {
+        "color": "#ffe6c0",
+        "intensity": 0.5,
+        "distance": 4.0,
+        "position": [
+          0.1,
+          2.15,
+          -2.1
+        ]
+      },
+      {
+        "color": "#ffe6c0",
+        "intensity": 0.35,
+        "distance": 3.4,
+        "position": [
+          -2.35,
+          2.05,
+          1.55
+        ]
+      },
+      {
+        "color": "#ffe6c0",
+        "intensity": 0.35,
+        "distance": 3.4,
+        "position": [
+          2.4,
+          2.05,
+          1.45
+        ]
+      }
+    ]
+  }
+}

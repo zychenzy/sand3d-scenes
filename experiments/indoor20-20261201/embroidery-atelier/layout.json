@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "title": "Embroidery Atelier",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 8.6,
+      "depth": 7.0,
+      "height": 3.35
+    },
+    "notes": [
+      "Embroidery workshop with standing and table hoops of stitched cloth, a rainbow wall of thread spools, a cutting and ironing table, pattern drawers, and a work chair facing a hoop.",
+      "Naturalish window light, enclosed ceiling, and EMBROIDERY / 刺绣 signage. Not a textile mill or a tailor shop."
+    ]
+  },
+  "anchors": {
+    "threadWallZ": -3.42,
+    "workHoop": {
+      "x": -1.75,
+      "z": -0.55
+    }
+  },
+  "walkways": [
+    {
+      "id": "center_aisle",
+      "x": [
+        -0.45,
+        0.7
+      ],
+      "z": [
+        -2.15,
+        2.55
+      ]
+    }
+  ],
+  "assets": {
+    "dining_chair": {
+      "glb": "assets/dining_chair__5e1f7a56da4a.glb",
+      "targetHeight": 0.86,
+      "tint": "#7a5136"
+    },
+    "square_table": {
+      "glb": "assets/square_table__7aaf2767b5f0.glb",
+      "targetHeight": 0.74,
+      "tint": "#c4a07a"
+    },
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.38
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.42
+    },
+    "library_lamp": {
+      "glb": "assets/library_lamp__06accd4e0351.glb",
+      "targetHeight": 0.48
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.26,
+      "tint": "#7a4a32"
+    },
+    "easel": {
+      "glb": "assets/easel__4d7f020db965.glb",
+      "targetHeight": 1.45
+    },
+    "display_bookcase": {
+      "glb": "assets/display_bookcase__b68cc93dc444.glb",
+      "targetHeight": 1.5,
+      "tint": "#8a6040"
+    }
+  },
+  "instances": [
+    {
+      "id": "work_table",
+      "kind": "square_table",
+      "position": [
+        -1.75,
+        0.0,
+        0.15
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "work_chair",
+      "kind": "dining_chair",
+      "position": [
+        -1.75,
+        0.0,
+        0.95
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "desk_lamp",
+      "kind": "library_lamp",
+      "position": [
+        -1.25,
+        0.74,
+        0.35
+      ],
+      "rotationY": -0.6
+    },
+    {
+      "id": "pattern_case",
+      "kind": "display_bookcase",
+      "position": [
+        3.55,
+        0.0,
+        2.35
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "standing_easel",
+      "kind": "easel",
+      "position": [
+        -3.15,
+        0.0,
+        -2.35
+      ],
+      "rotationY": 0.35
+    },
+    {
+      "id": "shelf_side",
+      "kind": "wall_shelf",
+      "position": [
+        -4.12,
+        1.5,
+        1.6
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "corner_plant",
+      "kind": "flowerpot",
+      "position": [
+        3.7,
+        0.0,
+        -3.05
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "pendant_l",
+      "kind": "pendant_lamp",
+      "position": [
+        -1.7,
+        2.55,
+        0.1
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_r",
+      "kind": "pendant_lamp",
+      "position": [
+        1.7,
+        2.55,
+        0.3
+      ],
+      "rotationY": 0
+    }
+  ],
+  "shell": {
+    "floorColor": "#d8c2a0",
+    "wallColor": "#f3ebe0",
+    "woodColor": "#7a5136",
+    "ceilingColor": "#f7f1e8",
+    "clearColor": "#1c1814"
+  },
+  "camera": {
+    "fov": 46,
+    "position": [
+      2.7,
+      1.75,
+      2.7
+    ],
+    "target": [
+      -0.4,
+      1.0,
+      -0.8
+    ]
+  },
+  "cameraPresets": {
+    "corner": {
+      "position": [
+        -3.5,
+        1.8,
+        2.7
+      ],
+      "target": [
+        0.45,
+        1.0,
+        -0.7
+      ]
+    },
+    "close": {
+      "position": [
+        -0.15,
+        1.22,
+        -0.85
+      ],
+      "target": [
+        -0.4,
+        1.15,
+        -2.85
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775370,
+      "ground": 7907296,
+      "intensity": 0.6
+    },
+    "key": {
+      "color": 16773340,
+      "intensity": 1.12,
+      "position": [
+        2.4,
+        2.7,
+        1.2
+      ],
+      "target": [
+        0,
+        0.4,
+        -0.6
+      ],
+      "shadowSpan": 8
+    },
+    "fill": {
+      "color": 13551615,
+      "intensity": 0.32,
+      "position": [
+        -2.4,
+        2.4,
+        1.8
+      ]
+    },
+    "points": [
+      {
+        "color": 16770976,
+        "intensity": 0.4,
+        "position": [
+          -1.7,
+          2.45,
+          0.1
+        ],
+        "distance": 4.5,
+        "decay": 2
+      },
+      {
+        "color": 16770976,
+        "intensity": 0.4,
+        "position": [
+          1.7,
+          2.45,
+          0.3
+        ],
+        "distance": 4.5,
+        "decay": 2
+      },
+      {
+        "color": 16773340,
+        "intensity": 0.45,
+        "position": [
+          3.7,
+          1.8,
+          0.0
+        ],
+        "distance": 5.0,
+        "decay": 2
+      },
+      {
+        "color": 16773340,
+        "intensity": 0.35,
+        "position": [
+          0.0,
+          2.2,
+          -2.6
+        ],
+        "distance": 4.5,
+        "decay": 2
+      }
+    ]
+  },
+  "acceptance": {
+    "shots": [
+      "toon default",
+      "toon corner",
+      "toon close",
+      "unlit default"
+    ],
+    "must_read": [
+      "Hoops with stitched cloth, rainbow thread wall, cutting/ironing table, pattern drawers, chair facing a hoop, EMBROIDERY / 刺绣 sign.",
+      "Window light, enclosed ceiling. Cameras inside under the ceiling."
+    ]
+  }
+}

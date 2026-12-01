@@ -1,0 +1,286 @@
+{
+  "meta": {
+    "title": "Comics & graphic novels",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 10.8,
+      "depth": 8.4,
+      "height": 3.35
+    },
+    "notes": [
+      "A specialty comics shop, not a bookstore: spinner racks, a wall of bagged-and-boarded issues in box bins, a new-releases wall, a glass counter with figurines, and pull-and-hold boxes behind the counter.",
+      "Signage reads COMICS & GRAPHIC NOVELS. A mid-room aisle stays clear between the spinner racks and the counter.",
+      "The staff stool faces the counter from the staff side (rotation pi, facing +Z is default so pi faces -Z toward the customer side? Wait: stool behind counter at more negative z, facing +Z toward customers, rotation 3.1416 if default is -Z... bar_stool default faces -Z. Staff behind counter (z more negative than counter) should face +Z, so rotation pi.",
+      "Fully enclosed ceiling."
+    ]
+  },
+  "anchors": {
+    "counter": {
+      "x": 2.85,
+      "z": -0.85,
+      "w": 2.4,
+      "d": 0.7,
+      "h": 0.96
+    },
+    "aisle": {
+      "x0": -1.2,
+      "x1": 1.4
+    }
+  },
+  "assets": {
+    "cash_register": {
+      "glb": "assets/cash_register__870f6ebb115a.glb",
+      "targetHeight": 0.26
+    },
+    "museum_vitrine": {
+      "glb": "assets/museum_vitrine__bcc6c9850ce8.glb",
+      "targetHeight": 1.15,
+      "tint": "#d0c8bc"
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.5
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.28,
+      "tint": "#c45a3a"
+    },
+    "display_bookcase": {
+      "glb": "assets/display_bookcase__b68cc93dc444.glb",
+      "targetHeight": 1.7,
+      "tint": "#3a3a48"
+    },
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.55
+    },
+    "bar_stool": {
+      "glb": "assets/bar_stool__319fcb56afe8.glb",
+      "targetHeight": 0.76
+    }
+  },
+  "instances": [
+    {
+      "id": "register",
+      "kind": "cash_register",
+      "position": [
+        2.55,
+        0.96,
+        -0.85
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "staff_stool",
+      "kind": "bar_stool",
+      "position": [
+        2.85,
+        0,
+        -1.65
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "fig_case",
+      "kind": "museum_vitrine",
+      "position": [
+        4.15,
+        0,
+        1.15
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "gn_case",
+      "kind": "display_bookcase",
+      "position": [
+        4.85,
+        0,
+        -2.55
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "shelf_posters",
+      "kind": "wall_shelf",
+      "position": [
+        -5.15,
+        1.85,
+        1.4
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "pendant_a",
+      "kind": "pendant_lamp",
+      "position": [
+        -0.2,
+        2.12,
+        0.2
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_b",
+      "kind": "pendant_lamp",
+      "position": [
+        2.85,
+        2.12,
+        -0.85
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pot_l",
+      "kind": "flowerpot",
+      "position": [
+        -4.95,
+        0,
+        3.65
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "pot_r",
+      "kind": "flowerpot",
+      "position": [
+        4.95,
+        0,
+        3.65
+      ],
+      "rotationY": 1.0
+    }
+  ],
+  "shell": {
+    "floorColor": "#4a4038",
+    "wallColor": "#e8e0d4",
+    "brickColor": "#5a4a42",
+    "woodColor": "#3a3230",
+    "beamColor": "#2a2422",
+    "ceilingColor": "#efe8dc",
+    "soffitColor": "#f4eee4",
+    "foundColor": "#2a2420",
+    "wallOuter": "#3a3230",
+    "outsideColor": "#3a3430",
+    "clearColor": "#3a3430",
+    "fogColor": "#c8c0b4",
+    "fogNear": 20,
+    "fogFar": 46
+  },
+  "camera": {
+    "fov": 42,
+    "position": [
+      4.15,
+      1.95,
+      3.35
+    ],
+    "target": [
+      -0.35,
+      1.15,
+      -0.7
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "position": [
+        4.15,
+        1.95,
+        3.35
+      ],
+      "target": [
+        -0.35,
+        1.15,
+        -0.7
+      ],
+      "fov": 42
+    },
+    "corner": {
+      "position": [
+        -4.2,
+        1.9,
+        3.35
+      ],
+      "target": [
+        0.6,
+        1.15,
+        -0.6
+      ],
+      "fov": 42
+    },
+    "close": {
+      "position": [
+        1.25,
+        1.48,
+        0.95
+      ],
+      "target": [
+        2.85,
+        1.12,
+        -0.85
+      ],
+      "fov": 36
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775370,
+      "ground": 6052956,
+      "intensity": 0.58
+    },
+    "key": {
+      "color": 16773340,
+      "intensity": 1.08,
+      "position": [
+        7,
+        11,
+        5.5
+      ]
+    },
+    "fill": {
+      "color": 12964064,
+      "intensity": 0.34,
+      "position": [
+        -6,
+        6,
+        3
+      ]
+    },
+    "points": [
+      {
+        "color": 16769712,
+        "intensity": 0.45,
+        "position": [
+          -0.2,
+          2.35,
+          0.2
+        ],
+        "distance": 4.0,
+        "decay": 2
+      },
+      {
+        "color": 16769712,
+        "intensity": 0.45,
+        "position": [
+          2.85,
+          2.35,
+          -0.85
+        ],
+        "distance": 3.6,
+        "decay": 2
+      },
+      {
+        "color": 16774352,
+        "intensity": 0.5,
+        "position": [
+          2.85,
+          1.55,
+          -0.35
+        ],
+        "distance": 2.8,
+        "decay": 2
+      }
+    ]
+  }
+}

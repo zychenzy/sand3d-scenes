@@ -1,0 +1,358 @@
+{
+  "meta": {
+    "title": "\u5bff\u53f8 / Sushi",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 10.4,
+      "depth": 7.4,
+      "height": 3.15
+    },
+    "notes": [
+      "Edomae-style sushi bar: a long hinoki counter, iced fish case, chef's cutting board and knife rack, rice tub, and soy/wasabi settings.",
+      "Stools face the chef (-Z), not the room. A noren / wood sign reads \u5bff\u53f8 / SUSHI.",
+      "Distinct from a ramen bar, restaurant, or diner."
+    ]
+  },
+  "anchors": {
+    "counter": {
+      "x": 0.0,
+      "z": -0.55,
+      "w": 7.4,
+      "d": 0.72
+    }
+  },
+  "walkways": [
+    {
+      "id": "guest_aisle",
+      "x": [
+        -3.2,
+        3.2
+      ],
+      "z": [
+        1.35,
+        2.55
+      ]
+    },
+    {
+      "id": "door_path",
+      "x": [
+        -1.1,
+        1.1
+      ],
+      "z": [
+        2.65,
+        3.6
+      ]
+    }
+  ],
+  "assets": {
+    "bar_stool": {
+      "glb": "assets/bar_stool__319fcb56afe8.glb",
+      "targetHeight": 0.78
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.48
+    },
+    "cash_register": {
+      "glb": "assets/cash_register__870f6ebb115a.glb",
+      "targetHeight": 0.28
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.26,
+      "tint": "#3a5a32"
+    },
+    "cup_mug": {
+      "glb": "assets/cup_mug__6da6f7f87b8d.glb",
+      "targetHeight": 0.1
+    },
+    "tray_napkin": {
+      "glb": "assets/tray_napkin__86821ece655f.glb",
+      "targetHeight": 0.06
+    },
+    "jam_jar": {
+      "glb": "assets/jam_jar__4e43eb29aa14.glb",
+      "targetHeight": 0.12
+    },
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.45
+    }
+  },
+  "instances": [
+    {
+      "id": "stool_1",
+      "kind": "bar_stool",
+      "position": [
+        -2.4,
+        0,
+        0.45
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "stool_2",
+      "kind": "bar_stool",
+      "position": [
+        -1.2,
+        0,
+        0.45
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "stool_3",
+      "kind": "bar_stool",
+      "position": [
+        0.0,
+        0,
+        0.45
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "stool_4",
+      "kind": "bar_stool",
+      "position": [
+        1.2,
+        0,
+        0.45
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "stool_5",
+      "kind": "bar_stool",
+      "position": [
+        2.4,
+        0,
+        0.45
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "pendant_1",
+      "kind": "pendant_lamp",
+      "position": [
+        -2.0,
+        2.35,
+        -0.55
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_2",
+      "kind": "pendant_lamp",
+      "position": [
+        0.0,
+        2.35,
+        -0.55
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_3",
+      "kind": "pendant_lamp",
+      "position": [
+        2.0,
+        2.35,
+        -0.55
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "register",
+      "kind": "cash_register",
+      "position": [
+        3.85,
+        0.96,
+        -0.35
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "pot_l",
+      "kind": "flowerpot",
+      "position": [
+        -4.75,
+        0,
+        3.15
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "pot_r",
+      "kind": "flowerpot",
+      "position": [
+        4.75,
+        0,
+        3.15
+      ],
+      "rotationY": 1.0
+    },
+    {
+      "id": "cup_set_1",
+      "kind": "cup_mug",
+      "position": [
+        -1.15,
+        1.02,
+        -0.25
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "cup_set_2",
+      "kind": "cup_mug",
+      "position": [
+        0.05,
+        1.02,
+        -0.25
+      ],
+      "rotationY": 0.8
+    },
+    {
+      "id": "tray_1",
+      "kind": "tray_napkin",
+      "position": [
+        1.15,
+        1.02,
+        -0.2
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "jar_tea",
+      "kind": "jam_jar",
+      "position": [
+        3.4,
+        1.02,
+        -0.7
+      ],
+      "rotationY": 0.5
+    },
+    {
+      "id": "shelf_back",
+      "kind": "wall_shelf",
+      "position": [
+        -2.4,
+        1.55,
+        -3.55
+      ],
+      "rotationY": 0
+    }
+  ],
+  "shell": {
+    "floorColor": "#6a4a32",
+    "wallColor": "#efe6d4",
+    "woodColor": "#5a3a24",
+    "ceilingColor": "#f0e6d6",
+    "clearColor": "#1c1814"
+  },
+  "camera": {
+    "fov": 44,
+    "position": [
+      3.55,
+      1.78,
+      2.65
+    ],
+    "target": [
+      -0.35,
+      1.05,
+      -0.5
+    ]
+  },
+  "cameraPresets": {
+    "corner": {
+      "position": [
+        -3.95,
+        1.75,
+        2.55
+      ],
+      "target": [
+        0.7,
+        1.0,
+        -0.4
+      ]
+    },
+    "close": {
+      "position": [
+        0.45,
+        1.5,
+        1.85
+      ],
+      "target": [
+        0.15,
+        1.08,
+        -0.55
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775370,
+      "ground": 6908262,
+      "intensity": 0.46
+    },
+    "key": {
+      "color": 16770480,
+      "intensity": 1.02,
+      "position": [
+        1.6,
+        2.7,
+        1.4
+      ],
+      "target": [
+        0,
+        0.6,
+        -0.5
+      ],
+      "shadowSpan": 8
+    },
+    "fill": {
+      "color": 11919840,
+      "intensity": 0.24,
+      "position": [
+        -3.0,
+        2.4,
+        1.6
+      ]
+    },
+    "points": [
+      {
+        "color": 16767820,
+        "intensity": 0.5,
+        "position": [
+          -2.0,
+          2.25,
+          -0.55
+        ],
+        "distance": 4,
+        "decay": 2
+      },
+      {
+        "color": 16767820,
+        "intensity": 0.5,
+        "position": [
+          0.0,
+          2.25,
+          -0.55
+        ],
+        "distance": 4,
+        "decay": 2
+      },
+      {
+        "color": 16767820,
+        "intensity": 0.5,
+        "position": [
+          2.0,
+          2.25,
+          -0.55
+        ],
+        "distance": 4,
+        "decay": 2
+      }
+    ]
+  }
+}

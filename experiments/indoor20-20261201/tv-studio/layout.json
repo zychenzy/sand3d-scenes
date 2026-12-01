@@ -1,0 +1,323 @@
+{
+  "meta": {
+    "title": "TV Studio",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 11.0,
+      "depth": 8.4,
+      "height": 4.5
+    },
+    "notes": [
+      "Small TV news/talk set: an anchor desk with mics and a branded backdrop, two studio cameras on pedestals aimed at the desk, a lighting grid with softboxes and Fresnels, a cyclorama, floor marks, and a director/monitor cart off-set.",
+      "Enclosed studio shell and pipe-grid ceiling. Not a radio booth, blackbox theatre, or screening room."
+    ]
+  },
+  "anchors": {
+    "desk": {
+      "x": 0.0,
+      "z": -2.15
+    },
+    "cameras": [
+      {
+        "x": -1.7,
+        "z": 2.35
+      },
+      {
+        "x": 1.55,
+        "z": 2.55
+      }
+    ]
+  },
+  "walkways": [
+    {
+      "id": "camera_lane",
+      "x": [
+        -2.4,
+        2.4
+      ],
+      "z": [
+        -1.15,
+        3.2
+      ]
+    }
+  ],
+  "assets": {
+    "monitor": {
+      "glb": "assets/monitor__b7429da7ef4a.glb",
+      "targetHeight": 0.42
+    },
+    "dining_chair": {
+      "glb": "assets/dining_chair__5e1f7a56da4a.glb",
+      "targetHeight": 0.9,
+      "tint": "#2a2e38"
+    },
+    "tv": {
+      "glb": "assets/tv__7a1ea89eeb48.glb",
+      "targetHeight": 0.7
+    },
+    "speaker": {
+      "glb": "assets/speaker__2db67686cd88.glb",
+      "targetHeight": 0.7,
+      "tint": "#2a2a2c"
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.22,
+      "tint": "#6a3a28"
+    },
+    "study_desk": {
+      "glb": "assets/study_desk__630f6d76cbcd.glb",
+      "targetHeight": 0.76,
+      "tint": "#3a3a40"
+    }
+  },
+  "instances": [
+    {
+      "id": "talent_chair_l",
+      "kind": "dining_chair",
+      "position": [
+        -0.7,
+        0.0,
+        -2.58
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "talent_chair_r",
+      "kind": "dining_chair",
+      "position": [
+        0.7,
+        0.0,
+        -2.58
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "desk_plant",
+      "kind": "flowerpot",
+      "position": [
+        1.05,
+        0.78,
+        -2.2
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "dir_desk",
+      "kind": "study_desk",
+      "position": [
+        4.15,
+        0.0,
+        2.35
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "dir_monitor_a",
+      "kind": "monitor",
+      "position": [
+        4.15,
+        0.92,
+        0.15
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "dir_monitor_b",
+      "kind": "monitor",
+      "position": [
+        4.15,
+        0.92,
+        0.7
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "dir_monitor_c",
+      "kind": "monitor",
+      "position": [
+        4.2,
+        0.76,
+        2.35
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "confidence_tv",
+      "kind": "tv",
+      "position": [
+        -3.55,
+        0.0,
+        0.7
+      ],
+      "rotationY": 1.2
+    },
+    {
+      "id": "speaker_l",
+      "kind": "speaker",
+      "position": [
+        -5.05,
+        0.0,
+        -3.55
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "speaker_r",
+      "kind": "speaker",
+      "position": [
+        5.05,
+        0.0,
+        -3.55
+      ],
+      "rotationY": -0.4
+    }
+  ],
+  "shell": {
+    "floorColor": "#2a2c30",
+    "wallColor": "#3a3d44",
+    "woodColor": "#2a2a2e",
+    "ceilingColor": "#2c2e32",
+    "clearColor": "#121214"
+  },
+  "camera": {
+    "fov": 56,
+    "position": [
+      0.0,
+      2.58,
+      3.9
+    ],
+    "target": [
+      0.0,
+      1.02,
+      -1.1
+    ]
+  },
+  "cameraPresets": {
+    "corner": {
+      "position": [
+        -4.4,
+        2.15,
+        3.2
+      ],
+      "target": [
+        0.55,
+        1.15,
+        -1.2
+      ]
+    },
+    "close": {
+      "position": [
+        0.0,
+        1.28,
+        0.2
+      ],
+      "target": [
+        0.0,
+        1.22,
+        -3.65
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 14540287,
+      "ground": 4210752,
+      "intensity": 0.28
+    },
+    "key": {
+      "color": 16777215,
+      "intensity": 0.95,
+      "position": [
+        0.2,
+        3.7,
+        1.4
+      ],
+      "target": [
+        0,
+        1.0,
+        -2.1
+      ],
+      "shadowSpan": 10
+    },
+    "fill": {
+      "color": 10079487,
+      "intensity": 0.25,
+      "position": [
+        -3.2,
+        3.4,
+        1.6
+      ]
+    },
+    "points": [
+      {
+        "color": 16777180,
+        "intensity": 0.7,
+        "position": [
+          -1.2,
+          3.55,
+          -1.8
+        ],
+        "distance": 6.0,
+        "decay": 2
+      },
+      {
+        "color": 16777180,
+        "intensity": 0.7,
+        "position": [
+          1.2,
+          3.55,
+          -1.8
+        ],
+        "distance": 6.0,
+        "decay": 2
+      },
+      {
+        "color": 16777215,
+        "intensity": 0.45,
+        "position": [
+          0.0,
+          3.5,
+          -2.4
+        ],
+        "distance": 5.5,
+        "decay": 2
+      },
+      {
+        "color": 16764064,
+        "intensity": 0.3,
+        "position": [
+          4.1,
+          2.2,
+          0.5
+        ],
+        "distance": 4.5,
+        "decay": 2
+      },
+      {
+        "color": 10079487,
+        "intensity": 0.25,
+        "position": [
+          -3.5,
+          2.4,
+          1.0
+        ],
+        "distance": 5.0,
+        "decay": 2
+      }
+    ]
+  },
+  "acceptance": {
+    "shots": [
+      "toon default",
+      "toon corner",
+      "toon close",
+      "unlit default"
+    ],
+    "must_read": [
+      "Anchor desk with mics and branded backdrop, two pedestal cameras, lighting grid with softboxes/Fresnels, cyclorama, floor marks, director monitor cart.",
+      "Enclosed studio shell and grid ceiling. Cameras (viewing) stand inside under the ceiling."
+    ]
+  }
+}

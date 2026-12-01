@@ -1,0 +1,440 @@
+{
+  "meta": {
+    "title": "Brewery taproom",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 11.4,
+      "depth": 8.8,
+      "height": 3.55
+    },
+    "notes": [
+      "Industrial-warm craft brewery taproom: three conical stainless fermenters sit behind a glass and railing partition along the back wall.",
+      "A long timber bar faces the room with a row of brass and chrome draft taps. Flight paddles with tasting glasses sit on the bar.",
+      "Barstools face the bar (rotation near 0, default stool facing is -Z). Oak barrel high-tops and wooden benches occupy the front floor with a clear mid-room aisle.",
+      "A high-contrast chalkboard lists TAPROOM / ON TAP — IPA, Stout, Pilsner, Sour. Edison pendants hang from a fully enclosed beamed ceiling."
+    ]
+  },
+  "anchors": {
+    "bar": {
+      "x": -0.15,
+      "z": -1.42,
+      "w": 7.2,
+      "d": 0.78,
+      "h": 1.08
+    },
+    "glassZ": -2.62,
+    "tanks": {
+      "z": -3.22,
+      "xs": [
+        -2.9,
+        0.0,
+        2.9
+      ]
+    },
+    "stoolZ": -0.38,
+    "barrelA": {
+      "x": -3.35,
+      "z": 1.85
+    },
+    "barrelB": {
+      "x": 0.15,
+      "z": 2.15
+    },
+    "barrelC": {
+      "x": 3.35,
+      "z": 1.65
+    }
+  },
+  "assets": {
+    "bar_stool": {
+      "glb": "assets/bar_stool__319fcb56afe8.glb",
+      "targetHeight": 0.78
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.52
+    },
+    "cash_register": {
+      "glb": "assets/cash_register__870f6ebb115a.glb",
+      "targetHeight": 0.28
+    },
+    "cup_mug": {
+      "glb": "assets/cup_mug__6da6f7f87b8d.glb",
+      "targetHeight": 0.12
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.32,
+      "tint": "#7a4a32"
+    },
+    "chalkboard": {
+      "glb": "assets/chalkboard__72286e591df6.glb",
+      "targetHeight": 1.55
+    },
+    "museum_bench": {
+      "glb": "assets/museum_bench__0025f9484fc6.glb",
+      "targetHeight": 0.48,
+      "tint": "#6a4530"
+    }
+  },
+  "instances": [
+    {
+      "id": "stool_1",
+      "kind": "bar_stool",
+      "position": [
+        -3.15,
+        0,
+        -0.38
+      ],
+      "rotationY": 0.06
+    },
+    {
+      "id": "stool_2",
+      "kind": "bar_stool",
+      "position": [
+        -1.95,
+        0,
+        -0.38
+      ],
+      "rotationY": -0.05
+    },
+    {
+      "id": "stool_3",
+      "kind": "bar_stool",
+      "position": [
+        -0.75,
+        0,
+        -0.38
+      ],
+      "rotationY": 0.08
+    },
+    {
+      "id": "stool_4",
+      "kind": "bar_stool",
+      "position": [
+        0.45,
+        0,
+        -0.38
+      ],
+      "rotationY": -0.07
+    },
+    {
+      "id": "stool_5",
+      "kind": "bar_stool",
+      "position": [
+        1.65,
+        0,
+        -0.38
+      ],
+      "rotationY": 0.04
+    },
+    {
+      "id": "stool_6",
+      "kind": "bar_stool",
+      "position": [
+        2.85,
+        0,
+        -0.38
+      ],
+      "rotationY": -0.06
+    },
+    {
+      "id": "register",
+      "kind": "cash_register",
+      "position": [
+        3.15,
+        1.08,
+        -1.42
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "mug_bar_l",
+      "kind": "cup_mug",
+      "position": [
+        -2.55,
+        1.08,
+        -1.22
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "mug_bar_r",
+      "kind": "cup_mug",
+      "position": [
+        2.05,
+        1.08,
+        -1.18
+      ],
+      "rotationY": -0.6
+    },
+    {
+      "id": "mug_barrel_a",
+      "kind": "cup_mug",
+      "position": [
+        -3.2,
+        1.12,
+        1.85
+      ],
+      "rotationY": 0.8
+    },
+    {
+      "id": "mug_barrel_b",
+      "kind": "cup_mug",
+      "position": [
+        0.28,
+        1.12,
+        2.15
+      ],
+      "rotationY": -0.3
+    },
+    {
+      "id": "pot_front_l",
+      "kind": "flowerpot",
+      "position": [
+        -5.15,
+        0,
+        3.85
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "pot_front_r",
+      "kind": "flowerpot",
+      "position": [
+        5.15,
+        0,
+        3.85
+      ],
+      "rotationY": 1.1
+    },
+    {
+      "id": "board_left",
+      "kind": "chalkboard",
+      "position": [
+        -5.35,
+        0,
+        0.35
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "pendant_barrel_a",
+      "kind": "pendant_lamp",
+      "position": [
+        -3.35,
+        2.22,
+        1.85
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_barrel_b",
+      "kind": "pendant_lamp",
+      "position": [
+        0.15,
+        2.22,
+        2.15
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_barrel_c",
+      "kind": "pendant_lamp",
+      "position": [
+        3.35,
+        2.22,
+        1.65
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "bench_wall",
+      "kind": "museum_bench",
+      "position": [
+        5.05,
+        0,
+        -0.15
+      ],
+      "rotationY": 1.5708
+    }
+  ],
+  "shell": {
+    "floorColor": "#6b4a32",
+    "wallColor": "#ead7c4",
+    "brickColor": "#7a4234",
+    "woodColor": "#4e3426",
+    "beamColor": "#3a2418",
+    "ceilingColor": "#f0e4d2",
+    "soffitColor": "#f3e8d6",
+    "foundColor": "#3a2a22",
+    "wallOuter": "#5a3228",
+    "outsideColor": "#4a3a30",
+    "clearColor": "#4a3a30",
+    "fogColor": "#c4b09a",
+    "fogNear": 22,
+    "fogFar": 48
+  },
+  "camera": {
+    "fov": 44,
+    "position": [
+      4.15,
+      2.52,
+      3.85
+    ],
+    "target": [
+      -0.1,
+      1.35,
+      -1.95
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "position": [
+        4.15,
+        2.52,
+        3.85
+      ],
+      "target": [
+        -0.1,
+        1.35,
+        -1.95
+      ],
+      "fov": 44
+    },
+    "corner": {
+      "position": [
+        -4.55,
+        2.0,
+        3.55
+      ],
+      "target": [
+        0.55,
+        1.15,
+        -1.25
+      ],
+      "fov": 42
+    },
+    "close": {
+      "position": [
+        0.15,
+        1.45,
+        0.72
+      ],
+      "target": [
+        -0.2,
+        1.18,
+        -1.55
+      ],
+      "fov": 38
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775370,
+      "ground": 6047286,
+      "intensity": 0.48
+    },
+    "key": {
+      "color": 16773340,
+      "intensity": 1.05,
+      "position": [
+        7.5,
+        11,
+        6
+      ]
+    },
+    "fill": {
+      "color": 12964064,
+      "intensity": 0.26,
+      "position": [
+        -7,
+        6,
+        4
+      ]
+    },
+    "points": [
+      {
+        "color": 16769712,
+        "intensity": 0.7,
+        "position": [
+          -2.2,
+          2.15,
+          -1.42
+        ],
+        "distance": 4.2,
+        "decay": 2
+      },
+      {
+        "color": 16769712,
+        "intensity": 0.7,
+        "position": [
+          0.0,
+          2.15,
+          -1.42
+        ],
+        "distance": 4.2,
+        "decay": 2
+      },
+      {
+        "color": 16769712,
+        "intensity": 0.7,
+        "position": [
+          2.2,
+          2.15,
+          -1.42
+        ],
+        "distance": 4.2,
+        "decay": 2
+      },
+      {
+        "color": 16769712,
+        "intensity": 0.45,
+        "position": [
+          -3.35,
+          2.35,
+          1.85
+        ],
+        "distance": 3.6,
+        "decay": 2
+      },
+      {
+        "color": 16769712,
+        "intensity": 0.45,
+        "position": [
+          0.15,
+          2.35,
+          2.15
+        ],
+        "distance": 3.6,
+        "decay": 2
+      },
+      {
+        "color": 16769712,
+        "intensity": 0.45,
+        "position": [
+          3.35,
+          2.35,
+          1.65
+        ],
+        "distance": 3.6,
+        "decay": 2
+      }
+    ]
+  },
+  "acceptance": {
+    "shots": [
+      "toon default",
+      "toon corner",
+      "toon close",
+      "unlit default"
+    ],
+    "must_read": [
+      "A craft brewery taproom: conical fermenters behind glass, a long timber bar with a row of draft taps, flight paddles, and barrel high-tops.",
+      "Barstools face the bar. Benches face the barrel tables. A mid-room aisle stays clear.",
+      "The chalkboard tap list TAPROOM / ON TAP with IPA, Stout, Pilsner, and Sour stays legible.",
+      "The room is fully enclosed: beamed ceiling, brick and plaster returns, no floating floor in a pale void."
+    ]
+  }
+}

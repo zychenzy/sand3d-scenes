@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "title": "Dental clinic",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 10.6,
+      "depth": 8.2,
+      "height": 3.3
+    },
+    "notes": [
+      "One treatment room plus a glimpse of waiting, distinct from an optician: no phoropter and no frame wall.",
+      "A dental chair with an articulated light and cuspidor sits in the treatment bay with an instrument tray, a wall-mounted x-ray view box, white cabinets, and an autoclave counter.",
+      "A waiting chair and a reception sliver occupy the front of the room. The waiting chair faces +X toward the reception (rotation 1.5708, dining chair default faces +Z).",
+      "Fully enclosed ceiling and clean clinical lighting."
+    ]
+  },
+  "anchors": {
+    "chair": {
+      "x": -1.15,
+      "z": -0.85
+    },
+    "wait": {
+      "x": 2.15,
+      "z": 2.85
+    },
+    "reception": {
+      "x": 3.85,
+      "z": 2.85
+    }
+  },
+  "assets": {
+    "dining_chair": {
+      "glb": "assets/dining_chair__5e1f7a56da4a.glb",
+      "targetHeight": 0.9
+    },
+    "museum_bench": {
+      "glb": "assets/museum_bench__0025f9484fc6.glb",
+      "targetHeight": 0.48,
+      "tint": "#c8d0d4"
+    },
+    "monitor": {
+      "glb": "assets/monitor__b7429da7ef4a.glb",
+      "targetHeight": 0.42
+    },
+    "pos_terminal": {
+      "glb": "assets/pos_terminal__91c277a25bc3.glb",
+      "targetHeight": 0.22
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.28,
+      "tint": "#6a8a6a"
+    },
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.45,
+      "tint": "#e8eef0"
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.42
+    },
+    "square_table": {
+      "glb": "assets/square_table__7aaf2767b5f0.glb",
+      "targetHeight": 0.74,
+      "tint": "#e8eef0"
+    }
+  },
+  "instances": [
+    {
+      "id": "wait_chair",
+      "kind": "dining_chair",
+      "position": [
+        1.55,
+        0,
+        2.95
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "wait_bench",
+      "kind": "museum_bench",
+      "position": [
+        -0.35,
+        0,
+        3.45
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "reception_table",
+      "kind": "square_table",
+      "position": [
+        3.85,
+        0,
+        2.85
+      ],
+      "rotationY": 0.05
+    },
+    {
+      "id": "reception_pos",
+      "kind": "pos_terminal",
+      "position": [
+        3.7,
+        0.74,
+        2.7
+      ],
+      "rotationY": -0.8
+    },
+    {
+      "id": "xray_monitor",
+      "kind": "monitor",
+      "position": [
+        -4.85,
+        1.35,
+        -0.85
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "cab_shelf",
+      "kind": "wall_shelf",
+      "position": [
+        -5.05,
+        1.55,
+        -2.35
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "pendant_treat",
+      "kind": "pendant_lamp",
+      "position": [
+        -1.15,
+        2.15,
+        -0.85
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_wait",
+      "kind": "pendant_lamp",
+      "position": [
+        2.15,
+        2.15,
+        2.55
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pot_wait",
+      "kind": "flowerpot",
+      "position": [
+        4.85,
+        0,
+        3.55
+      ],
+      "rotationY": 0.5
+    }
+  ],
+  "shell": {
+    "floorColor": "#d0d6d8",
+    "wallColor": "#f4f7f8",
+    "brickColor": "#b8c0c4",
+    "woodColor": "#8a9aa0",
+    "beamColor": "#c8d0d4",
+    "ceilingColor": "#f7f9fa",
+    "soffitColor": "#ffffff",
+    "foundColor": "#8a9094",
+    "wallOuter": "#a8b0b4",
+    "outsideColor": "#8a9296",
+    "clearColor": "#8a9296",
+    "fogColor": "#dce2e4",
+    "fogNear": 22,
+    "fogFar": 48
+  },
+  "camera": {
+    "fov": 44,
+    "position": [
+      1.05,
+      1.62,
+      3.35
+    ],
+    "target": [
+      -0.7,
+      0.98,
+      -0.7
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "position": [
+        1.05,
+        1.62,
+        3.35
+      ],
+      "target": [
+        -0.7,
+        0.98,
+        -0.7
+      ],
+      "fov": 44
+    },
+    "corner": {
+      "position": [
+        -4.2,
+        1.88,
+        3.25
+      ],
+      "target": [
+        0.5,
+        1.05,
+        -0.4
+      ],
+      "fov": 42
+    },
+    "close": {
+      "position": [
+        1.45,
+        1.38,
+        0.55
+      ],
+      "target": [
+        -0.85,
+        1.02,
+        -0.55
+      ],
+      "fov": 36
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16777215,
+      "ground": 11514343,
+      "intensity": 0.62
+    },
+    "key": {
+      "color": 16777215,
+      "intensity": 1.15,
+      "position": [
+        6,
+        11,
+        5
+      ]
+    },
+    "fill": {
+      "color": 14606046,
+      "intensity": 0.35,
+      "position": [
+        -6,
+        6,
+        3
+      ]
+    },
+    "points": [
+      {
+        "color": 16777215,
+        "intensity": 0.55,
+        "position": [
+          -1.15,
+          2.0,
+          -0.85
+        ],
+        "distance": 3.8,
+        "decay": 2
+      },
+      {
+        "color": 16777215,
+        "intensity": 0.35,
+        "position": [
+          2.15,
+          2.3,
+          2.55
+        ],
+        "distance": 3.2,
+        "decay": 2
+      }
+    ]
+  }
+}

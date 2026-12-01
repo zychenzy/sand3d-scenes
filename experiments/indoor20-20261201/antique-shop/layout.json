@@ -1,0 +1,364 @@
+{
+  "meta": {
+    "title": "Antique shop",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 10.8,
+      "depth": 8.4,
+      "height": 3.4
+    },
+    "notes": [
+      "A crowded but walkable antique shop: tall cabinets of porcelain and clocks, a furniture grouping (chest, armchair, lamp), framed paintings hung and stacked, and a counter with a brass register and a jeweler's tray.",
+      "The sofa faces the coffee table (rotation pi/2? sofa at left of grouping facing +X, rotation -pi/2 if default faces +Z... lounge sofa default is typically +Z or -Z. We'll use rotation 1.5708 or check later). Narrow but clear aisles.",
+      "Warm pendants under a fully enclosed beamed ceiling. Do not pack until unreadable."
+    ]
+  },
+  "anchors": {
+    "counter": {
+      "x": 2.85,
+      "z": -1.35,
+      "w": 2.2,
+      "d": 0.7,
+      "h": 0.94
+    },
+    "salon": {
+      "x": -2.35,
+      "z": 1.55
+    }
+  },
+  "assets": {
+    "display_bookcase": {
+      "glb": "assets/display_bookcase__b68cc93dc444.glb",
+      "targetHeight": 1.95,
+      "tint": "#5a3a28"
+    },
+    "museum_vitrine": {
+      "glb": "assets/museum_vitrine__bcc6c9850ce8.glb",
+      "targetHeight": 1.2,
+      "tint": "#c8bca8"
+    },
+    "museum_plinth": {
+      "glb": "assets/museum_plinth__6bce39246b2c.glb",
+      "targetHeight": 0.95,
+      "tint": "#d8d0c4"
+    },
+    "sofa_solid": {
+      "glb": "assets/sofa_solid__2172bb7e3b99.glb",
+      "targetHeight": 0.85,
+      "tint": "#6a3a32"
+    },
+    "coffee_table": {
+      "glb": "assets/coffee_table__29a509d8be0b.glb",
+      "targetHeight": 0.42
+    },
+    "cash_register": {
+      "glb": "assets/cash_register__870f6ebb115a.glb",
+      "targetHeight": 0.26
+    },
+    "library_lamp": {
+      "glb": "assets/library_lamp__06accd4e0351.glb",
+      "targetHeight": 0.4
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.52
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.3,
+      "tint": "#7a4a32"
+    },
+    "easel": {
+      "glb": "assets/easel__4d7f020db965.glb",
+      "targetHeight": 1.45
+    },
+    "museum_bench": {
+      "glb": "assets/museum_bench__0025f9484fc6.glb",
+      "targetHeight": 0.48,
+      "tint": "#5a3a28"
+    }
+  },
+  "instances": [
+    {
+      "id": "case_back_a",
+      "kind": "display_bookcase",
+      "position": [
+        -2.4,
+        0,
+        -3.85
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "case_back_b",
+      "kind": "display_bookcase",
+      "position": [
+        -0.7,
+        0,
+        -3.85
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "case_left",
+      "kind": "display_bookcase",
+      "position": [
+        -5.15,
+        0,
+        -1.15
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "vitrine_r",
+      "kind": "museum_vitrine",
+      "position": [
+        4.85,
+        0,
+        0.55
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "feature_plinth",
+      "kind": "museum_plinth",
+      "position": [
+        0.35,
+        0,
+        0.15
+      ],
+      "rotationY": 0.2
+    },
+    {
+      "id": "sofa_salon",
+      "kind": "sofa_solid",
+      "position": [
+        -2.85,
+        0,
+        1.55
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "table_salon",
+      "kind": "coffee_table",
+      "position": [
+        -1.55,
+        0,
+        1.55
+      ],
+      "rotationY": 0.1
+    },
+    {
+      "id": "lamp_salon",
+      "kind": "library_lamp",
+      "position": [
+        -2.15,
+        0.42,
+        2.05
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "register",
+      "kind": "cash_register",
+      "position": [
+        2.55,
+        0.94,
+        -1.35
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "pendant_salon",
+      "kind": "pendant_lamp",
+      "position": [
+        -1.85,
+        2.15,
+        1.55
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_counter",
+      "kind": "pendant_lamp",
+      "position": [
+        2.85,
+        2.15,
+        -1.35
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "easel_art",
+      "kind": "easel",
+      "position": [
+        3.85,
+        0,
+        2.55
+      ],
+      "rotationY": -0.7
+    },
+    {
+      "id": "bench_win",
+      "kind": "museum_bench",
+      "position": [
+        4.85,
+        0,
+        3.15
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "pot_l",
+      "kind": "flowerpot",
+      "position": [
+        -4.95,
+        0,
+        3.65
+      ],
+      "rotationY": 0.5
+    },
+    {
+      "id": "pot_r",
+      "kind": "flowerpot",
+      "position": [
+        4.95,
+        0,
+        -3.45
+      ],
+      "rotationY": 1.0
+    }
+  ],
+  "shell": {
+    "floorColor": "#6a4a32",
+    "wallColor": "#eadcc8",
+    "brickColor": "#6a3a28",
+    "woodColor": "#4a2e20",
+    "beamColor": "#3a2016",
+    "ceilingColor": "#f2e8d6",
+    "soffitColor": "#f6eedc",
+    "foundColor": "#3a2418",
+    "wallOuter": "#5a3224",
+    "outsideColor": "#4a3428",
+    "clearColor": "#4a3428",
+    "fogColor": "#d4c4ac",
+    "fogNear": 18,
+    "fogFar": 44
+  },
+  "camera": {
+    "fov": 42,
+    "position": [
+      4.15,
+      1.95,
+      3.35
+    ],
+    "target": [
+      -0.4,
+      1.15,
+      -0.55
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "position": [
+        4.15,
+        1.95,
+        3.35
+      ],
+      "target": [
+        -0.4,
+        1.15,
+        -0.55
+      ],
+      "fov": 42
+    },
+    "corner": {
+      "position": [
+        -4.2,
+        1.9,
+        3.35
+      ],
+      "target": [
+        0.7,
+        1.15,
+        -0.5
+      ],
+      "fov": 42
+    },
+    "close": {
+      "position": [
+        1.45,
+        1.48,
+        0.25
+      ],
+      "target": [
+        2.85,
+        1.12,
+        -1.25
+      ],
+      "fov": 36
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775370,
+      "ground": 6047286,
+      "intensity": 0.55
+    },
+    "key": {
+      "color": 16773340,
+      "intensity": 1.0,
+      "position": [
+        7,
+        11,
+        5.5
+      ]
+    },
+    "fill": {
+      "color": 12964064,
+      "intensity": 0.32,
+      "position": [
+        -6,
+        6,
+        3
+      ]
+    },
+    "points": [
+      {
+        "color": 16769712,
+        "intensity": 0.5,
+        "position": [
+          -1.85,
+          2.4,
+          1.55
+        ],
+        "distance": 3.8,
+        "decay": 2
+      },
+      {
+        "color": 16769712,
+        "intensity": 0.45,
+        "position": [
+          2.85,
+          2.4,
+          -1.35
+        ],
+        "distance": 3.4,
+        "decay": 2
+      },
+      {
+        "color": 16774352,
+        "intensity": 0.48,
+        "position": [
+          2.85,
+          1.55,
+          -0.85
+        ],
+        "distance": 2.8,
+        "decay": 2
+      }
+    ]
+  }
+}

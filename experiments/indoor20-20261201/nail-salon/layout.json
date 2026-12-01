@@ -1,0 +1,371 @@
+{
+  "meta": {
+    "title": "Nails / Colour",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 10.6,
+      "depth": 7.8,
+      "height": 3.25
+    },
+    "notes": [
+      "Bright nail salon: four manicure desks along the left, each with a client chair facing the technician, a desk lamp, a UV/LED lamp, and polish bottles.",
+      "A rainbow polish wall, reception, waiting chairs, and a hand-wash sink complete the shop.",
+      "Client chairs face -X toward the tech. Tech stools face +X toward the client."
+    ]
+  },
+  "anchors": {
+    "deskX": -2.85,
+    "reception": {
+      "x": 3.15,
+      "z": -0.35
+    }
+  },
+  "walkways": [
+    {
+      "id": "center",
+      "x": [
+        -0.55,
+        1.35
+      ],
+      "z": [
+        -2.4,
+        1.6
+      ]
+    },
+    {
+      "id": "door_path",
+      "x": [
+        -1.0,
+        1.2
+      ],
+      "z": [
+        2.35,
+        3.8
+      ]
+    }
+  ],
+  "assets": {
+    "dining_chair": {
+      "glb": "assets/dining_chair__5e1f7a56da4a.glb",
+      "targetHeight": 0.86
+    },
+    "bar_stool": {
+      "glb": "assets/bar_stool__319fcb56afe8.glb",
+      "targetHeight": 0.62
+    },
+    "library_lamp": {
+      "glb": "assets/library_lamp__06accd4e0351.glb",
+      "targetHeight": 0.36
+    },
+    "cash_register": {
+      "glb": "assets/cash_register__870f6ebb115a.glb",
+      "targetHeight": 0.3
+    },
+    "pos_terminal": {
+      "glb": "assets/pos_terminal__91c277a25bc3.glb",
+      "targetHeight": 0.24
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.28,
+      "tint": "#c45a7a"
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.46
+    },
+    "jam_jar": {
+      "glb": "assets/jam_jar__4e43eb29aa14.glb",
+      "targetHeight": 0.12
+    },
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.48
+    }
+  },
+  "instances": [
+    {
+      "id": "chair_client_1",
+      "kind": "dining_chair",
+      "position": [
+        -1.85,
+        0,
+        -2.25
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "chair_client_2",
+      "kind": "dining_chair",
+      "position": [
+        -1.85,
+        0,
+        -0.7
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "chair_client_3",
+      "kind": "dining_chair",
+      "position": [
+        -1.85,
+        0,
+        0.85
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "chair_client_4",
+      "kind": "dining_chair",
+      "position": [
+        -1.85,
+        0,
+        2.35
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "stool_tech_1",
+      "kind": "bar_stool",
+      "position": [
+        -3.48,
+        0,
+        -1.85
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "stool_tech_2",
+      "kind": "bar_stool",
+      "position": [
+        -3.48,
+        0,
+        -0.3
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "stool_tech_3",
+      "kind": "bar_stool",
+      "position": [
+        -3.48,
+        0,
+        1.25
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "stool_tech_4",
+      "kind": "bar_stool",
+      "position": [
+        -3.48,
+        0,
+        2.75
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "chair_wait_1",
+      "kind": "dining_chair",
+      "position": [
+        3.55,
+        0,
+        1.55
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "chair_wait_2",
+      "kind": "dining_chair",
+      "position": [
+        3.55,
+        0,
+        2.25
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "register",
+      "kind": "cash_register",
+      "position": [
+        2.75,
+        0.96,
+        -0.28
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "pos",
+      "kind": "pos_terminal",
+      "position": [
+        3.1,
+        0.96,
+        -0.3
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "pot_door",
+      "kind": "flowerpot",
+      "position": [
+        1.7,
+        0,
+        3.45
+      ],
+      "rotationY": 0.5
+    },
+    {
+      "id": "pendant_mid",
+      "kind": "pendant_lamp",
+      "position": [
+        -2.4,
+        2.45,
+        0.0
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_rec",
+      "kind": "pendant_lamp",
+      "position": [
+        3.15,
+        2.45,
+        -0.35
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "jar_rec",
+      "kind": "jam_jar",
+      "position": [
+        3.55,
+        0.96,
+        -0.4
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "shelf_wait",
+      "kind": "wall_shelf",
+      "position": [
+        5.12,
+        1.4,
+        0.7
+      ],
+      "rotationY": 1.5708
+    }
+  ],
+  "shell": {
+    "floorColor": "#f0e4d8",
+    "wallColor": "#f7f0ea",
+    "woodColor": "#8a5a58",
+    "ceilingColor": "#f4eee8",
+    "clearColor": "#1c1814"
+  },
+  "camera": {
+    "fov": 48,
+    "position": [
+      1.55,
+      1.9,
+      3.3
+    ],
+    "target": [
+      0.35,
+      1.05,
+      -0.35
+    ]
+  },
+  "cameraPresets": {
+    "corner": {
+      "position": [
+        -3.7,
+        1.82,
+        3.25
+      ],
+      "target": [
+        1.05,
+        1.0,
+        -0.25
+      ]
+    },
+    "close": {
+      "position": [
+        -0.95,
+        1.22,
+        -0.35
+      ],
+      "target": [
+        -2.85,
+        0.95,
+        -2.15
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775370,
+      "ground": 8026746,
+      "intensity": 0.52
+    },
+    "key": {
+      "color": 16773340,
+      "intensity": 1.02,
+      "position": [
+        1.6,
+        2.85,
+        1.5
+      ],
+      "target": [
+        -0.6,
+        0.4,
+        0
+      ],
+      "shadowSpan": 8
+    },
+    "fill": {
+      "color": 14540253,
+      "intensity": 0.3,
+      "position": [
+        -3.0,
+        2.4,
+        1.8
+      ]
+    },
+    "points": [
+      {
+        "color": 16775128,
+        "intensity": 0.4,
+        "position": [
+          -2.4,
+          2.55,
+          -2.2
+        ],
+        "distance": 4,
+        "decay": 2
+      },
+      {
+        "color": 16775128,
+        "intensity": 0.4,
+        "position": [
+          -2.4,
+          2.55,
+          0.8
+        ],
+        "distance": 4,
+        "decay": 2
+      },
+      {
+        "color": 16775128,
+        "intensity": 0.35,
+        "position": [
+          2.5,
+          2.55,
+          2.6
+        ],
+        "distance": 4,
+        "decay": 2
+      }
+    ]
+  }
+}

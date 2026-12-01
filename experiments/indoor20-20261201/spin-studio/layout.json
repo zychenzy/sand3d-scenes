@@ -1,0 +1,366 @@
+{
+  "meta": {
+    "title": "Spin Studio",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 11.0,
+      "depth": 8.6,
+      "height": 3.4
+    },
+    "notes": [
+      "Indoor cycling studio: three staggered rows of spin bikes face a raised instructor podium and a mirrored front wall.",
+      "The instructor bike faces the class (+Z). Class bikes face the podium (-Z).",
+      "Side racks hold dumbbells and water bottles. The door path at the back stays clear."
+    ]
+  },
+  "anchors": {
+    "podium": {
+      "x": 0,
+      "z": -3.35,
+      "w": 3.4,
+      "h": 0.28
+    },
+    "mirrorZ": -4.22
+  },
+  "fixtures": {
+    "instructor": {
+      "id": "instructor",
+      "x": 0,
+      "z": -3.2,
+      "rotationY": 0
+    },
+    "bikes": [
+      {
+        "id": "r1_0",
+        "x": -2.45,
+        "z": -1.5,
+        "rotationY": 3.1416
+      },
+      {
+        "id": "r1_1",
+        "x": -0.85,
+        "z": -1.5,
+        "rotationY": 3.1416
+      },
+      {
+        "id": "r1_2",
+        "x": 0.85,
+        "z": -1.5,
+        "rotationY": 3.1416
+      },
+      {
+        "id": "r1_3",
+        "x": 2.45,
+        "z": -1.5,
+        "rotationY": 3.1416
+      },
+      {
+        "id": "r2_0",
+        "x": -3.2,
+        "z": 0.2,
+        "rotationY": 3.1416
+      },
+      {
+        "id": "r2_1",
+        "x": -1.6,
+        "z": 0.2,
+        "rotationY": 3.1416
+      },
+      {
+        "id": "r2_2",
+        "x": 0.0,
+        "z": 0.2,
+        "rotationY": 3.1416
+      },
+      {
+        "id": "r2_3",
+        "x": 1.6,
+        "z": 0.2,
+        "rotationY": 3.1416
+      },
+      {
+        "id": "r2_4",
+        "x": 3.2,
+        "z": 0.2,
+        "rotationY": 3.1416
+      },
+      {
+        "id": "r3_0",
+        "x": -2.45,
+        "z": 1.9,
+        "rotationY": 3.1416
+      },
+      {
+        "id": "r3_1",
+        "x": -0.85,
+        "z": 1.9,
+        "rotationY": 3.1416
+      },
+      {
+        "id": "r3_2",
+        "x": 0.85,
+        "z": 1.9,
+        "rotationY": 3.1416
+      },
+      {
+        "id": "r3_3",
+        "x": 2.45,
+        "z": 1.9,
+        "rotationY": 3.1416
+      }
+    ]
+  },
+  "walkways": [
+    {
+      "id": "door_path",
+      "x": [
+        -1.1,
+        1.1
+      ],
+      "z": [
+        2.55,
+        4.2
+      ]
+    },
+    {
+      "id": "front_gap",
+      "x": [
+        -1.1,
+        1.1
+      ],
+      "z": [
+        -2.55,
+        -1.95
+      ]
+    }
+  ],
+  "assets": {
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.5
+    },
+    "jam_jar": {
+      "glb": "assets/jam_jar__4e43eb29aa14.glb",
+      "targetHeight": 0.16
+    },
+    "thermos": {
+      "glb": "assets/thermos__c85ee7b8828b.glb",
+      "targetHeight": 0.26
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.3,
+      "tint": "#c44528"
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.46
+    }
+  },
+  "instances": [
+    {
+      "id": "shelf_bottles",
+      "kind": "wall_shelf",
+      "position": [
+        -5.28,
+        1.25,
+        0.2
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "jar_1",
+      "kind": "jam_jar",
+      "position": [
+        -5.18,
+        1.32,
+        0.0
+      ],
+      "rotationY": 0.3
+    },
+    {
+      "id": "jar_2",
+      "kind": "jam_jar",
+      "position": [
+        -5.18,
+        1.32,
+        0.35
+      ],
+      "rotationY": 0.7
+    },
+    {
+      "id": "thermos_1",
+      "kind": "thermos",
+      "position": [
+        -5.16,
+        1.32,
+        -0.28
+      ],
+      "rotationY": 0.2
+    },
+    {
+      "id": "pot_door_l",
+      "kind": "flowerpot",
+      "position": [
+        -1.55,
+        0,
+        3.85
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "pot_door_r",
+      "kind": "flowerpot",
+      "position": [
+        1.55,
+        0,
+        3.85
+      ],
+      "rotationY": 1.0
+    },
+    {
+      "id": "pendant_podium",
+      "kind": "pendant_lamp",
+      "position": [
+        -2.55,
+        2.55,
+        -2.15
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_mid",
+      "kind": "pendant_lamp",
+      "position": [
+        0,
+        2.55,
+        0.2
+      ],
+      "rotationY": 0
+    }
+  ],
+  "shell": {
+    "floorColor": "#2a2a2c",
+    "wallColor": "#ece4d8",
+    "woodColor": "#3a2a22",
+    "ceilingColor": "#e8e2d8",
+    "clearColor": "#1c1814"
+  },
+  "camera": {
+    "fov": 46,
+    "position": [
+      3.05,
+      2.08,
+      3.4
+    ],
+    "target": [
+      0.05,
+      1.4,
+      -1.2
+    ]
+  },
+  "cameraPresets": {
+    "corner": {
+      "position": [
+        -4.15,
+        2.0,
+        3.2
+      ],
+      "target": [
+        0.9,
+        1.1,
+        -1.0
+      ]
+    },
+    "close": {
+      "position": [
+        0.2,
+        1.64,
+        1.08
+      ],
+      "target": [
+        0.0,
+        1.88,
+        -3.35
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775370,
+      "ground": 4210752,
+      "intensity": 0.46
+    },
+    "key": {
+      "color": 16773340,
+      "intensity": 1.05,
+      "position": [
+        1.8,
+        3.0,
+        1.6
+      ],
+      "target": [
+        0,
+        0.3,
+        -0.6
+      ],
+      "shadowSpan": 9
+    },
+    "fill": {
+      "color": 11919840,
+      "intensity": 0.26,
+      "position": [
+        -3.2,
+        2.6,
+        2.0
+      ]
+    },
+    "points": [
+      {
+        "color": 16775128,
+        "intensity": 0.45,
+        "position": [
+          0,
+          3.05,
+          -3.2
+        ],
+        "distance": 5,
+        "decay": 2
+      },
+      {
+        "color": 16775128,
+        "intensity": 0.4,
+        "position": [
+          -2.4,
+          3.05,
+          0.2
+        ],
+        "distance": 5,
+        "decay": 2
+      },
+      {
+        "color": 16775128,
+        "intensity": 0.4,
+        "position": [
+          2.4,
+          3.05,
+          0.2
+        ],
+        "distance": 5,
+        "decay": 2
+      },
+      {
+        "color": 16775128,
+        "intensity": 0.35,
+        "position": [
+          0,
+          3.05,
+          1.8
+        ],
+        "distance": 5,
+        "decay": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "title": "Judo Dojo",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 11.2,
+      "depth": 9.2,
+      "height": 4.1
+    },
+    "notes": [
+      "Judo dojo on wall-to-wall tatami, with a painted contest area marked by red outer and white inner boundary tape, a raised shomen with a 柔道 scroll, stacked spare tatami, judogi cubbies, and a small coach bench against the wall.",
+      "The contest mat stays clear. Timber trusses enclose the ceiling.",
+      "Distinct from a kendo wooden floor with a side tatami strip, and from a boxing ring."
+    ]
+  },
+  "anchors": {
+    "shomenZ": -4.5,
+    "court": {
+      "x": 0.0,
+      "z": 0.15,
+      "w": 8.0,
+      "d": 7.0
+    }
+  },
+  "walkways": [
+    {
+      "id": "contest_area",
+      "x": [
+        -4.0,
+        4.0
+      ],
+      "z": [
+        -3.35,
+        3.65
+      ]
+    }
+  ],
+  "assets": {
+    "museum_bench": {
+      "glb": "assets/museum_bench__0025f9484fc6.glb",
+      "targetHeight": 0.46,
+      "tint": "#6a4630"
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.28,
+      "tint": "#8a5a38"
+    },
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.42
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.48
+    }
+  },
+  "instances": [
+    {
+      "id": "coach_bench",
+      "kind": "museum_bench",
+      "position": [
+        4.95,
+        0.05,
+        0.35
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "ikebana",
+      "kind": "flowerpot",
+      "position": [
+        1.65,
+        0.16,
+        -4.32
+      ],
+      "rotationY": 0.35
+    },
+    {
+      "id": "shelf_shomen",
+      "kind": "wall_shelf",
+      "position": [
+        2.45,
+        1.55,
+        -4.48
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_l",
+      "kind": "pendant_lamp",
+      "position": [
+        -2.15,
+        3.08,
+        0.15
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_r",
+      "kind": "pendant_lamp",
+      "position": [
+        2.15,
+        3.08,
+        0.15
+      ],
+      "rotationY": 0
+    }
+  ],
+  "shell": {
+    "floorColor": "#c5b56a",
+    "wallColor": "#efe4d0",
+    "woodColor": "#4a2e1c",
+    "ceilingColor": "#f3ead8",
+    "clearColor": "#1c1814"
+  },
+  "camera": {
+    "fov": 48,
+    "position": [
+      3.15,
+      2.2,
+      3.5
+    ],
+    "target": [
+      -0.2,
+      1.15,
+      -0.8
+    ]
+  },
+  "cameraPresets": {
+    "corner": {
+      "position": [
+        -4.7,
+        2.18,
+        3.5
+      ],
+      "target": [
+        0.45,
+        1.2,
+        -0.7
+      ]
+    },
+    "close": {
+      "position": [
+        1.05,
+        1.52,
+        0.35
+      ],
+      "target": [
+        0.05,
+        1.22,
+        -3.55
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775370,
+      "ground": 6908262,
+      "intensity": 0.5
+    },
+    "key": {
+      "color": 16773340,
+      "intensity": 1.08,
+      "position": [
+        1.5,
+        3.5,
+        1.7
+      ],
+      "target": [
+        0,
+        0.2,
+        0
+      ],
+      "shadowSpan": 10
+    },
+    "fill": {
+      "color": 11919840,
+      "intensity": 0.28,
+      "position": [
+        -3.1,
+        3.15,
+        2.0
+      ]
+    },
+    "points": [
+      {
+        "color": 16770976,
+        "intensity": 0.42,
+        "position": [
+          -3.4,
+          3.1,
+          -3.2
+        ],
+        "distance": 5.5,
+        "decay": 2
+      },
+      {
+        "color": 16770976,
+        "intensity": 0.42,
+        "position": [
+          3.4,
+          3.1,
+          -3.2
+        ],
+        "distance": 5.5,
+        "decay": 2
+      },
+      {
+        "color": 16770976,
+        "intensity": 0.4,
+        "position": [
+          -3.4,
+          3.1,
+          3.1
+        ],
+        "distance": 5.5,
+        "decay": 2
+      },
+      {
+        "color": 16770976,
+        "intensity": 0.4,
+        "position": [
+          3.4,
+          3.1,
+          3.1
+        ],
+        "distance": 5.5,
+        "decay": 2
+      },
+      {
+        "color": 16773340,
+        "intensity": 0.28,
+        "position": [
+          0,
+          2.4,
+          -3.7
+        ],
+        "distance": 4.5,
+        "decay": 2
+      }
+    ]
+  },
+  "acceptance": {
+    "shots": [
+      "toon default",
+      "toon corner",
+      "toon close",
+      "unlit default"
+    ],
+    "must_read": [
+      "Wall-to-wall tatami, red/white contest tape, raised shomen with 柔道 scroll, stacked spare tatami, judogi cubbies, coach bench against the wall.",
+      "Clear contest mat. Timber trusses. All cameras stand inside under the ceiling."
+    ]
+  }
+}

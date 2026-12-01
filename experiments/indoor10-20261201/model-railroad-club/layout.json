@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "title": "Model railroad club",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 11.6,
+      "depth": 9.2,
+      "height": 3.4
+    },
+    "notes": [
+      "A dedicated hobbyist model railroad clubroom with a large U-shaped raised benchwork holding a miniature landscape layout.",
+      "The layout has oval and figure-8 tracks, a steam locomotive with carriages, a tunnel hill, a truss bridge over a river, and a tiny village station.",
+      "Throttle and DCC control panels are mounted along the inner fascia. A kit-building workbench with a cutting mat, paint jars, lamp, and a work stool facing the bench sits along the front wall.",
+      "Framed railway maps hang on the walls. The room is fully enclosed with a beamed ceiling. The work stool faces +Z toward the workbench (rotation 0)."
+    ]
+  },
+  "anchors": {
+    "benchY": 1.06,
+    "well": {
+      "x0": -2.85,
+      "x1": 2.85,
+      "z0": -2.15,
+      "z1": 3.35
+    },
+    "workbench": {
+      "x": -2.22,
+      "z": 1.15
+    },
+    "stool": {
+      "x": -1.38,
+      "z": 1.15
+    }
+  },
+  "assets": {
+    "square_table": {
+      "glb": "assets/square_table__7aaf2767b5f0.glb",
+      "targetHeight": 0.74
+    },
+    "dining_chair": {
+      "glb": "assets/dining_chair__5e1f7a56da4a.glb",
+      "targetHeight": 0.9
+    },
+    "library_lamp": {
+      "glb": "assets/library_lamp__06accd4e0351.glb",
+      "targetHeight": 0.38
+    },
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.58
+    },
+    "jam_jar": {
+      "glb": "assets/jam_jar__4e43eb29aa14.glb",
+      "targetHeight": 0.11
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.48
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.3,
+      "tint": "#4a6a3a"
+    },
+    "easel": {
+      "glb": "assets/easel__4d7f020db965.glb",
+      "targetHeight": 1.45
+    }
+  },
+  "instances": [
+    {
+      "id": "work_table",
+      "kind": "square_table",
+      "position": [
+        -2.22,
+        0,
+        1.15
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "work_stool",
+      "kind": "dining_chair",
+      "position": [
+        -1.38,
+        0,
+        1.15
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "work_lamp",
+      "kind": "library_lamp",
+      "position": [
+        -2.35,
+        0.74,
+        0.9
+      ],
+      "rotationY": 0.6
+    },
+    {
+      "id": "paint_1",
+      "kind": "jam_jar",
+      "position": [
+        -2.05,
+        0.74,
+        1.35
+      ],
+      "rotationY": 0.3
+    },
+    {
+      "id": "paint_2",
+      "kind": "jam_jar",
+      "position": [
+        -2.15,
+        0.74,
+        1.42
+      ],
+      "rotationY": 0.8
+    },
+    {
+      "id": "paint_3",
+      "kind": "jam_jar",
+      "position": [
+        -2.35,
+        0.74,
+        1.28
+      ],
+      "rotationY": -0.4
+    },
+    {
+      "id": "kit_shelf",
+      "kind": "wall_shelf",
+      "position": [
+        -5.55,
+        1.45,
+        3.95
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "map_easel",
+      "kind": "easel",
+      "position": [
+        4.85,
+        0,
+        3.55
+      ],
+      "rotationY": -0.9
+    },
+    {
+      "id": "pendant_well",
+      "kind": "pendant_lamp",
+      "position": [
+        0.0,
+        2.18,
+        0.15
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_back",
+      "kind": "pendant_lamp",
+      "position": [
+        0.0,
+        2.18,
+        -3.05
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_work",
+      "kind": "pendant_lamp",
+      "position": [
+        -2.0,
+        2.18,
+        1.15
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pot_corner",
+      "kind": "flowerpot",
+      "position": [
+        5.25,
+        0,
+        4.15
+      ],
+      "rotationY": 0.6
+    }
+  ],
+  "shell": {
+    "floorColor": "#6a5340",
+    "wallColor": "#e6d8c4",
+    "brickColor": "#6a4a38",
+    "woodColor": "#4a3426",
+    "beamColor": "#3a281c",
+    "ceilingColor": "#efe4d4",
+    "soffitColor": "#f3eadc",
+    "foundColor": "#3a2c22",
+    "wallOuter": "#5a4030",
+    "outsideColor": "#4a4034",
+    "clearColor": "#4a4034",
+    "fogColor": "#c8bba8",
+    "fogNear": 22,
+    "fogFar": 50
+  },
+  "camera": {
+    "fov": 46,
+    "position": [
+      2.65,
+      2.12,
+      3.85
+    ],
+    "target": [
+      -0.45,
+      1.18,
+      -1.25
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "position": [
+        2.65,
+        2.12,
+        3.85
+      ],
+      "target": [
+        -0.45,
+        1.18,
+        -1.25
+      ],
+      "fov": 46
+    },
+    "corner": {
+      "position": [
+        -0.15,
+        1.95,
+        3.45
+      ],
+      "target": [
+        0.35,
+        1.15,
+        -1.05
+      ],
+      "fov": 46
+    },
+    "close": {
+      "position": [
+        0.95,
+        1.72,
+        0.15
+      ],
+      "target": [
+        1.1,
+        1.2,
+        -2.85
+      ],
+      "fov": 34
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775370,
+      "ground": 6047286,
+      "intensity": 0.5
+    },
+    "key": {
+      "color": 16773340,
+      "intensity": 1.08,
+      "position": [
+        7,
+        11,
+        6
+      ]
+    },
+    "fill": {
+      "color": 12964064,
+      "intensity": 0.28,
+      "position": [
+        -7,
+        6,
+        4
+      ]
+    },
+    "points": [
+      {
+        "color": 16769712,
+        "intensity": 0.55,
+        "position": [
+          0.0,
+          2.4,
+          0.15
+        ],
+        "distance": 4.5,
+        "decay": 2
+      },
+      {
+        "color": 16769712,
+        "intensity": 0.55,
+        "position": [
+          0.0,
+          2.4,
+          -3.05
+        ],
+        "distance": 4.5,
+        "decay": 2
+      },
+      {
+        "color": 16769712,
+        "intensity": 0.45,
+        "position": [
+          -3.45,
+          2.4,
+          3.95
+        ],
+        "distance": 3.4,
+        "decay": 2
+      },
+      {
+        "color": 16772016,
+        "intensity": 0.35,
+        "position": [
+          -3.2,
+          1.3,
+          3.95
+        ],
+        "distance": 2.4,
+        "decay": 2
+      }
+    ]
+  },
+  "acceptance": {
+    "shots": [
+      "toon default",
+      "toon corner",
+      "toon close",
+      "unlit default"
+    ],
+    "must_read": [
+      "A model railroad clubroom: U-shaped benchwork with tracks, a locomotive and carriages, tunnel, truss bridge, river, and village station.",
+      "DCC throttle panels sit on the fascia. The work stool faces the workbench. Walkways in the operator well stay clear.",
+      "Framed railway maps are legible. The room is fully enclosed."
+    ]
+  }
+}

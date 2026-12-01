@@ -1,0 +1,788 @@
+{
+  "meta": {
+    "title": "棋牌室 · 麻将馆",
+    "units": "metres",
+    "style": "Toon hard stepped",
+    "room": {
+      "width": 11.0,
+      "depth": 8.4,
+      "height": 3.28
+    },
+    "notes": [
+      "Warm wood-paneled mahjong parlor with four square tables, inward-facing chairs, tea stands, cone pendants, and a back-wall tea counter.",
+      "Dining-chair front is +Z at rotation 0."
+    ]
+  },
+  "places": {
+    "tables": [
+      {
+        "id": "t1",
+        "x": -2.2,
+        "z": 1.3,
+        "w": 1.08,
+        "d": 1.08,
+        "top": 0.76
+      },
+      {
+        "id": "t2",
+        "x": 2.2,
+        "z": 1.3,
+        "w": 1.08,
+        "d": 1.08,
+        "top": 0.76
+      },
+      {
+        "id": "t3",
+        "x": -2.2,
+        "z": -1.5,
+        "w": 1.08,
+        "d": 1.08,
+        "top": 0.76
+      },
+      {
+        "id": "t4",
+        "x": 2.2,
+        "z": -1.5,
+        "w": 1.08,
+        "d": 1.08,
+        "top": 0.76
+      }
+    ],
+    "stands": [
+      {
+        "id": "stand_t1",
+        "x": -4.15,
+        "z": 1.3,
+        "table": "t1"
+      },
+      {
+        "id": "stand_t2",
+        "x": 4.15,
+        "z": 1.3,
+        "table": "t2"
+      },
+      {
+        "id": "stand_t3",
+        "x": -4.15,
+        "z": -1.5,
+        "table": "t3"
+      },
+      {
+        "id": "stand_t4",
+        "x": 4.15,
+        "z": -1.5,
+        "table": "t4"
+      }
+    ],
+    "counter": {
+      "x": 0.15,
+      "z": -3.62,
+      "w": 5.4,
+      "d": 0.66,
+      "h": 0.96
+    },
+    "plaque": {
+      "x": 0.0,
+      "y": 2.28,
+      "z": -4.05,
+      "w": 2.05,
+      "h": 0.7
+    },
+    "chairOffset": 0.9
+  },
+  "assets": {
+    "dining_chair": {
+      "glb": "assets/dining_chair__5e1f7a56da4a.glb",
+      "targetHeight": 0.9,
+      "hx": 0.26,
+      "hz": 0.28
+    },
+    "tray_napkin": {
+      "glb": "assets/tray_napkin__86821ece655f.glb",
+      "targetHeight": 0.05,
+      "hx": 0.22,
+      "hz": 0.16
+    },
+    "cup_mug": {
+      "glb": "assets/cup_mug__6da6f7f87b8d.glb",
+      "targetHeight": 0.09,
+      "hx": 0.05,
+      "hz": 0.05
+    },
+    "thermos": {
+      "glb": "assets/thermos__c85ee7b8828b.glb",
+      "targetHeight": 0.32,
+      "hx": 0.06,
+      "hz": 0.06
+    },
+    "library_lamp": {
+      "glb": "assets/library_lamp__06accd4e0351.glb",
+      "targetHeight": 0.4,
+      "hx": 0.12,
+      "hz": 0.12
+    },
+    "jam_jar": {
+      "glb": "assets/jam_jar__4e43eb29aa14.glb",
+      "targetHeight": 0.16,
+      "hx": 0.05,
+      "hz": 0.05
+    },
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.7,
+      "hx": 0.18,
+      "hz": 0.35
+    },
+    "bar_stool": {
+      "glb": "assets/bar_stool__319fcb56afe8.glb",
+      "targetHeight": 0.95,
+      "hx": 0.2,
+      "hz": 0.2
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.3,
+      "hx": 0.12,
+      "hz": 0.12,
+      "tint": "#c4784a"
+    }
+  },
+  "instances": [
+    {
+      "id": "chair_t1_n",
+      "kind": "dining_chair",
+      "position": [
+        -2.2,
+        0,
+        0.4
+      ],
+      "rotationY": 0.0,
+      "zone": "seating",
+      "table": "t1"
+    },
+    {
+      "id": "chair_t1_s",
+      "kind": "dining_chair",
+      "position": [
+        -2.2,
+        0,
+        2.2
+      ],
+      "rotationY": 3.1416,
+      "zone": "seating",
+      "table": "t1"
+    },
+    {
+      "id": "chair_t1_e",
+      "kind": "dining_chair",
+      "position": [
+        -1.3,
+        0,
+        1.3
+      ],
+      "rotationY": -1.5708,
+      "zone": "seating",
+      "table": "t1"
+    },
+    {
+      "id": "chair_t1_w",
+      "kind": "dining_chair",
+      "position": [
+        -3.1,
+        0,
+        1.3
+      ],
+      "rotationY": 1.5708,
+      "zone": "seating",
+      "table": "t1"
+    },
+    {
+      "id": "chair_t2_n",
+      "kind": "dining_chair",
+      "position": [
+        2.2,
+        0,
+        0.4
+      ],
+      "rotationY": 0.0,
+      "zone": "seating",
+      "table": "t2"
+    },
+    {
+      "id": "chair_t2_s",
+      "kind": "dining_chair",
+      "position": [
+        2.2,
+        0,
+        2.2
+      ],
+      "rotationY": 3.1416,
+      "zone": "seating",
+      "table": "t2"
+    },
+    {
+      "id": "chair_t2_e",
+      "kind": "dining_chair",
+      "position": [
+        3.1,
+        0,
+        1.3
+      ],
+      "rotationY": -1.5708,
+      "zone": "seating",
+      "table": "t2"
+    },
+    {
+      "id": "chair_t2_w",
+      "kind": "dining_chair",
+      "position": [
+        1.3,
+        0,
+        1.3
+      ],
+      "rotationY": 1.5708,
+      "zone": "seating",
+      "table": "t2"
+    },
+    {
+      "id": "chair_t3_n",
+      "kind": "dining_chair",
+      "position": [
+        -2.2,
+        0,
+        -2.4
+      ],
+      "rotationY": 0.0,
+      "zone": "seating",
+      "table": "t3"
+    },
+    {
+      "id": "chair_t3_s",
+      "kind": "dining_chair",
+      "position": [
+        -2.2,
+        0,
+        -0.6
+      ],
+      "rotationY": 3.1416,
+      "zone": "seating",
+      "table": "t3"
+    },
+    {
+      "id": "chair_t3_e",
+      "kind": "dining_chair",
+      "position": [
+        -1.3,
+        0,
+        -1.5
+      ],
+      "rotationY": -1.5708,
+      "zone": "seating",
+      "table": "t3"
+    },
+    {
+      "id": "chair_t3_w",
+      "kind": "dining_chair",
+      "position": [
+        -3.1,
+        0,
+        -1.5
+      ],
+      "rotationY": 1.5708,
+      "zone": "seating",
+      "table": "t3"
+    },
+    {
+      "id": "chair_t4_n",
+      "kind": "dining_chair",
+      "position": [
+        2.2,
+        0,
+        -2.4
+      ],
+      "rotationY": 0.0,
+      "zone": "seating",
+      "table": "t4"
+    },
+    {
+      "id": "chair_t4_s",
+      "kind": "dining_chair",
+      "position": [
+        2.2,
+        0,
+        -0.6
+      ],
+      "rotationY": 3.1416,
+      "zone": "seating",
+      "table": "t4"
+    },
+    {
+      "id": "chair_t4_e",
+      "kind": "dining_chair",
+      "position": [
+        3.1,
+        0,
+        -1.5
+      ],
+      "rotationY": -1.5708,
+      "zone": "seating",
+      "table": "t4"
+    },
+    {
+      "id": "chair_t4_w",
+      "kind": "dining_chair",
+      "position": [
+        1.3,
+        0,
+        -1.5
+      ],
+      "rotationY": 1.5708,
+      "zone": "seating",
+      "table": "t4"
+    },
+    {
+      "id": "tray_stand_t1",
+      "kind": "tray_napkin",
+      "position": [
+        -4.15,
+        0.64,
+        1.3
+      ],
+      "rotationY": 0.1,
+      "zone": "tea"
+    },
+    {
+      "id": "cup_stand_t1_a",
+      "kind": "cup_mug",
+      "position": [
+        -4.23,
+        0.66,
+        1.34
+      ],
+      "rotationY": 0.6,
+      "zone": "tea"
+    },
+    {
+      "id": "cup_stand_t1_b",
+      "kind": "cup_mug",
+      "position": [
+        -4.0600000000000005,
+        0.66,
+        1.25
+      ],
+      "rotationY": -0.4,
+      "zone": "tea"
+    },
+    {
+      "id": "tray_stand_t2",
+      "kind": "tray_napkin",
+      "position": [
+        4.15,
+        0.64,
+        1.3
+      ],
+      "rotationY": 0.1,
+      "zone": "tea"
+    },
+    {
+      "id": "cup_stand_t2_a",
+      "kind": "cup_mug",
+      "position": [
+        4.07,
+        0.66,
+        1.34
+      ],
+      "rotationY": 0.6,
+      "zone": "tea"
+    },
+    {
+      "id": "cup_stand_t2_b",
+      "kind": "cup_mug",
+      "position": [
+        4.24,
+        0.66,
+        1.25
+      ],
+      "rotationY": -0.4,
+      "zone": "tea"
+    },
+    {
+      "id": "tray_stand_t3",
+      "kind": "tray_napkin",
+      "position": [
+        -4.15,
+        0.64,
+        -1.5
+      ],
+      "rotationY": 0.1,
+      "zone": "tea"
+    },
+    {
+      "id": "cup_stand_t3_a",
+      "kind": "cup_mug",
+      "position": [
+        -4.23,
+        0.66,
+        -1.46
+      ],
+      "rotationY": 0.6,
+      "zone": "tea"
+    },
+    {
+      "id": "cup_stand_t3_b",
+      "kind": "cup_mug",
+      "position": [
+        -4.0600000000000005,
+        0.66,
+        -1.55
+      ],
+      "rotationY": -0.4,
+      "zone": "tea"
+    },
+    {
+      "id": "tray_stand_t4",
+      "kind": "tray_napkin",
+      "position": [
+        4.15,
+        0.64,
+        -1.5
+      ],
+      "rotationY": 0.1,
+      "zone": "tea"
+    },
+    {
+      "id": "cup_stand_t4_a",
+      "kind": "cup_mug",
+      "position": [
+        4.07,
+        0.66,
+        -1.46
+      ],
+      "rotationY": 0.6,
+      "zone": "tea"
+    },
+    {
+      "id": "cup_stand_t4_b",
+      "kind": "cup_mug",
+      "position": [
+        4.24,
+        0.66,
+        -1.55
+      ],
+      "rotationY": -0.4,
+      "zone": "tea"
+    },
+    {
+      "id": "thermos_l",
+      "kind": "thermos",
+      "position": [
+        -1.35,
+        0.96,
+        -3.58
+      ],
+      "rotationY": 0.2,
+      "zone": "counter"
+    },
+    {
+      "id": "thermos_r",
+      "kind": "thermos",
+      "position": [
+        -0.85,
+        0.96,
+        -3.62
+      ],
+      "rotationY": -0.15,
+      "zone": "counter"
+    },
+    {
+      "id": "cup_bar_a",
+      "kind": "cup_mug",
+      "position": [
+        -0.35,
+        0.96,
+        -3.52
+      ],
+      "rotationY": 0.7,
+      "zone": "counter"
+    },
+    {
+      "id": "cup_bar_b",
+      "kind": "cup_mug",
+      "position": [
+        -0.15,
+        0.96,
+        -3.64
+      ],
+      "rotationY": -0.4,
+      "zone": "counter"
+    },
+    {
+      "id": "cup_bar_c",
+      "kind": "cup_mug",
+      "position": [
+        0.08,
+        0.96,
+        -3.5
+      ],
+      "rotationY": 1.1,
+      "zone": "counter"
+    },
+    {
+      "id": "lamp_bar",
+      "kind": "library_lamp",
+      "position": [
+        1.15,
+        0.96,
+        -3.62
+      ],
+      "rotationY": 3.1416,
+      "zone": "counter"
+    },
+    {
+      "id": "jar_1",
+      "kind": "jam_jar",
+      "position": [
+        0.55,
+        0.96,
+        -3.66
+      ],
+      "rotationY": 0.3,
+      "zone": "counter"
+    },
+    {
+      "id": "jar_2",
+      "kind": "jam_jar",
+      "position": [
+        0.78,
+        0.96,
+        -3.52
+      ],
+      "rotationY": -0.5,
+      "zone": "counter"
+    },
+    {
+      "id": "shelf_back",
+      "kind": "wall_shelf",
+      "position": [
+        2.55,
+        1.48,
+        -3.95
+      ],
+      "rotationY": 0.0,
+      "zone": "counter"
+    },
+    {
+      "id": "jar_shelf_a",
+      "kind": "jam_jar",
+      "position": [
+        2.35,
+        1.62,
+        -3.88
+      ],
+      "rotationY": 0.2,
+      "zone": "counter"
+    },
+    {
+      "id": "jar_shelf_b",
+      "kind": "jam_jar",
+      "position": [
+        2.65,
+        1.62,
+        -3.88
+      ],
+      "rotationY": -0.3,
+      "zone": "counter"
+    },
+    {
+      "id": "thermos_shelf",
+      "kind": "thermos",
+      "position": [
+        2.85,
+        1.62,
+        -3.88
+      ],
+      "rotationY": 0.1,
+      "zone": "counter"
+    },
+    {
+      "id": "stool_l",
+      "kind": "bar_stool",
+      "position": [
+        -1.05,
+        0,
+        -2.95
+      ],
+      "rotationY": 3.1416,
+      "zone": "counter"
+    },
+    {
+      "id": "stool_r",
+      "kind": "bar_stool",
+      "position": [
+        0.35,
+        0,
+        -2.95
+      ],
+      "rotationY": 3.0,
+      "zone": "counter"
+    },
+    {
+      "id": "pot_l",
+      "kind": "flowerpot",
+      "position": [
+        -5.05,
+        0,
+        3.75
+      ],
+      "rotationY": 0.4,
+      "zone": "decor",
+      "tint_ok": true
+    },
+    {
+      "id": "pot_r",
+      "kind": "flowerpot",
+      "position": [
+        5.05,
+        0,
+        3.75
+      ],
+      "rotationY": 1.1,
+      "zone": "decor"
+    }
+  ],
+  "shell": {
+    "floorColor": "#8a6a45",
+    "wallColor": "#efe2cc",
+    "dadoColor": "#6b4a30",
+    "trimColor": "#5a3c26",
+    "ceilingColor": "#f3eadc",
+    "beamColor": "#5c3e28",
+    "clearColor": "#c9b9a0",
+    "fogColor": "#c9b9a0",
+    "fogNear": 16,
+    "fogFar": 40
+  },
+  "camera": {
+    "fov": 50,
+    "position": [
+      3.55,
+      1.58,
+      3.35
+    ],
+    "target": [
+      0.2,
+      0.95,
+      -0.65
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "fov": 50,
+      "position": [
+        3.55,
+        1.58,
+        3.35
+      ],
+      "target": [
+        0.2,
+        0.95,
+        -0.65
+      ]
+    },
+    "corner": {
+      "fov": 48,
+      "position": [
+        -4.35,
+        1.62,
+        3.25
+      ],
+      "target": [
+        -0.9,
+        1.0,
+        -1.5
+      ]
+    },
+    "close": {
+      "fov": 36,
+      "position": [
+        1.52,
+        1.34,
+        2.12
+      ],
+      "target": [
+        2.2,
+        0.84,
+        1.3
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": "#fff1dc",
+      "ground": "#7a6248",
+      "intensity": 0.52
+    },
+    "key": {
+      "color": "#ffe6c0",
+      "intensity": 1.12,
+      "position": [
+        2.5,
+        4.4,
+        3.1
+      ],
+      "extent": 9,
+      "far": 26
+    },
+    "fill": {
+      "color": "#c9d6e6",
+      "intensity": 0.28,
+      "position": [
+        -3.4,
+        3.0,
+        -1.6
+      ]
+    },
+    "points": [
+      {
+        "color": "#ffd7a0",
+        "intensity": 0.55,
+        "distance": 4.2,
+        "position": [
+          -2.2,
+          1.95,
+          1.3
+        ]
+      },
+      {
+        "color": "#ffd7a0",
+        "intensity": 0.55,
+        "distance": 4.2,
+        "position": [
+          2.2,
+          1.95,
+          1.3
+        ]
+      },
+      {
+        "color": "#ffd7a0",
+        "intensity": 0.55,
+        "distance": 4.2,
+        "position": [
+          -2.2,
+          1.95,
+          -1.5
+        ]
+      },
+      {
+        "color": "#ffd7a0",
+        "intensity": 0.55,
+        "distance": 4.2,
+        "position": [
+          2.2,
+          1.95,
+          -1.5
+        ]
+      }
+    ]
+  }
+}
