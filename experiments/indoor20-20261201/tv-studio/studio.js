@@ -135,20 +135,44 @@ function lightingGrid(g, layout) {
 function cyclorama(g, layout) {
   const { width: W, depth: D } = layout.meta.room;
   const clothCol = toon('#d8dde8');
-  const z = -D / 2 + 0.12;
-  // draped folds along the back and rear corners
-  const folds = 18;
-  const span = W - 0.4;
-  for (let i = 0; i < folds; i++) {
-    const x = -span / 2 + (i + 0.5) * (span / folds);
-    addBox(g, span / folds - 0.02, 3.15, 0.1 + (i % 2) * 0.06, clothCol, x, 1.6, z + (i % 2) * 0.04);
+  const zBack = -D / 2 + 0.14;
+  const span = W - 0.28;
+  const cycH = 3.2;
+  const sag = 0.38;
+  // Smooth shallow arc (high segment count) instead of faceted fold panels.
+  const geo = new THREE.PlaneGeometry(span, cycH, 48, 4);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const t = x / (span / 2);
+    pos.setZ(i, sag * t * t);
   }
-  // side returns
-  for (let i = 0; i < 5; i++) {
-    const zz = z + 0.25 + i * 0.28;
-    addBox(g, 0.1 + (i % 2) * 0.05, 3.15, 0.24, clothCol, -W / 2 + 0.12, 1.6, zz);
-    addBox(g, 0.1 + (i % 2) * 0.05, 3.15, 0.24, clothCol, W / 2 - 0.12, 1.6, zz);
+  geo.computeVertexNormals();
+  const wall = new THREE.Mesh(geo, clothCol);
+  wall.position.set(0, cycH / 2 + 0.04, zBack);
+  wall.castShadow = false;
+  wall.receiveShadow = false;
+  g.add(wall);
+  // Side returns as curved quarter-cylinders, not box panels
+  function sideReturn(sign) {
+    const r = 1.15;
+    const cyl = new THREE.CylinderGeometry(r, r, cycH, 24, 1, true, sign > 0 ? 0 : Math.PI / 2, Math.PI / 2);
+    const m = new THREE.Mesh(cyl, clothCol);
+    m.position.set(sign * (W / 2 - r - 0.06), cycH / 2 + 0.04, zBack + sag + r * 0.15);
+    m.castShadow = false;
+    m.receiveShadow = false;
+    g.add(m);
   }
+  sideReturn(-1);
+  sideReturn(1);
+  // Floor cove: quarter-cylinder so the cyc meets the floor in a curve
+  const cove = new THREE.CylinderGeometry(0.32, 0.32, span - 0.4, 20, 1, true, 0, Math.PI / 2);
+  cove.rotateZ(Math.PI / 2);
+  const coveM = new THREE.Mesh(cove, clothCol);
+  coveM.position.set(0, 0.32, zBack + 0.12);
+  coveM.castShadow = false;
+  coveM.receiveShadow = false;
+  g.add(coveM);
 }
 
 function newsDesk(g, layout) {

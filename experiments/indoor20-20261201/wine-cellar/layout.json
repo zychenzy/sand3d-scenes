@@ -20,8 +20,8 @@
       "z": 0.35
     },
     "counter": {
-      "x": 2.8,
-      "z": 2.85
+      "x": 3.15,
+      "z": 0.35
     }
   },
   "walkways": [
@@ -148,9 +148,9 @@
       "id": "jar_decanter",
       "kind": "jam_jar",
       "position": [
-        2.55,
+        2.9,
         0.92,
-        2.7
+        0.2
       ],
       "rotationY": 0.4
     },
@@ -168,19 +168,19 @@
       "id": "shelf_counter",
       "kind": "wall_shelf",
       "position": [
-        2.8,
+        4.62,
         1.55,
-        3.85
+        0.35
       ],
-      "rotationY": 3.1416
+      "rotationY": 1.5708
     },
     {
       "id": "stool_counter",
       "kind": "bar_stool",
       "position": [
-        2.15,
+        2.4,
         0,
-        2.55
+        0.55
       ],
       "rotationY": 1.2
     }
@@ -193,16 +193,16 @@
     "clearColor": "#1c1814"
   },
   "camera": {
-    "fov": 44,
+    "fov": 48,
     "position": [
-      3.15,
-      1.75,
-      2.95
+      1.7,
+      1.8,
+      3.5
     ],
     "target": [
-      -0.35,
+      0.45,
       1.0,
-      -0.7
+      -0.4
     ]
   },
   "cameraPresets": {

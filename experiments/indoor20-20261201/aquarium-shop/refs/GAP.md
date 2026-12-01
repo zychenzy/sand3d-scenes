@@ -4,6 +4,6 @@ Shared GLBs cover the checkout counter, register, POS, pendants, sale plants, a 
 
 Filled procedurally:
 
-- Rows of stacked, hood-lit sales tanks with colored gravel, plants, and a few fish silhouettes.
-- Equipment side shelf (nets, food cans, filter boxes), a sump/filtration cabinet with piping, wet tile floor with grout, and AQUARIUM / FISH & PLANTS signage.
+- Rows of stacked, hood-lit sales tanks with colored gravel, plants, and readable fish silhouettes (tetra / goldfish / angelfish) that hold up at mid distance on the back-wall bank.
+- Equipment shelf (nets, food cans, filter boxes) beside the back-wall tank bank, a sump/filtration cabinet with piping, wet tile floor with grout, and AQUARIUM / FISH & PLANTS signage.
 - A clear center aisle. Tanks stay at shop scale — no room-filling exhibition tank.

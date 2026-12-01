@@ -59,11 +59,13 @@
   "assets": {
     "cash_register": {
       "glb": "assets/cash_register__870f6ebb115a.glb",
-      "targetHeight": 0.34
+      "targetHeight": 0.34,
+      "tint": "#e6d4b4"
     },
     "pos_terminal": {
       "glb": "assets/pos_terminal__91c277a25bc3.glb",
-      "targetHeight": 0.28
+      "targetHeight": 0.28,
+      "tint": "#f0ebe3"
     },
     "bar_stool": {
       "glb": "assets/bar_stool__319fcb56afe8.glb",
@@ -213,14 +215,14 @@
   "camera": {
     "fov": 46,
     "position": [
-      0.95,
-      2.08,
-      3.48
+      0.55,
+      2.12,
+      3.62
     ],
     "target": [
-      0.2,
-      1.22,
-      -1.1
+      0.15,
+      1.2,
+      -1.05
     ]
   },
   "cameraPresets": {

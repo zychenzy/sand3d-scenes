@@ -154,7 +154,7 @@ function scoop(g, x, y, z, color) {
   if (handle) handle.rotation.z = 1.15;
 }
 
-function tub(g, x, y, z, flavor, facingZ = 1) {
+function tub(g, x, y, z, flavor, facingZ = 1, row = 0) {
   addCyl(g, 0.13, 0.13, 0.14, paint(C.steelDark), x, y, z, 20);
   addCyl(g, 0.125, 0.125, 0.03, paint(flavor.color), x, y + 0.06, z, 20);
   addCyl(g, 0.132, 0.132, 0.012, paint(C.steel), x, y + 0.075, z, 20);
@@ -162,7 +162,10 @@ function tub(g, x, y, z, flavor, facingZ = 1) {
   addSphere(g, 0.07, paint(flavor.color), x, y + 0.09, z, 12);
   scoop(g, x + 0.02, y + 0.14, z + 0.02, flavor.color);
   const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.07), paint('#f7f1e6', { map: tagTex(flavor.name) }));
-  tag.position.set(x, y + 0.2, z + 0.14 * facingZ);
+  // Front-row tags sit lower; back-row tags sit higher and a hair to the side so names do not overlap.
+  const tagY = y + (row === 0 ? 0.28 : 0.18);
+  const tagX = x + (row === 0 ? 0.06 : -0.04);
+  tag.position.set(tagX, tagY, z + 0.14 * facingZ);
   tag.rotation.x = -0.25;
   quiet(tag, false);
   g.add(tag);
@@ -223,8 +226,13 @@ function makeProcedural(layout) {
       pane.rotation.y = a * 0.15;
       quiet(pane, false);
     }
-    // brass rail
-    addCyl(g, 0.012, 0.012, paneW, paint(C.brass), x, cs.h + 0.08, z + 0.38, 8);
+    // horizontal brass rail along each pane (not a vertical post in the close shot)
+    const rail = addCyl(g, 0.012, 0.012, paneW, paint(C.brass), x, cs.h + 0.08, z + 0.38, 8);
+    if (rail) rail.rotation.z = Math.PI / 2;
+    // slim end posts only on the first and last pane joints
+    if (i === 0 || i === panes - 1) {
+      addCyl(g, 0.01, 0.01, 0.48, paint(C.brass), x + (i === 0 ? -paneW / 2 : paneW / 2), cs.h + 0.32, z + 0.38, 8);
+    }
   }
   // glass end caps and top rail
   addBox(g, 0.04, 0.52, 0.7, paint('#d7eef6', { transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false }), cs.x - cs.w / 2 + 0.02, cs.h + 0.32, cs.z + 0.2);
@@ -237,7 +245,7 @@ function makeProcedural(layout) {
     const row = Math.floor(i / 6);
     const x = cs.x - 1.85 + col * 0.72;
     const z = cs.z + (row === 0 ? -0.12 : 0.22);
-    tub(g, x, cs.h + 0.1, z, f, 1);
+    tub(g, x, cs.h + 0.1, z, f, 1, row);
   });
 
   coneStack(g, -1.95, -2.00, 8);

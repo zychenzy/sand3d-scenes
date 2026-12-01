@@ -6,20 +6,12 @@ import {
 
 const steel = () => toon('#8a9098');
 const steelDark = () => toon('#4a5058');
-const copper = () => toon('#b8733a');
 const brass = () => toon('#c6a15a');
 const burlap = () => toon('#c4a060');
 const burlapDark = () => toon('#8a6a38');
 const wood = () => toon('#5a3e2c');
 const woodDark = () => toon('#3a281c');
 
-function addCylZ(g, r, len, mat, x, y, z, seg = 14) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), mat);
-  m.rotation.x = Math.PI / 2;
-  m.position.set(x, y, z);
-  m.castShadow = true; m.receiveShadow = true;
-  g.add(m); return m;
-}
 function addCylX(g, r, len, mat, x, y, z, seg = 12) {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), mat);
   m.rotation.z = Math.PI / 2;
@@ -31,26 +23,21 @@ function addCylX(g, r, len, mat, x, y, z, seg = 12) {
 function drumRoaster(g, layout) {
   const a = layout.anchors.roaster;
   const x = a.x, z = a.z;
-  // Stand / frame
   addBox(g, 2.15, 0.12, 1.15, steelDark(), x, 0.2, z);
   addBox(g, 0.1, 0.9, 0.1, steelDark(), x - 0.9, 0.55, z - 0.4);
   addBox(g, 0.1, 0.9, 0.1, steelDark(), x + 0.7, 0.55, z - 0.4);
   addBox(g, 0.1, 0.9, 0.1, steelDark(), x - 0.9, 0.55, z + 0.4);
   addBox(g, 0.1, 0.9, 0.1, steelDark(), x + 0.7, 0.55, z + 0.4);
-  // Drum
   addCylX(g, 0.55, 1.7, steel(), x - 0.1, 1.15, z);
   addCylX(g, 0.56, 0.08, steelDark(), x - 0.85, 1.15, z);
   addCylX(g, 0.56, 0.08, steelDark(), x + 0.65, 1.15, z);
-  // Firebox under drum
   addBox(g, 1.1, 0.35, 0.7, steelDark(), x - 0.1, 0.48, z);
   addBox(g, 0.35, 0.12, 0.01, toon('#c45a20', { emissive: '#c45a20', emissiveIntensity: 0.7 }), x - 0.1, 0.5, z + 0.36);
-  // Hopper
   const hop = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.42, 0.45, 12), steel());
   hop.position.set(x - 0.55, 1.95, z);
   hop.castShadow = true; g.add(hop);
   addCyl(g, 0.16, 0.16, 0.2, steelDark(), x - 0.55, 2.25, z, 10);
   addBox(g, 0.22, 0.06, 0.02, labelMat('HOPPER', '#2a2c30', '#f0e6c0', 256, 80, 56), x - 0.55, 2.15, z + 0.22);
-  // Cyclone / chaff collector
   const cycX = x + 1.55, cycZ = z - 0.15;
   const cyclone = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.38, 1.15, 14), steel());
   cyclone.position.set(cycX, 1.55, cycZ);
@@ -60,16 +47,13 @@ function drumRoaster(g, layout) {
   addCyl(g, 0.05, 0.05, 0.55, steel(), cycX, 0.7, cycZ, 8);
   addCyl(g, 0.18, 0.18, 0.22, burlap(), cycX, 0.35, cycZ, 10);
   addBox(g, 0.28, 0.08, 0.02, labelMat('CHAFF', '#2a2c30', '#f0e6c0', 256, 80, 56), cycX, 1.85, cycZ + 0.32);
-  // Cooling tray
   const tx = x - 0.1, tz = z + 1.15;
   addCyl(g, 0.72, 0.72, 0.08, steel(), tx, 0.72, tz, 22);
   addCyl(g, 0.08, 0.08, 0.7, steelDark(), tx, 0.38, tz, 10);
   addCyl(g, 0.7, 0.7, 0.02, toon('#6a4a28'), tx, 0.77, tz, 22);
-  // Stirring arms
   addBox(g, 1.2, 0.03, 0.05, steelDark(), tx, 0.82, tz);
   addBox(g, 0.05, 0.03, 1.2, steelDark(), tx, 0.82, tz);
   addCyl(g, 0.04, 0.04, 0.2, steel(), tx, 0.92, tz, 8);
-  // Control panel
   addBox(g, 0.45, 0.55, 0.12, steelDark(), x + 0.95, 1.35, z + 0.45);
   addBox(g, 0.38, 0.12, 0.02, labelMat('ROAST  1', '#111318', '#f0e6c0', 512, 160, 64), x + 0.95, 1.5, z + 0.52);
   for (let i = 0; i < 3; i++) {
@@ -78,19 +62,51 @@ function drumRoaster(g, layout) {
   addBox(g, 0.06, 0.06, 0.02, toon('#3ecf5a', { emissive: '#3ecf5a', emissiveIntensity: 0.7 }), x + 0.95, 1.18, z + 0.52);
 }
 
+function sackMesh(x, z, dark, lean = 0, squash = 1) {
+  const pts = [
+    new THREE.Vector2(0.01, 0),
+    new THREE.Vector2(0.20, 0.0),
+    new THREE.Vector2(0.235, 0.05),
+    new THREE.Vector2(0.255, 0.16),
+    new THREE.Vector2(0.25, 0.32),
+    new THREE.Vector2(0.21, 0.48),
+    new THREE.Vector2(0.10, 0.56),
+    new THREE.Vector2(0.07, 0.63),
+    new THREE.Vector2(0.0, 0.66),
+  ];
+  const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 16), dark ? burlapDark() : burlap());
+  m.position.set(x, 0, z);
+  m.scale.set(1.08 * squash, 1, 0.86 / squash);
+  m.rotation.y = lean * 0.4;
+  m.rotation.z = lean * 0.08;
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+
 function sacks(g) {
   const origins = ['ETHIOPIA', 'COLOMBIA', 'KENYA', 'GUATEMALA', 'SUMATRA'];
   const spots = [
-    [-4.55, -3.15], [-4.0, -3.15], [-3.45, -3.15],
-    [-4.55, -2.55], [-4.0, -2.55],
-    [-4.55, -1.95],
+    [-4.55, -3.15, 0.1, 1],
+    [-4.0, -3.15, -0.08, 0.95],
+    [-3.45, -3.18, 0.16, 1.05],
+    [-4.55, -2.52, -0.12, 1],
+    [-3.95, -2.48, 0.2, 0.92],
+    [-4.50, -1.92, 0.05, 1.08],
   ];
-  spots.forEach(([x, z], i) => {
-    addBox(g, 0.48, 0.62, 0.32, i % 2 ? burlapDark() : burlap(), x, 0.31, z);
-    addBox(g, 0.42, 0.14, 0.02, labelMat(origins[i % origins.length], '#6a4a22', '#f4e6b0', 512, 160, 56), x, 0.4, z + 0.17);
-    // Tied top
-    addBox(g, 0.2, 0.1, 0.12, burlapDark(), x, 0.66, z);
+  spots.forEach(([x, z, lean, squash], i) => {
+    const bag = sackMesh(x, z, i % 2 === 1, lean, squash);
+    g.add(bag);
+    addCyl(g, 0.09, 0.08, 0.05, burlapDark(), x, 0.58, z, 10);
+    addCyl(g, 0.03, 0.03, 0.08, toon('#6a4a22'), x, 0.66, z, 6);
+    const lab = addBox(g, 0.28, 0.12, 0.008, labelMat(origins[i % origins.length], '#6a4a22', '#f4e6b0', 512, 192, 64), x, 0.34, z + 0.2);
+    lab.rotation.y = lean * 0.25;
+    lab.castShadow = false;
   });
+  // One slumped sack on its side near the pile
+  const slumped = sackMesh(-3.35, -2.55, true, 0.3, 1.1);
+  slumped.rotation.x = Math.PI / 2.15;
+  slumped.position.set(-3.35, 0.22, -2.55);
+  g.add(slumped);
 }
 
 function beanBins(g) {
@@ -103,22 +119,52 @@ function beanBins(g) {
   }
 }
 
+function clipboard(g, x, y, z, rotY, lines, w = 0.32, h = 0.42) {
+  const grp = new THREE.Group();
+  grp.position.set(x, y, z);
+  grp.rotation.y = rotY;
+  addBox(grp, w, h, 0.014, woodDark(), 0, 0, 0);
+  addBox(grp, w * 0.88, h * 0.82, 0.006, labelMat('', '#f4efe4', '#1a120c', 512, 704, 48, {
+    align: 'left', padX: 28, fontSize: 48, gap: 78,
+    lines,
+  }), 0, -0.01, 0.01);
+  addBox(grp, 0.1, 0.06, 0.03, steelDark(), 0, h * 0.48, 0.02);
+  addCyl(grp, 0.012, 0.012, 0.05, steel(), 0, h * 0.5, 0.03, 8);
+  g.add(grp);
+}
+
 function roastLogs(g, layout) {
   const { width: W, depth: D } = layout.meta.room;
+  const logs = [
+    [
+      { text: 'ROAST LOG', size: 58, color: '#1a120c', weight: 800 },
+      { text: 'ETHIOPIA  210 C', size: 42, color: '#5a1a18', weight: 700 },
+      { text: '12:40   BATCH 14', size: 36, color: '#3a3a38' },
+      { text: 'FC  9:20  DROP', size: 34, color: '#3a3a38' },
+    ],
+    [
+      { text: 'ROAST LOG', size: 58, color: '#1a120c', weight: 800 },
+      { text: 'COLOMBIA  205 C', size: 42, color: '#5a1a18', weight: 700 },
+      { text: '11:15   BATCH 13', size: 36, color: '#3a3a38' },
+      { text: 'CITY  8:50  DROP', size: 34, color: '#3a3a38' },
+    ],
+    [
+      { text: 'ROAST LOG', size: 58, color: '#1a120c', weight: 800 },
+      { text: 'KENYA    198 C', size: 42, color: '#5a1a18', weight: 700 },
+      { text: '10:05   BATCH 12', size: 36, color: '#3a3a38' },
+      { text: 'LT  8:10  DROP', size: 34, color: '#3a3a38' },
+    ],
+  ];
   for (let i = 0; i < 3; i++) {
-    const z = -0.4 + i * 0.55;
-    addBox(g, 0.04, 0.42, 0.32, woodDark(), -W / 2 + 0.1, 1.55, z);
-    addBox(g, 0.02, 0.38, 0.28, labelMat('', '#f4efe4', '#1a120c', 512, 640, 40, {
-      align: 'left', padX: 28, fontSize: 42, gap: 70,
-      lines: [
-        { text: 'ROAST LOG', size: 48, color: '#1a120c', weight: 800 },
-        { text: ['ETH  210C', 'COL  205C', 'KEN  198C'][i], size: 40, color: '#5a1a18' },
-        { text: '12:40  BATCH', size: 32, color: '#3a3a38' },
-      ],
-    }), -W / 2 + 0.13, 1.55, z);
+    const z = -0.15 + i * 0.62;
+    clipboard(g, -W / 2 + 0.12, 1.62, z, Math.PI / 2, logs[i], 0.38, 0.5);
   }
   addBox(g, 1.4, 0.32, 0.05, woodDark(), -2.4, 2.55, -D / 2 + 0.1);
   addBox(g, 1.3, 0.24, 0.02, labelMat('ROASTERY', '#3a2418', '#f0d090', 1024, 256, 110), -2.4, 2.55, -D / 2 + 0.14);
+  // Readable log on the cupping table (default foreground) and one on the roaster rail
+  const t = layout.anchors.cupping;
+  clipboard(g, t.x + 0.38, 0.96, t.z - 0.22, -0.55, logs[0], 0.28, 0.36);
+  clipboard(g, layout.anchors.roaster.x + 0.55, 1.05, layout.anchors.roaster.z + 0.72, 0.15, logs[1], 0.26, 0.34);
 }
 
 function cuppingDress(g, layout) {
@@ -129,7 +175,6 @@ function cuppingDress(g, layout) {
     addCyl(g, 0.045, 0.05, 0.05, toon('#f0e6d2'), x, y + 0.03, t.z - 0.12, 12);
     addCyl(g, 0.04, 0.04, 0.02, toon('#5a3a18'), x, y + 0.055, t.z - 0.12, 10);
   }
-  // Spoons
   for (let i = 0; i < 3; i++) {
     addBox(g, 0.12, 0.006, 0.02, steel(), t.x - 0.1 + i * 0.12, y + 0.01, t.z + 0.18);
     addCyl(g, 0.015, 0.015, 0.008, steel(), t.x - 0.16 + i * 0.12, y + 0.012, t.z + 0.18, 8);

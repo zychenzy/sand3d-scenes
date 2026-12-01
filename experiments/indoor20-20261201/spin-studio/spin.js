@@ -73,17 +73,51 @@ function podium(g, layout) {
   addBox(g, 0.7, 0.14, 0.28, toon('#3a3a3e'), a.x, 0.07, a.z + 0.7);
 }
 
+function mirrorTex() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 1024;
+  const ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 80, 1024);
+  g.addColorStop(0, '#f3f7fb');
+  g.addColorStop(0.28, '#d4e0ea');
+  g.addColorStop(0.7, '#b7c6d2');
+  g.addColorStop(1, '#93a6b4');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 512, 1024);
+  const glint = ctx.createLinearGradient(60, 0, 420, 1024);
+  glint.addColorStop(0, 'rgba(255,255,255,0)');
+  glint.addColorStop(0.4, 'rgba(255,255,255,0.08)');
+  glint.addColorStop(0.47, 'rgba(255,255,255,0.78)');
+  glint.addColorStop(0.54, 'rgba(255,255,255,0.16)');
+  glint.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = glint;
+  ctx.beginPath();
+  ctx.moveTo(200, 0); ctx.lineTo(330, 0); ctx.lineTo(170, 1024); ctx.lineTo(40, 1024);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.28)';
+  ctx.fillRect(390, 50, 16, 320);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
 function mirrorWall(g, layout) {
   const { width: W, depth: D, height: H } = layout.meta.room;
   const z = -D / 2 + 0.08;
   const frame = toon('#2a2a2e');
-  const glass = toon('#b8c4d0', { emissive: '#8aa0b0', emissiveIntensity: 0.18 });
-  addBox(g, W - 0.6, 1.85, 0.05, frame, 0, 1.35, z);
-  noShadow(addBox(g, W - 0.8, 1.7, 0.02, glass, 0, 1.35, z + 0.03), false);
-  addBox(g, 0.06, 1.7, 0.03, frame, -1.7, 1.35, z + 0.04);
-  addBox(g, 0.06, 1.7, 0.03, frame, 1.7, 1.35, z + 0.04);
+  const chromeF = toon('#c8ccd4');
+  const glass = toon('#ffffff', { map: mirrorTex(), emissive: '#c8d8e4', emissiveIntensity: 0.34 });
+  // three framed mirror panels — pale glass + glint, not grey boards
+  for (const x of [-2.55, 0, 2.55]) {
+    addBox(g, 2.52, 1.86, 0.05, frame, x, 1.35, z);
+    addBox(g, 2.44, 1.78, 0.02, chromeF, x, 1.35, z + 0.03);
+    noShadow(addBox(g, 2.34, 1.68, 0.02, glass, x, 1.35, z + 0.05), false);
+    noShadow(addBox(g, 1.15, 0.035, 0.01, toon('#f7fbff', { emissive: '#ffffff', emissiveIntensity: 0.6 }), x - 0.25, 2.1, z + 0.07), false);
+  }
   // performance screens above the mirror
-  for (const x of [-2.4, 0, 2.4]) {
+  for (const x of [-2.15, 0, 2.15]) {
     addBox(g, 1.35, 0.55, 0.06, toon('#1a1a1c'), x, 2.55, z + 0.04);
     const canv = document.createElement('canvas');
     canv.width = 512; canv.height = 256;
@@ -139,11 +173,12 @@ function ceilingKit(g, layout) {
   const beam = toon('#3a3a3e');
   for (let i = 0; i < 5; i++) {
     const z = -D / 2 + 0.9 + i * ((D - 1.6) / 4);
-    addBox(g, W - 0.3, 0.1, 0.1, beam, 0, H - 0.16, z);
+    // no cast — otherwise the tracks slash long hard bands down the side wall
+    noShadow(addBox(g, W - 0.3, 0.1, 0.1, beam, 0, H - 0.16, z), true);
   }
   const can = toon('#fff4d0', { emissive: '#ffe9a8', emissiveIntensity: 0.85 });
   for (const z of [-2.4, 0.0, 2.2]) {
-    addBox(g, W - 1.6, 0.04, 0.06, steelDark(), 0, H - 0.22, z);
+    noShadow(addBox(g, W - 1.6, 0.04, 0.06, steelDark(), 0, H - 0.22, z), false);
     for (let i = 0; i < 5; i++) {
       const x = -3.4 + i * 1.7;
       noShadow(addCyl(g, 0.07, 0.08, 0.05, steel(), x, H - 0.26, z, 12), false);

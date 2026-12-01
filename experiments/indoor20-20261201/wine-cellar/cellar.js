@@ -83,16 +83,21 @@ function diamondBins(g, layout) {
 }
 
 function serviceCounter(g) {
-  addBox(g, 1.4, 0.1, 0.6, oak(), 2.8, 0.92, 2.85);
-  addBox(g, 1.3, 0.86, 0.5, oakDark(), 2.8, 0.43, 2.85);
+  addBox(g, 1.55, 0.1, 0.68, oak(), 3.15, 0.92, 0.35);
+  addBox(g, 1.45, 0.86, 0.58, oakDark(), 3.15, 0.43, 0.35);
+  const tag = labelMat('SERVICE', {
+    w: 512, h: 128, bg: '#3a2418', fg: '#f0e4c8',
+    font: '700 72px "Noto Sans", sans-serif',
+  });
+  addBox(g, 0.7, 0.12, 0.02, tag, 3.15, 0.62, 0.70);
   // decanter
-  addCyl(g, 0.05, 0.07, 0.12, glass(), 3.15, 1.04, 2.85, 12);
-  addCyl(g, 0.02, 0.02, 0.08, glass(), 3.15, 1.14, 2.85, 8);
-  addCyl(g, 0.035, 0.03, 0.04, wine(), 3.15, 1.02, 2.85, 8);
+  addCyl(g, 0.055, 0.075, 0.14, glass(), 3.5, 1.06, 0.35, 12);
+  addCyl(g, 0.022, 0.022, 0.09, glass(), 3.5, 1.18, 0.35, 8);
+  addCyl(g, 0.038, 0.032, 0.05, wine(), 3.5, 1.03, 0.35, 8);
   // corkscrew
-  addBox(g, 0.14, 0.025, 0.035, oakDark(), 2.55, 0.95, 2.7);
+  addBox(g, 0.16, 0.03, 0.04, oakDark(), 2.85, 0.96, 0.2);
   const ste = toon('#c5c8d0');
-  addCyl(g, 0.008, 0.008, 0.09, ste, 2.62, 1.0, 2.7, 8);
+  addCyl(g, 0.01, 0.01, 0.11, ste, 2.93, 1.02, 0.2, 8);
 }
 
 function vaultCeiling(g, layout) {
@@ -176,14 +181,28 @@ function makeProcedural(layout) {
   addCyl(g, 0.03, 0.03, 0.18, wine(), 0.4, 0.88, 0.2, 10);
   addCyl(g, 0.015, 0.015, 0.08, wine(), 0.4, 1.01, 0.2, 8);
   addCyl(g, 0.02, 0.02, 0.03, cream(), 0.4, 1.06, 0.2, 8);
-  function glass(x, z) {
-    addCyl(g, 0.035, 0.03, 0.08, toon('#e8f0f4', { transparent: true, opacity: 0.55 }), x, 0.86, z, 10);
-    addCyl(g, 0.008, 0.008, 0.08, toon('#d0d8dc'), x, 0.78, z, 8);
-    addCyl(g, 0.03, 0.03, 0.01, toon('#d0d8dc'), x, 0.73, z, 10);
-    addCyl(g, 0.028, 0.028, 0.03, toon('#6a1830', { transparent: true, opacity: 0.65 }), x, 0.84, z, 10);
+  function stemware(x, z) {
+    const crystal = toon('#e8f0f4', { transparent: true, opacity: 0.52, side: THREE.DoubleSide });
+    const pts = [
+      new THREE.Vector2(0.048, 0),
+      new THREE.Vector2(0.048, 0.007),
+      new THREE.Vector2(0.01, 0.012),
+      new THREE.Vector2(0.007, 0.12),
+      new THREE.Vector2(0.02, 0.14),
+      new THREE.Vector2(0.045, 0.21),
+      new THREE.Vector2(0.04, 0.28),
+      new THREE.Vector2(0.032, 0.29),
+    ];
+    const bowl = new THREE.Mesh(new THREE.LatheGeometry(pts, 16), crystal);
+    bowl.position.set(x, 0.73, z);
+    bowl.castShadow = true;
+    bowl.receiveShadow = true;
+    g.add(bowl);
+    addCyl(g, 0.03, 0.025, 0.04, toon('#6a1830', { transparent: true, opacity: 0.8 }), x, 0.905, z, 12);
   }
-  glass(0.28, 0.5);
-  glass(0.78, 0.22);
+  stemware(0.22, 0.55);
+  stemware(0.82, 0.18);
+  stemware(3.3, 0.5);
   return g;
 }
 

@@ -133,16 +133,6 @@
       "rotationY": -0.5
     },
     {
-      "id": "kifu_case",
-      "kind": "display_bookcase",
-      "position": [
-        -4.15,
-        0.0,
-        -3.25
-      ],
-      "rotationY": 0.0
-    },
-    {
       "id": "corner_plant",
       "kind": "flowerpot",
       "position": [

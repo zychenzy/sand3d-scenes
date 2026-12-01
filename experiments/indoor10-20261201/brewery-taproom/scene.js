@@ -98,7 +98,7 @@ function fermenter(g, x, z, h = 2.72) {
   addCyl(grp, 0.035, 0.035, 0.06, brass(), 0.22, 1.45, 0.52, 8);
   gauge(grp, 0.0, 1.72, 0.5, 0);
   // label plate
-  addBox(grp, 0.22, 0.12, 0.02, labelMat('FV', '#1a1c1e', '#f2e6c8', 256, 128, 72), 0, 2.05, 0.49);
+  addBox(grp, 0.22, 0.12, 0.02, labelMat('FV', '#1a1c1e', '#f2e6c8', 256, 128, 72), 0, 1.85, 0.49);
   g.add(grp);
   return grp;
 }
@@ -139,7 +139,8 @@ function glassPartition(g, layout) {
   }
   // Handrail
   addCylX(g, 0.028, W - 0.15, chrome(), x0 + W / 2, 2.52, z);
-  addCylX(g, 0.022, W - 0.15, chrome(), x0 + W / 2, 1.7, z);
+  // Keep the mid rail low so tank cones read as full vessels above the bar
+  addCylX(g, 0.022, W - 0.15, chrome(), x0 + W / 2, 1.15, z);
   // Staff opening frame at the right
   addBox(g, 0.1, 2.5, 0.12, steelDark(), 4.35, 1.25, z);
   addBox(g, 0.7, 0.08, 0.12, steelDark(), 4.7, 2.48, z);

@@ -199,6 +199,28 @@ function bundle(g, x, y, z, color, len = 0.35) {
   void string;
 }
 
+function woodStool(g, x, z) {
+  const grp = new THREE.Group();
+  grp.position.set(x, 0, z);
+  // Traditional round wood stool: thick seat, slightly splayed legs, low stretcher ring.
+  addCyl(grp, 0.17, 0.18, 0.055, paint(C.woodLite), 0, 0.63, 0, 16);
+  addCyl(grp, 0.155, 0.155, 0.02, paint(C.wood), 0, 0.595, 0, 16);
+  const feet = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+  for (const [sx, sz] of feet) {
+    const leg = addCyl(grp, 0.022, 0.028, 0.64, paint(C.woodDark), sx * 0.10, 0.31, sz * 0.10, 8);
+    if (leg) {
+      leg.rotation.z = -sx * 0.09;
+      leg.rotation.x = sz * 0.09;
+    }
+  }
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.013, 8, 20), paint(C.wood));
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = 0.2;
+  ring.castShadow = true;
+  grp.add(ring);
+  g.add(grp);
+}
+
 function makeProcedural(layout) {
   const g = new THREE.Group();
   g.name = 'procedural';
@@ -241,6 +263,11 @@ function makeProcedural(layout) {
   for (const [bx, bz, col] of bunches) {
     bundle(g, bx, H - 0.28, bz, col, 0.32 + (Math.abs(bx) % 0.1));
   }
+
+  const stoolL = layout.instances.find((i) => i.id === 'stool_l');
+  const stoolR = layout.instances.find((i) => i.id === 'stool_r');
+  if (stoolL) woodStool(g, stoolL.position[0], stoolL.position[2]);
+  if (stoolR) woodStool(g, stoolR.position[0], stoolR.position[2]);
 
   // a small abacus on the counter
   addBox(g, 0.32, 0.04, 0.16, paint(C.woodDark), c.x - 1.55, c.h + 0.04, c.z + 0.05);

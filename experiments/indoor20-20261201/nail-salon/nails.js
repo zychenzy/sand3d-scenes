@@ -63,11 +63,11 @@ function polishWall(g, layout) {
     }
   }
   const sign = labelMat(['NAILS', 'COLOUR'], {
-    w: 1200, h: 520, bg: '#c45a7a', fg: '#f7f0ea',
-    fonts: ['700 160px "Noto Sans", sans-serif', '700 170px "Noto Sans", sans-serif'],
+    w: 1100, h: 480, bg: '#c45a7a', fg: '#f7f0ea',
+    fonts: ['700 155px "Noto Sans", sans-serif', '700 160px "Noto Sans", sans-serif'],
     border: '#f4ead0', borderW: 22, gap: 1.05,
   });
-  addBox(g, 2.6, 0.7, 0.06, sign, 0, 2.72, z + 0.1);
+  addBox(g, 2.15, 0.62, 0.06, sign, 0, 2.7, z + 0.1);
 }
 
 function reception(g, x, z) {
@@ -148,7 +148,7 @@ function makeProcedural(layout) {
   const g = new THREE.Group();
   g.name = 'procedural';
   for (const z of [-2.25, -0.7, 0.85, 2.35]) manicureDesk(g, -2.85, z);
-  reception(g, 2.55, 2.65);
+  reception(g, 3.15, -0.35);
   sink(g, 3.7, -2.15);
   return g;
 }

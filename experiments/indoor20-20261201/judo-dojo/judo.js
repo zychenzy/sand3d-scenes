@@ -134,15 +134,21 @@ function judogiCubbies(g) {
 
 function spareTatami(g) {
   const grp = new THREE.Group();
-  for (let i = 0; i < 6; i++) {
+  // Eight-mat stack, long edge facing the room so the pile reads at a glance.
+  for (let i = 0; i < 8; i++) {
     const y = 0.04 + i * 0.055;
-    const wobble = (i % 2) * 0.03;
-    addBox(grp, 1.82, 0.05, 0.9, i % 2 ? tatami() : tatamiAlt(), wobble, y, 0);
-    addBox(grp, 1.82, 0.052, 0.04, tatamiEdge(), wobble, y + 0.002, -0.43);
-    addBox(grp, 1.82, 0.052, 0.04, tatamiEdge(), wobble, y + 0.002, 0.43);
+    const wobble = (i % 2) * 0.04;
+    const slip = (i % 3) * 0.025;
+    addBox(grp, 0.92, 0.05, 1.82, i % 2 ? tatami() : tatamiAlt(), wobble, y, slip);
+    addBox(grp, 0.04, 0.052, 1.82, tatamiEdge(), wobble - 0.44, y + 0.002, slip);
+    addBox(grp, 0.04, 0.052, 1.82, tatamiEdge(), wobble + 0.44, y + 0.002, slip);
+    addBox(grp, 0.92, 0.052, 0.04, tatamiEdge(), wobble, y + 0.002, slip - 0.89);
+    addBox(grp, 0.92, 0.052, 0.04, tatamiEdge(), wobble, y + 0.002, slip + 0.89);
   }
-  grp.position.set(4.55, 0, -3.55);
-  grp.rotation.y = 0.08;
+  // Outside the contest tape, in the left-back gap between the judogi cubbies
+  // and the shomen — that gap is already in the default 3/4 frame.
+  grp.position.set(-4.55, 0, -3.2);
+  grp.rotation.y = -0.08;
   g.add(grp);
 }
 

@@ -178,12 +178,36 @@ function glassPenCase(g, x, z) {
   }
 }
 
+function postcardRack(g, x, y, z) {
+  const grp = new THREE.Group();
+  grp.position.set(x, y, z);
+  addBox(grp, 0.36, 0.02, 0.16, woodDark(), 0, 0, 0);
+  const hues = ['#e8d8c4', '#f0e6d2', '#dce8f0', '#f0d8d0', '#e4f0d8', '#e8e0f0'];
+  for (let i = 0; i < 6; i++) {
+    const card = addBox(grp, 0.1, 0.14, 0.004, toon(hues[i]), -0.12 + (i % 3) * 0.12, 0.08, -0.02 + Math.floor(i / 3) * 0.06);
+    if (card) card.rotation.x = -0.35;
+  }
+  g.add(grp);
+}
+
+function penCup(g, x, y, z) {
+  addCyl(g, 0.04, 0.045, 0.08, toon('#3a2418'), x, y + 0.04, z, 12);
+  const pens = ['#1a1c22', '#6a1a1a', '#1a3a4a', '#c4a050'];
+  for (let i = 0; i < 4; i++) {
+    const a = (i / 4) * Math.PI * 2;
+    const pen = addCyl(g, 0.006, 0.006, 0.14, toon(pens[i]), x + Math.cos(a) * 0.015, y + 0.12, z + Math.sin(a) * 0.015, 6);
+    if (pen) pen.rotation.z = 0.15 * ((i % 2) * 2 - 1);
+  }
+}
+
 function testingPad(g, layout) {
   const d = layout.anchors.desk;
   const y = 0.76;
   // Desk faces +X, pad on the desk top
   addBox(g, 0.28, 0.008, 0.36, toon('#3a5a4a'), d.x + 0.08, y + 0.01, d.z);
   addBox(g, 0.24, 0.006, 0.32, paper(), d.x + 0.08, y + 0.016, d.z);
+  penCup(g, d.x - 0.12, y, d.z + 0.18);
+  postcardRack(g, d.x + 0.05, y + 0.02, d.z - 0.22);
   // Test strokes on the pad
   const strokes = labelMat('', '#f4efe4', '#1a1c22', 512, 640, 40, {
     align: 'left',
@@ -253,6 +277,10 @@ function makeProcedural(layout) {
   tieredDisplay(g, layout.anchors.tableA.x, layout.anchors.tableA.z);
   tieredDisplay(g, layout.anchors.tableB.x, layout.anchors.tableB.z);
   testingPad(g, layout);
+  // Modest extra desk/shelf density on the display tables
+  penCup(g, layout.anchors.tableA.x + 0.28, 0.74, layout.anchors.tableA.z - 0.22);
+  postcardRack(g, layout.anchors.tableB.x + 0.28, 0.76, layout.anchors.tableB.z - 0.22);
+  nibTray(g, layout.anchors.tableA.x, 0.755, layout.anchors.tableA.z + 0.28, 0.2);
   shopSign(g, layout);
   // Rug under the tables
   const rug = addBox(g, 4.4, 0.02, 2.8, toon('#7a3030'), 0.3, 0.015, 0.35);

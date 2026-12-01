@@ -78,7 +78,7 @@ const WATER = [
 ];
 const FISH = ['#f0a020', '#d82828', '#f0e8d0', '#2a6ad8', '#e858a0', '#38c0b0'];
 
-function tank(g, x, y, z, rotY, variant) {
+function tank(g, x, y, z, rotY, variant, fishScale = 1) {
   const grp = new THREE.Group();
   const tw = 0.72;
   const th = 0.5;
@@ -103,20 +103,62 @@ function tank(g, x, y, z, rotY, variant) {
   addCyl(grp, 0.035, 0.01, 0.09, leaf, 0.18, 0.08, 0.06, 6);
   addBox(grp, 0.05, 0.2, 0.012, leaf, 0.0, 0.02, -0.08);
   addBox(grp, 0.05, 0.16, 0.012, leaf, 0.06, 0.0, -0.06);
-  function fish(fx, fy, fz, col, s = 1) {
-    const m = toon(col, { emissive: col, emissiveIntensity: 0.3 });
-    addBox(grp, 0.12 * s, 0.055 * s, 0.04, m, fx, fy, fz);
-    const tail = new THREE.Mesh(new THREE.BoxGeometry(0.05 * s, 0.05 * s, 0.015), m);
-    tail.position.set(fx - 0.085 * s, fy, fz);
-    tail.rotation.z = 0.45;
+  function fish(fx, fy, fz, col, style = 'tetra', s = 1, heading = 0) {
+    const fg = new THREE.Group();
+    const m = toon(col, { emissive: col, emissiveIntensity: 0.35 });
+    const fin = toon(col, { emissive: col, emissiveIntensity: 0.25 });
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.045 * s, 10, 8), m);
+    if (style === 'angel') body.scale.set(0.95, 1.7, 0.32);
+    else if (style === 'gold') body.scale.set(1.45, 1.05, 0.75);
+    else body.scale.set(1.55, 0.72, 0.42);
+    body.castShadow = false;
+    body.receiveShadow = false;
+    fg.add(body);
+    // forked / fan tail
+    const tailH = style === 'angel' ? 0.07 * s : style === 'gold' ? 0.055 * s : 0.042 * s;
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(tailH, 0.07 * s, 4), fin);
+    tail.rotation.z = Math.PI / 2;
+    tail.position.set(-0.07 * s, 0, 0);
+    if (style === 'angel') tail.scale.set(1.6, 1, 0.25);
+    if (style === 'gold') {
+      tail.scale.set(1.1, 1.3, 0.35);
+      const tail2 = tail.clone();
+      tail2.rotation.z = Math.PI / 2 + 0.4;
+      tail2.position.set(-0.065 * s, -0.01 * s, 0);
+      fg.add(tail2);
+    }
     tail.castShadow = false;
     tail.receiveShadow = false;
-    tail.userData.noShadow = true;
-    grp.add(tail);
+    fg.add(tail);
+    // dorsal fin — tall on angelfish so the silhouette reads at mid distance
+    const dors = new THREE.Mesh(new THREE.ConeGeometry(style === 'angel' ? 0.045 * s : 0.022 * s, style === 'angel' ? 0.1 * s : 0.045 * s, 3), fin);
+    dors.position.set(0.0, style === 'angel' ? 0.09 * s : 0.04 * s, 0);
+    dors.rotation.z = style === 'angel' ? 0.15 : 0.35;
+    dors.castShadow = false;
+    dors.receiveShadow = false;
+    fg.add(dors);
+    if (style === 'angel') {
+      const anal = dors.clone();
+      anal.position.y = -0.09 * s;
+      anal.rotation.z = Math.PI - 0.15;
+      fg.add(anal);
+    }
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.007 * s, 6, 6), toon('#1a1a1c'));
+    eye.position.set(0.035 * s, 0.008 * s, 0.016 * s);
+    fg.add(eye);
+    fg.position.set(fx, fy, fz);
+    fg.rotation.y = heading;
+    grp.add(fg);
   }
   const pal = FISH[variant % FISH.length];
-  fish(-0.08, 0.08, 0.14, pal, 1.15);
-  fish(0.14, 0.0, 0.1, FISH[(variant + 2) % FISH.length], 1.0);
+  const styles = ['tetra', 'gold', 'angel'];
+  const st = styles[variant % 3];
+  const st2 = styles[(variant + 1) % 3];
+  // Sit close to the front glass. Back-wall tanks use a larger scale so silhouettes hold at mid distance.
+  const fs = fishScale;
+  fish(-0.1, 0.06, 0.16, pal, st, (st === 'angel' ? 1.25 : 1.2) * fs, 0.15);
+  fish(0.16, -0.02, 0.13, FISH[(variant + 2) % FISH.length], st2, 1.05 * fs, -0.35);
+  if (st === 'tetra' || fs > 1) fish(0.02, 0.1, 0.11, pal, fs > 1 ? 'angel' : 'tetra', (fs > 1 ? 1.15 : 0.85) * fs, 0.5);
   const water = WATER[variant % WATER.length];
   noShadow(addBox(grp, tw - 0.08, 0.014, td - 0.1, toon(water.c, { emissive: water.e, emissiveIntensity: 0.35, transparent: true, opacity: 0.55 }), 0, th / 2 - 0.08, 0.02), true);
   noShadow(addBox(grp, tw - 0.06, th - 0.1, 0.012, toon('#b8dce8', { emissive: water.e, emissiveIntensity: 0.12, transparent: true, opacity: 0.22 }), 0, 0, td / 2 - 0.02), false);
@@ -148,51 +190,61 @@ function tankBanks(g, layout) {
   }
   // a short back wall bank (not a giant exhibition tank)
   addBox(g, 2.5, 1.25, 0.5, woodDark(), 0, 0.62, -D / 2 + 0.35);
-  tank(g, -0.7, 0.42, -D / 2 + 0.42, 0, 3);
-  tank(g, 0.1, 0.42, -D / 2 + 0.42, 0, 5);
-  tank(g, 0.9, 0.42, -D / 2 + 0.42, 0, 7);
-  tank(g, -0.7, 1.0, -D / 2 + 0.42, 0, 4);
-  tank(g, 0.1, 1.0, -D / 2 + 0.42, 0, 6);
-  tank(g, 0.9, 1.0, -D / 2 + 0.42, 0, 8);
+  tank(g, -0.7, 0.42, -D / 2 + 0.42, 0, 3, 1.38);
+  tank(g, 0.1, 0.42, -D / 2 + 0.42, 0, 5, 1.38);
+  tank(g, 0.9, 0.42, -D / 2 + 0.42, 0, 7, 1.38);
+  tank(g, -0.7, 1.0, -D / 2 + 0.42, 0, 4, 1.38);
+  tank(g, 0.1, 1.0, -D / 2 + 0.42, 0, 6, 1.38);
+  tank(g, 0.9, 1.0, -D / 2 + 0.42, 0, 8, 1.38);
 }
 
 function equipmentShelf(g, layout) {
-  const { width: W, depth: D } = layout.meta.room;
+  const { depth: D } = layout.meta.room;
   const grp = new THREE.Group();
-  addBox(grp, 0.4, 1.7, 1.35, woodDark(), 0, 0.85, 0);
-  addBox(grp, 0.38, 0.04, 1.32, wood(), 0.02, 0.4, 0);
-  addBox(grp, 0.38, 0.04, 1.32, wood(), 0.02, 0.85, 0);
-  addBox(grp, 0.38, 0.04, 1.32, wood(), 0.02, 1.3, 0);
-  addBox(grp, 0.38, 0.04, 1.32, wood(), 0.02, 1.7, 0);
-  // nets
-  function net(z, y) {
-    addCylX(grp, 0.01, 0.55, wood(), 0.15, y, z, 6);
-    addCylZ(grp, 0.07, 0.015, wood(), 0.4, y, z, 10);
-    noShadow(addCylZ(grp, 0.06, 0.01, netMat(), 0.4, y, z, 10), false);
+  // Open case facing +Z: thin back, sides, top, four shelves — not a solid cabinet.
+  addBox(grp, 1.35, 1.7, 0.04, woodDark(), 0, 0.85, -0.16);
+  addBox(grp, 0.05, 1.7, 0.36, woodDark(), -0.65, 0.85, 0);
+  addBox(grp, 0.05, 1.7, 0.36, woodDark(), 0.65, 0.85, 0);
+  addBox(grp, 1.35, 0.04, 0.36, wood(), 0, 0.04, 0);
+  addBox(grp, 1.35, 0.04, 0.36, wood(), 0, 0.48, 0);
+  addBox(grp, 1.35, 0.04, 0.36, wood(), 0, 0.92, 0);
+  addBox(grp, 1.35, 0.04, 0.36, wood(), 0, 1.36, 0);
+  addBox(grp, 1.35, 0.04, 0.36, wood(), 0, 1.72, 0);
+  // nets hanging on the top shelf, hoops facing the room
+  function net(x, y) {
+    addCyl(grp, 0.01, 0.01, 0.42, wood(), x, y, 0.02, 6);
+    const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.012, 8, 16), wood());
+    hoop.position.set(x, y - 0.28, 0.04);
+    hoop.castShadow = true;
+    hoop.receiveShadow = true;
+    grp.add(hoop);
+    const mesh = new THREE.Mesh(new THREE.CircleGeometry(0.07, 16), netMat());
+    mesh.position.set(x, y - 0.28, 0.04);
+    grp.add(mesh);
   }
-  net(-0.4, 1.45);
-  net(-0.15, 1.45);
-  net(0.1, 1.45);
-  // food cans
+  net(-0.4, 1.62);
+  net(-0.1, 1.62);
+  net(0.2, 1.62);
+  // food cans on the lower shelves
   const cans = ['#c41c1c', '#d8a020', '#2a6a8a', '#3a8a48'];
-  for (let i = 0; i < 8; i++) {
-    const z = -0.5 + (i % 4) * 0.22;
-    const y = 0.55 + Math.floor(i / 4) * 0.2;
-    addCyl(grp, 0.045, 0.045, 0.1, toon(cans[i % 4]), 0.05, y, z, 10);
-    addCyl(grp, 0.046, 0.046, 0.02, toon('#f0e8d0'), 0.05, y + 0.05, z, 10);
+  for (let i = 0; i < 10; i++) {
+    const x = -0.5 + (i % 5) * 0.2;
+    const y = 0.18 + Math.floor(i / 5) * 0.22;
+    addCyl(grp, 0.05, 0.05, 0.11, toon(cans[i % 4]), x, y, 0.04, 10);
+    addCyl(grp, 0.051, 0.051, 0.02, toon('#f0e8d0'), x, y + 0.055, 0.04, 10);
   }
-  // filter boxes
+  // filter boxes on the middle shelf
   for (let i = 0; i < 3; i++) {
-    addBox(grp, 0.2, 0.22, 0.16, toon('#3a4a50'), 0.05, 1.0, -0.4 + i * 0.32);
-    addBox(grp, 0.12, 0.04, 0.1, toon('#1a8a8a'), 0.05, 1.13, -0.4 + i * 0.32);
+    addBox(grp, 0.28, 0.22, 0.18, toon('#4a5a62'), -0.4 + i * 0.4, 1.06, 0.04);
+    addBox(grp, 0.16, 0.04, 0.12, toon('#1a8a8a'), -0.4 + i * 0.4, 1.19, 0.06);
   }
   const tag = labelMat('器具 / FOOD', {
     w: 640, h: 140, bg: '#0a3a48', fg: '#d8f4f0',
     font: '700 64px "Noto Sans", "Noto Serif CJK SC", sans-serif',
   });
-  addBox(grp, 0.04, 0.16, 0.7, tag, 0.22, 1.85, 0);
-  grp.position.set(W / 2 - 0.85, 0, D / 2 - 1.15);
-  // this is +X, +Z corner, near checkout but not in the aisle
+  addBox(grp, 0.7, 0.16, 0.03, tag, 0, 1.86, 0.04);
+  // Against the back wall, to the right of the short tank bank.
+  grp.position.set(2.55, 0, -D / 2 + 0.38);
   g.add(grp);
 }
 

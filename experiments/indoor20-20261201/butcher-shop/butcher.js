@@ -56,15 +56,14 @@ function hangingCuts(g, layout) {
   addCylX(g, 0.03, 4.6, steelDark(), -0.4, 2.15, -D / 2 + 0.45, 10);
   const xs = [-2.1, -1.3, -0.5, 0.3, 1.1];
   xs.forEach((x, i) => {
-    addCyl(g, 0.012, 0.012, 0.2, steel(), x, 2.05, -D / 2 + 0.45, 8);
+    noShadow(addCyl(g, 0.012, 0.012, 0.2, steel(), x, 2.05, -D / 2 + 0.45, 8), false);
     if (i % 2 === 0) {
-      // ham / primal
-      addCyl(g, 0.14, 0.18, 0.45, meat(), x, 1.7, -D / 2 + 0.45, 12);
-      addCyl(g, 0.08, 0.1, 0.12, fat(), x, 1.92, -D / 2 + 0.45, 10);
+      // ham / primal — no cast, they stamped hard-shadow acne on the tile
+      noShadow(addCyl(g, 0.14, 0.18, 0.45, meat(), x, 1.7, -D / 2 + 0.45, 12), true);
+      noShadow(addCyl(g, 0.08, 0.1, 0.12, fat(), x, 1.92, -D / 2 + 0.45, 10), true);
     } else {
-      // sausage string
       for (let k = 0; k < 4; k++) {
-        addCyl(g, 0.04, 0.045, 0.16, sausage(), x, 1.9 - k * 0.17, -D / 2 + 0.45, 8);
+        noShadow(addCyl(g, 0.04, 0.045, 0.16, sausage(), x, 1.9 - k * 0.17, -D / 2 + 0.45, 8), true);
       }
     }
   });
@@ -128,7 +127,7 @@ function tileWalls(g, layout) {
     // skip drawing a full loop — add a simple tile band on back and sides
   }
   const h = 1.35;
-  addBox(g, W - 0.3, h, 0.03, tile(), 0, h / 2, -D / 2 + 0.09);
+  noShadow(addBox(g, W - 0.3, h, 0.03, tile(), 0, h / 2, -D / 2 + 0.09), false);
   addBox(g, 0.03, h, D - 0.3, tile(), -W / 2 + 0.09, h / 2, 0);
   addBox(g, 0.03, h, D - 0.3, tile(), W / 2 - 0.09, h / 2, 0);
   // grout lines, back wall only (visible)
@@ -182,7 +181,7 @@ function makeProcedural(layout) {
   g.name = 'procedural';
   butcherBlock(g, layout);
   hangingCuts(g, layout);
-  fridgeCase(g, 3.7, -0.4);
+  fridgeCase(g, 3.2, -0.4);
   return g;
 }
 

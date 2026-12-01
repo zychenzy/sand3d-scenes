@@ -112,13 +112,13 @@ function windTex() {
 function plaqueTex() {
   return labelTexture(
     [
-      { text: '棋 牌 室', size: 92, weight: '700' },
-      { text: '麻  将  馆', size: 128, weight: '800' },
+      { text: '棋  牌  室', size: 120, weight: '800' },
+      { text: '麻  将  馆', size: 120, weight: '800' },
     ],
     {
-      w: 1400, h: 700, bg: '#5a3218', fg: '#f0d48a',
-      border: '#c9a04a', borderWidth: 22,
-      fontFamily: '"Noto Serif CJK SC", serif', pad: 0.14,
+      w: 1600, h: 720, bg: '#f3e2b8', fg: '#4a2410',
+      border: '#c9a04a', borderWidth: 24,
+      fontFamily: '"Noto Serif CJK SC", serif', pad: 0.16,
     },
   );
 }
@@ -280,7 +280,7 @@ function makeProcedural(layout) {
   const p = layout.places.plaque;
   const sign = new THREE.Mesh(
     new THREE.PlaneGeometry(p.w, p.h),
-    paint('#5a3218', { map: plaqueTex() }),
+    paint('#f3e2b8', { map: plaqueTex() }),
   );
   sign.position.set(p.x, p.y, p.z);
   quiet(sign, false);

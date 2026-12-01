@@ -144,12 +144,23 @@ function peel(g, x, y, z, rotY, withPizza, hang) {
   const group = new THREE.Group();
   group.position.set(x, y, z);
   group.rotation.y = rotY || 0;
-  if (hang) group.rotation.x = Math.PI / 2; // paddle face vertical, handle down
+  // Hang at a shallow tilt so the wide blade + long handle read as a peel, not a wall paddle.
+  if (hang) group.rotation.x = 0.95;
   g.add(group);
-  addBox(group, 0.42, 0.02, 0.95, paint('#e8d4a8'), 0, 0, 0.28);
-  addCyl(group, 0.02, 0.02, 1.15, paint(C.woodDark), 0, 0, -0.75, 8);
-  const handle = group.children[1];
+  // Wide, slightly oval blade (short, not a long plank)
+  const blade = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.18, 0.018, 20), paint('#e8d4a8'));
+  blade.rotation.x = Math.PI / 2;
+  blade.scale.set(1.15, 1, 0.85);
+  blade.position.set(0, 0, 0.18);
+  blade.castShadow = true;
+  blade.receiveShadow = true;
+  group.add(blade);
+  // Thin neck into a long contrasting handle
+  addCyl(group, 0.03, 0.022, 0.12, paint('#d4b888'), 0, 0, -0.12, 10);
+  const handle = addCyl(group, 0.018, 0.022, 1.05, paint(C.woodDark), 0, 0, -0.68, 8);
   if (handle) handle.rotation.x = Math.PI / 2;
+  const neck = group.children[1];
+  if (neck && neck.rotation) neck.rotation.x = Math.PI / 2;
   if (withPizza) {
     addCyl(group, 0.16, 0.16, 0.02, paint('#e8c488'), 0, 0.02, 0.18, 20);
     addCyl(group, 0.14, 0.14, 0.012, paint(C.tomato), 0, 0.03, 0.18, 20);
@@ -229,18 +240,30 @@ function makeProcedural(layout) {
     addCyl(g, 0.08, 0.08, 0.04, paint(col), wx, prep.h + 0.07, prep.z + 0.12, 16);
   });
 
-  // peels: vertical rack on left wall (paddle faces the room) + one on the counter with a pizza
+  // peels on a left-wall rail: tilted so blade + handle read, plus one on the counter with a pizza
   const wallX = -halfW + 0.28;
-  addBox(g, 0.08, 0.06, 1.5, paint(C.woodDark), wallX, 1.55, -2.35);
-  peel(g, wallX + 0.22, 1.85, -2.75, 0.08, false, true);
-  peel(g, wallX + 0.26, 1.95, -2.35, -0.04, false, true);
-  peel(g, wallX + 0.24, 1.88, -1.95, 0.12, false, true);
+  addBox(g, 0.08, 0.06, 1.5, paint(C.woodDark), wallX, 1.72, -2.35);
+  addCyl(g, 0.015, 0.015, 0.12, paint(C.steel), wallX + 0.08, 1.72, -2.75, 8);
+  addCyl(g, 0.015, 0.015, 0.12, paint(C.steel), wallX + 0.08, 1.72, -2.35, 8);
+  addCyl(g, 0.015, 0.015, 0.12, paint(C.steel), wallX + 0.08, 1.72, -1.95, 8);
+  peel(g, wallX + 0.28, 1.55, -2.75, 0.18, false, true);
+  peel(g, wallX + 0.32, 1.62, -2.35, -0.08, false, true);
+  peel(g, wallX + 0.30, 1.52, -1.95, 0.22, false, true);
   peel(g, -3.15, 0.98, -1.55, 0.9, true);
 
-  // stacked firewood beside the oven, visible past the prep counter
+  // Firewood crate at the front-left of the prep island, visible in the default shot
   const ovenP = layout.places.oven;
-  for (let i = 0; i < 9; i++) {
-    log(g, ovenP.x - ovenP.w / 2 - 0.18 + (i % 3) * 0.1, 0.07 + Math.floor(i / 3) * 0.09, ovenP.z + 0.15 + (i % 3) * 0.02, 0.46, 0.35 + 0.12 * i);
+  addBox(g, 0.55, 0.08, 0.42, paint(C.woodDark), -3.55, 0.05, -1.22);
+  addBox(g, 0.04, 0.34, 0.42, paint(C.wood), -3.80, 0.18, -1.22);
+  addBox(g, 0.04, 0.34, 0.42, paint(C.wood), -3.30, 0.18, -1.22);
+  addBox(g, 0.55, 0.04, 0.04, paint(C.wood), -3.55, 0.34, -1.02);
+  addBox(g, 0.55, 0.04, 0.04, paint(C.wood), -3.55, 0.34, -1.42);
+  for (let i = 0; i < 10; i++) {
+    log(g, -3.72 + (i % 5) * 0.08, 0.10 + Math.floor(i / 5) * 0.09, -1.22 + (i % 3) * 0.04, 0.38, 0.4 + 0.15 * i);
+  }
+  // keep a small stack by the oven mouth too
+  for (let i = 0; i < 6; i++) {
+    log(g, ovenP.x - ovenP.w / 2 - 0.16 + (i % 3) * 0.1, 0.07 + Math.floor(i / 3) * 0.09, ovenP.z + 0.2, 0.4, 0.3 + 0.1 * i);
   }
 
   // hanging pans over prep

@@ -247,18 +247,31 @@ function goTable(g, x, z, gameIndex) {
   top.castShadow = true;
   top.receiveShadow = true;
   grp.add(top);
-  // bowls
-  function bowl(sx, sz, stoneMat, count) {
-    addCyl(grp, 0.07, 0.085, 0.055, bowlWood(), sx, 0.355, sz, 14);
-    addCyl(grp, 0.055, 0.055, 0.01, toon('#3a2418'), sx, 0.375, sz, 14);
-    for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2;
-      const r = 0.028 * (0.4 + (i % 3) * 0.2);
-      addCyl(grp, 0.012, 0.012, 0.008, stoneMat, sx + Math.cos(a) * r, 0.39, sz + Math.sin(a) * r, 8);
-    }
+  // bowls — lenticular stones that stay readable as individual pieces
+  function goStone(sx, sy, sz, mat) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.0155, 10, 8), mat);
+    m.scale.set(1, 0.4, 1);
+    m.position.set(sx, sy, sz);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    grp.add(m);
+    return m;
   }
-  bowl(-0.28, 0.22, blackStone(), 9);
-  bowl(0.28, -0.22, whiteStone(), 9);
+  function bowl(sx, sz, stoneMat) {
+    addCyl(grp, 0.078, 0.09, 0.052, bowlWood(), sx, 0.354, sz, 16);
+    addCyl(grp, 0.062, 0.062, 0.01, toon('#3a2418'), sx, 0.372, sz, 16);
+    // ring around the lip, then a short inner pile — gaps keep them from clumping
+    const ring = 6;
+    for (let i = 0; i < ring; i++) {
+      const a = (i / ring) * Math.PI * 2 + 0.18;
+      goStone(sx + Math.cos(a) * 0.036, 0.392, sz + Math.sin(a) * 0.036, stoneMat);
+    }
+    goStone(sx - 0.01, 0.404, sz + 0.008, stoneMat);
+    goStone(sx + 0.014, 0.404, sz - 0.01, stoneMat);
+    goStone(sx + 0.002, 0.416, sz + 0.002, stoneMat);
+  }
+  bowl(-0.28, 0.22, blackStone());
+  bowl(0.28, -0.22, whiteStone());
   // zabuton cushions, facing the board
   function cushion(cx, cz) {
     addBox(grp, 0.42, 0.07, 0.42, tatami(), cx, 0.035, cz);
@@ -282,10 +295,77 @@ function makeShell(layout) {
   return g;
 }
 
+function spineMat(title, bg, fg = '#f4ead0') {
+  return labelMat(title, {
+    w: 256, h: 768, bg, fg,
+    font: '700 120px "Noto Serif CJK SC", "Noto Serif CJK JP", serif',
+  });
+}
+
+function goBookcase(g) {
+  const grp = new THREE.Group();
+  const carcass = woodDark();
+  const shelf = wood();
+  // Open case facing +Z into the room — sides, top, bottom, thin recessed back, four shelves.
+  addBox(grp, 1.22, 0.06, 0.36, carcass, 0, 0.05, 0);
+  addBox(grp, 1.22, 0.06, 0.36, carcass, 0, 1.72, 0);
+  addBox(grp, 0.06, 1.72, 0.36, carcass, -0.58, 0.86, 0);
+  addBox(grp, 0.06, 1.72, 0.36, carcass, 0.58, 0.86, 0);
+  addBox(grp, 1.16, 1.66, 0.03, toon('#3a2418'), 0, 0.86, -0.155);
+  for (const y of [0.46, 0.88, 1.3]) {
+    addBox(grp, 1.14, 0.035, 0.34, shelf, 0, y, 0.01);
+  }
+  const titles = [
+    ['定石', '#6a1c1c'], ['布局', '#1a3a5a'], ['死活', '#1a4a2a'],
+    ['棋经', '#5a3a14'], ['手筋', '#3a1a4a'], ['GO', '#2a2a2c'],
+    ['吴清源', '#4a1a1a'], ['棋谱', '#1a3a3a'], ['入门', '#6a4a18'],
+  ];
+  function books(y, seed) {
+    let x = -0.5;
+    for (let i = 0; i < 9; i++) {
+      const w = 0.055 + ((seed + i) % 3) * 0.012;
+      const h = 0.28 + ((seed * 3 + i) % 4) * 0.03;
+      const [title, bg] = titles[(seed + i) % titles.length];
+      const lean = i === 7 ? 0.18 : 0;
+      const book = addBox(grp, w, h, 0.22, spineMat(title, bg), x + w / 2, y + h / 2 + 0.02, 0.04);
+      if (lean) book.rotation.z = lean;
+      x += w + 0.008;
+    }
+  }
+  books(0.08, 0);
+  books(0.48, 2);
+  books(0.90, 4);
+  // horizontal stack + a spare bowl on the top shelf
+  for (let i = 0; i < 4; i++) {
+    addBox(grp, 0.22, 0.035, 0.28, toon(['#6a1c1c', '#1a3a5a', '#5a3a14', '#1a4a2a'][i]), -0.28, 1.36 + i * 0.038, 0.04);
+  }
+  addCyl(grp, 0.07, 0.08, 0.045, bowlWood(), 0.28, 1.36, 0.04, 14);
+  addCyl(grp, 0.055, 0.055, 0.008, toon('#3a2418'), 0.28, 1.375, 0.04, 14);
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2;
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.012, 8, 6), i % 2 ? whiteStone() : blackStone());
+    m.scale.set(1, 0.4, 1);
+    m.position.set(0.28 + Math.cos(a) * 0.028, 1.39, 0.04 + Math.sin(a) * 0.028);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    grp.add(m);
+  }
+  const tag = labelMat('棋书', {
+    w: 512, h: 140, bg: '#4a2e1c', fg: '#f4ead0',
+    font: '700 88px "Noto Serif CJK SC", "Noto Serif CJK JP", serif',
+  });
+  addBox(grp, 0.4, 0.12, 0.02, tag, 0, 1.86, 0.16);
+  // Back-left corner, clear of the aisle, facing the room.
+  grp.position.set(-3.85, 0, -3.42);
+  grp.name = 'go_bookcase';
+  g.add(grp);
+}
+
 function makeProcedural(layout) {
   const g = new THREE.Group();
   g.name = 'procedural';
   layout.anchors.tables.forEach((t, i) => goTable(g, t.x, t.z, i));
+  goBookcase(g);
   return g;
 }
 

@@ -12,7 +12,7 @@
       "Industrial-warm craft brewery taproom: three conical stainless fermenters sit behind a glass and railing partition along the back wall.",
       "A long timber bar faces the room with a row of brass and chrome draft taps. Flight paddles with tasting glasses sit on the bar.",
       "Barstools face the bar (rotation near 0, default stool facing is -Z). Oak barrel high-tops and wooden benches occupy the front floor with a clear mid-room aisle.",
-      "A high-contrast chalkboard lists TAPROOM / ON TAP \u2014 IPA, Stout, Pilsner, Sour. Edison pendants hang from a fully enclosed beamed ceiling."
+      "A high-contrast chalkboard lists TAPROOM / ON TAP — IPA, Stout, Pilsner, Sour. Edison pendants hang from a fully enclosed beamed ceiling."
     ]
   },
   "anchors": {
@@ -25,7 +25,7 @@
     },
     "glassZ": -2.62,
     "tanks": {
-      "z": -3.46,
+      "z": -3.22,
       "xs": [
         -2.9,
         0.0,
@@ -277,31 +277,31 @@
     "fogFar": 48
   },
   "camera": {
-    "fov": 42,
+    "fov": 44,
     "position": [
-      4.35,
-      2.05,
-      3.55
+      4.15,
+      2.52,
+      3.85
     ],
     "target": [
-      -0.35,
-      1.15,
-      -1.45
+      -0.1,
+      1.35,
+      -1.95
     ]
   },
   "cameraPresets": {
     "default": {
       "position": [
-        4.35,
-        2.05,
-        3.55
+        4.15,
+        2.52,
+        3.85
       ],
       "target": [
-        -0.35,
-        1.15,
-        -1.45
+        -0.1,
+        1.35,
+        -1.95
       ],
-      "fov": 42
+      "fov": 44
     },
     "corner": {
       "position": [

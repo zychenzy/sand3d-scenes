@@ -102,6 +102,42 @@ function screwdriver(g, x, y, z, color = '#c44528', philips = true) {
   g.add(grp);
 }
 
+function level(g, x, y, z) {
+  const grp = new THREE.Group();
+  addBox(grp, 0.42, 0.05, 0.03, toon('#d9a01a'), 0, 0, 0);
+  addBox(grp, 0.16, 0.03, 0.02, toon('#8ec4d8'), 0, 0, 0.018);
+  addBox(grp, 0.04, 0.04, 0.02, toon('#8ec4d8'), -0.16, 0, 0.018);
+  grp.position.set(x, y, z);
+  g.add(grp);
+}
+
+function tapeMeasure(g, x, y, z) {
+  const grp = new THREE.Group();
+  addBox(grp, 0.08, 0.08, 0.04, toon('#c44528'), 0, 0, 0);
+  addBox(grp, 0.03, 0.025, 0.025, steel(), 0.05, 0, 0);
+  addCylZ(grp, 0.012, 0.02, steelDark(), 0, 0, 0.025, 8);
+  grp.position.set(x, y, z);
+  g.add(grp);
+}
+
+function clamp(g, x, y, z) {
+  const grp = new THREE.Group();
+  addBox(grp, 0.04, 0.28, 0.03, steelDark(), 0, 0, 0);
+  addBox(grp, 0.1, 0.03, 0.03, steel(), 0.05, 0.12, 0);
+  addBox(grp, 0.1, 0.03, 0.03, steel(), 0.05, -0.08, 0);
+  addCyl(grp, 0.012, 0.012, 0.1, steel(), 0.08, 0.02, 0, 8);
+  grp.position.set(x, y, z);
+  g.add(grp);
+}
+
+function square(g, x, y, z) {
+  const grp = new THREE.Group();
+  addBox(grp, 0.22, 0.03, 0.02, steel(), 0.04, 0, 0);
+  addBox(grp, 0.03, 0.22, 0.02, steel(), -0.085, -0.1, 0);
+  grp.position.set(x, y, z);
+  g.add(grp);
+}
+
 function pegboardWall(g, layout) {
   const { width: W, depth: D, height: H } = layout.meta.room;
   const z = -D / 2 + 0.06;
@@ -177,6 +213,34 @@ function pegboardWall(g, layout) {
       hook(g, x, y + 0.12, z + 0.02);
       screwdriver(g, x, y, z + 0.08, cols[(i + row * 3) % cols.length], i % 2 === 0);
     }
+  }
+  // modest lower-board density so the pegboard is not empty under the hanging tools
+  for (let i = 0; i < 4; i++) {
+    const x = -4.85 + i * 0.38;
+    hook(g, x, 1.18, z + 0.02);
+    clamp(g, x, 1.02, z + 0.08);
+  }
+  for (let i = 0; i < 4; i++) {
+    const x = -3.25 + i * 0.42;
+    hook(g, x, 1.22, z + 0.02);
+    if (i % 2 === 0) level(g, x, 1.12, z + 0.08);
+    else square(g, x, 1.12, z + 0.08);
+  }
+  for (let i = 0; i < 6; i++) {
+    const x = -1.4 + i * 0.32;
+    hook(g, x, 1.2, z + 0.02);
+    tapeMeasure(g, x, 1.08, z + 0.08);
+  }
+  for (let i = 0; i < 5; i++) {
+    const x = 0.85 + i * 0.3;
+    hook(g, x, 1.18, z + 0.02);
+    wrench(g, x, 1.0, z + 0.08, i % 2 === 0);
+  }
+  for (let i = 0; i < 6; i++) {
+    const x = 2.7 + i * 0.28;
+    hook(g, x, 0.95, z + 0.02);
+    if (i % 2 === 0) tapeMeasure(g, x, 0.86, z + 0.08);
+    else clamp(g, x, 0.8, z + 0.08);
   }
 }
 
@@ -321,7 +385,7 @@ function cuttingCounter(g, x, z) {
 function checkout(g, x, z) {
   const grp = new THREE.Group();
   addBox(grp, 2.15, 0.1, 0.72, woodMid(), 0, 1.05, 0);
-  addBox(grp, 2.05, 1.0, 0.6, woodDark(), 0, 0.5, 0);
+  addBox(grp, 2.05, 1.0, 0.6, woodMid(), 0, 0.5, 0);
   addBox(grp, 2.15, 0.06, 0.08, toon('#c6a15a'), 0, 1.12, 0.32);
   // key blank rack
   addBox(grp, 0.55, 0.7, 0.12, steelDark(), -0.7, 1.5, -0.1);
@@ -340,6 +404,21 @@ function checkout(g, x, z) {
   addCylZ(grp, 0.04, 0.06, steelDark(), -0.2, 1.3, 0.16, 10);
   addCylZ(grp, 0.04, 0.06, steelDark(), -0.08, 1.3, 0.16, 10);
   addBox(grp, 0.08, 0.16, 0.08, toon('#c0392b'), -0.15, 1.38, 0.02);
+  // Customer-facing till so the register reads from the corner, not as a dark slab
+  addBox(grp, 0.42, 0.28, 0.32, toon('#e8d8b8'), 0.55, 1.26, 0.08);
+  addBox(grp, 0.38, 0.08, 0.28, toon('#f4efe4'), 0.55, 1.42, 0.08);
+  addBox(grp, 0.36, 0.06, 0.26, toon('#2a3a4a'), 0.55, 1.5, 0.04);
+  addBox(grp, 0.4, 0.08, 0.3, toon('#d4c4a0'), 0.55, 1.16, 0.18);
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 4; c++) {
+      addBox(grp, 0.05, 0.02, 0.04, toon('#3a3a3c'), 0.42 + c * 0.07, 1.44, 0.18 - r * 0.05);
+    }
+  }
+  const tillLbl = labelMat('TILL', {
+    w: 256, h: 96, bg: '#1e3a6a', fg: '#f6f0dc',
+    font: '700 64px "Noto Sans", sans-serif',
+  });
+  addBox(grp, 0.28, 0.08, 0.02, tillLbl, 0.55, 1.28, 0.25);
   grp.position.set(x, 0, z);
   grp.name = 'checkout';
   g.add(grp);
@@ -445,8 +524,8 @@ function makeProcedural(layout) {
   // two gondola rows, aisle between them, labels face the aisle
   const leftColors = ['#c44528', '#2a5fa8', '#d9a01a', '#2e7a48', '#6b3fa0', '#c44528'];
   const rightColors = ['#2a5fa8', '#c36a2a', '#2e7a48', '#c44528', '#d9a01a', '#4a5156'];
-  binGondola(g, -2.55, -0.35, Math.PI / 2, 'SCREWS', leftColors, ['#8×1"', '#8×2"', 'M4', 'M5', 'M6', '#10', 'DRY', 'WOOD']);
-  binGondola(g, -2.55, 1.55, Math.PI / 2, 'NUTS', leftColors, ['M6', 'M8', 'M10', '1/4', '5/16', '3/8', 'NYL', 'WING']);
+  binGondola(g, -2.25, -0.35, Math.PI / 2, 'SCREWS', leftColors, ['#8×1"', '#8×2"', 'M4', 'M5', 'M6', '#10', 'DRY', 'WOOD']);
+  binGondola(g, -2.25, 1.55, Math.PI / 2, 'NUTS', leftColors, ['M6', 'M8', 'M10', '1/4', '5/16', '3/8', 'NYL', 'WING']);
   binGondola(g, 1.35, -0.35, -Math.PI / 2, 'BOLTS', rightColors, ['M8', 'M10', 'M12', 'HEX', 'CARR', 'LAG', 'EYE', 'U']);
   binGondola(g, 1.35, 1.55, -Math.PI / 2, 'WASHERS', rightColors, ['FLAT', 'LOCK', 'FEND', 'M6', 'M8', 'M10', 'SS', 'ZINC']);
   paintBay(g, 5.32, -0.4);

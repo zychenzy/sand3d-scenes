@@ -193,7 +193,8 @@ function hoop(g, x, y, z, mode, variant) {
     addCyl(grp, 0.014, 0.014, 0.95, woodDark(), 0, -0.5, -0.02, 8);
     addBox(grp, 0.36, 0.04, 0.22, wood(), 0, -0.98, 0);
     addCylX(grp, 0.012, 0.18, wood(), 0, -0.12, -0.02, 8);
-  } else {
+  } else if (mode === 'flat') {
+    // Nearly face-up so the ring and stitches read from an elevated corner view.
     const disc = new THREE.Mesh(new THREE.CircleGeometry(0.16, 28), clothM);
     disc.rotation.x = -Math.PI / 2;
     disc.position.y = 0.01;
@@ -205,7 +206,22 @@ function hoop(g, x, y, z, mode, variant) {
     torus.castShadow = true;
     torus.receiveShadow = true;
     grp.add(torus);
-    grp.rotation.x = -0.85;
+    grp.rotation.x = -0.28;
+  } else {
+    // Upright table hoop, cloth facing the chair (+Z) with a slight turn toward the default camera.
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(0.155, 28), clothM);
+    disc.position.z = 0.006;
+    disc.castShadow = true;
+    disc.receiveShadow = true;
+    grp.add(disc);
+    const torus = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.016, 10, 28), ring);
+    torus.castShadow = true;
+    torus.receiveShadow = true;
+    grp.add(torus);
+    addCylX(grp, 0.01, 0.12, wood(), 0, -0.02, -0.01, 8);
+    addCyl(grp, 0.012, 0.012, 0.08, woodDark(), 0, -0.08, -0.02, 8);
+    grp.rotation.x = -0.22;
+    grp.rotation.y = 0.45;
   }
   grp.position.set(x, y, z);
   g.add(grp);
@@ -237,10 +253,23 @@ function cuttingTable(g) {
   addBox(grp, 0.08, 0.72, 0.08, woodDark(), 0.75, 0.36, -0.35);
   addBox(grp, 0.08, 0.72, 0.08, woodDark(), -0.75, 0.36, 0.35);
   addBox(grp, 0.08, 0.72, 0.08, woodDark(), 0.75, 0.36, 0.35);
-  // iron
-  addBox(grp, 0.14, 0.06, 0.22, ironMat(), 0.5, 0.84, 0.1);
-  addBox(grp, 0.08, 0.07, 0.1, ironMat(), 0.5, 0.88, 0.0);
-  addBox(grp, 0.04, 0.03, 0.08, toon('#c41c1c'), 0.5, 0.9, -0.02);
+  // iron — pointed soleplate, body, arched handle
+  const sole = toon('#7a828c');
+  const body = ironMat();
+  const handle = toon('#2a2a2c');
+  addBox(grp, 0.11, 0.018, 0.16, sole, 0.52, 0.82, 0.08);
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.08, 4), sole);
+  nose.rotation.x = -Math.PI / 2;
+  nose.rotation.z = Math.PI / 4;
+  nose.position.set(0.52, 0.828, 0.18);
+  nose.castShadow = true;
+  nose.receiveShadow = true;
+  grp.add(nose);
+  addBox(grp, 0.1, 0.045, 0.14, body, 0.52, 0.85, 0.06);
+  addCyl(grp, 0.012, 0.012, 0.05, handle, 0.49, 0.88, 0.0, 8);
+  addCyl(grp, 0.012, 0.012, 0.05, handle, 0.55, 0.88, 0.0, 8);
+  addCylX(grp, 0.013, 0.1, handle, 0.52, 0.91, 0.0, 8);
+  addCyl(grp, 0.01, 0.01, 0.03, toon('#c41c1c'), 0.52, 0.88, 0.12, 8);
   // scissors
   addCylZ(grp, 0.008, 0.16, ironMat(), -0.45, 0.82, 0.15, 6);
   addCylZ(grp, 0.008, 0.16, ironMat(), -0.42, 0.82, 0.12, 6);
@@ -284,8 +313,10 @@ function makeShell(layout) {
 function makeProcedural(layout) {
   const g = new THREE.Group();
   g.name = 'procedural';
-  // table hoop on the work table, cloth tilted toward the chair (+Z)
-  hoop(g, -1.75, 0.92, -0.12, 'table', 0);
+  // Upright table hoop facing the chair, readable in the default shot
+  hoop(g, -2.05, 0.98, 0.02, 'table', 0);
+  // Second hoop nearly face-up so the ring and stitches read in the corner view
+  hoop(g, -1.55, 0.82, -0.18, 'flat', 1);
   // standing hoop near the thread wall, cloth facing the room
   hoop(g, -0.85, 1.12, -2.45, 'stand', 2);
   standingFrame(g, 1.15, -2.45, 0);

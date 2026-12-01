@@ -158,20 +158,25 @@ function anvil(g, layout) {
   // stump
   addCyl(grp, 0.28, 0.32, 0.48, woodDark(), 0, 0.24, 0, 12);
   addCyl(grp, 0.3, 0.3, 0.05, wood(), 0, 0.5, 0, 12);
-  // body
-  addBox(grp, 0.28, 0.22, 0.5, iron(), 0, 0.66, 0);
-  addBox(grp, 0.34, 0.08, 0.58, steel(), 0, 0.8, 0);
-  // horn
-  const horn = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.09, 0.32, 10), iron());
+  // London-pattern silhouette: feet, pinched waist, face, horn toward +Z (the cameras), hardy hole.
+  addBox(grp, 0.26, 0.1, 0.42, iron(), 0, 0.56, 0.02);           // feet / base
+  addBox(grp, 0.13, 0.16, 0.2, iron(), 0, 0.66, 0.0);            // waist
+  addBox(grp, 0.22, 0.1, 0.4, ironLight(), 0, 0.76, 0.02);       // body under the face
+  addBox(grp, 0.2, 0.055, 0.38, steel(), 0, 0.835, 0.0);         // face
+  // heel block
+  addBox(grp, 0.2, 0.08, 0.12, ironLight(), 0, 0.82, -0.22);
+  // hardy hole (square) + pritchel (round) punched in the face — dark insets
+  noShadow(addBox(grp, 0.032, 0.04, 0.032, toon('#141416'), 0, 0.86, -0.14), false);
+  noShadow(addCyl(grp, 0.01, 0.01, 0.04, toon('#141416'), 0.05, 0.86, -0.2, 8), false);
+  // horn pointing +Z so default and close both see the taper
+  const horn = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.075, 0.36, 12), steel());
   horn.rotation.x = Math.PI / 2;
-  horn.position.set(0, 0.76, -0.4);
+  horn.position.set(0, 0.80, 0.36);
   horn.castShadow = true;
   horn.receiveShadow = true;
   grp.add(horn);
-  // heel / hardy hole block
-  addBox(grp, 0.22, 0.1, 0.14, ironLight(), 0, 0.78, 0.32);
-  // waist
-  addBox(grp, 0.16, 0.14, 0.2, iron(), 0, 0.58, 0);
+  // small step between face and horn
+  addBox(grp, 0.16, 0.04, 0.06, ironLight(), 0, 0.80, 0.20);
   grp.position.set(ax, 0, az);
   grp.name = 'anvil';
   g.add(grp);
@@ -179,21 +184,31 @@ function anvil(g, layout) {
 
 function toolRack(g) {
   const grp = new THREE.Group();
-  addBox(grp, 0.08, 1.35, 1.7, woodDark(), 0, 1.0, 0);
-  addBox(grp, 0.16, 0.06, 1.7, wood(), 0.06, 1.55, 0);
-  addBox(grp, 0.16, 0.06, 1.7, wood(), 0.06, 0.55, 0);
+  const board = toon('#c49a68');
+  const rim = toon('#8a5a32');
+  const handle = toon('#c48a4a');
+  const head = toon('#8a9098');
+  const tong = toon('#9aa0a8');
+  // Lighter backboard + darker rim so hammers/tongs silhouette in the default toon shot.
+  addBox(grp, 0.06, 1.35, 1.7, board, 0, 1.0, 0);
+  addBox(grp, 0.1, 1.38, 0.06, rim, 0.02, 1.0, -0.85);
+  addBox(grp, 0.1, 1.38, 0.06, rim, 0.02, 1.0, 0.85);
+  addBox(grp, 0.1, 0.06, 1.74, rim, 0.02, 1.68, 0);
+  addBox(grp, 0.1, 0.06, 1.74, rim, 0.02, 0.32, 0);
+  addBox(grp, 0.16, 0.06, 1.7, wood(), 0.08, 1.55, 0);
+  addBox(grp, 0.16, 0.06, 1.7, wood(), 0.08, 0.55, 0);
   function hammer(z, len, headW) {
-    addCylX(grp, 0.016, len, wood(), 0.22, 1.15, z, 8);
-    addBox(grp, 0.08, 0.08, headW, iron(), 0.22 + len / 2 - 0.04, 1.15, z);
+    addCylX(grp, 0.016, len, handle, 0.26, 1.18, z, 8);
+    addBox(grp, 0.09, 0.09, headW, head, 0.26 + len / 2 - 0.04, 1.18, z);
   }
   hammer(-0.6, 0.42, 0.16);
   hammer(-0.35, 0.36, 0.13);
   hammer(-0.1, 0.48, 0.2);
   // tongs hanging
   function tongs(z) {
-    addCylZ(grp, 0.01, 0.55, ironLight(), 0.2, 0.95, z, 6);
-    addCylZ(grp, 0.01, 0.55, ironLight(), 0.26, 0.95, z, 6);
-    addBox(grp, 0.1, 0.04, 0.04, iron(), 0.23, 0.7, z + 0.22);
+    addCylZ(grp, 0.012, 0.55, tong, 0.24, 0.95, z, 6);
+    addCylZ(grp, 0.012, 0.55, tong, 0.30, 0.95, z, 6);
+    addBox(grp, 0.1, 0.04, 0.04, head, 0.27, 0.7, z + 0.22);
   }
   tongs(0.25);
   tongs(0.5);

@@ -72,11 +72,13 @@
     },
     "cash_register": {
       "glb": "assets/cash_register__870f6ebb115a.glb",
-      "targetHeight": 0.32
+      "targetHeight": 0.32,
+      "tint": "#e6d4b4"
     },
     "pos_terminal": {
       "glb": "assets/pos_terminal__91c277a25bc3.glb",
-      "targetHeight": 0.26
+      "targetHeight": 0.26,
+      "tint": "#f0ebe3"
     },
     "jam_jar": {
       "glb": "assets/jam_jar__4e43eb29aa14.glb",

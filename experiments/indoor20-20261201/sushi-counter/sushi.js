@@ -15,6 +15,41 @@ function addCylX(g, r, len, mat, x, y, z, seg = 10) {
   m.castShadow = true; m.receiveShadow = true;
   g.add(m); return m;
 }
+function addCylZ(g, r, len, mat, x, y, z, seg = 10) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), mat);
+  m.rotation.x = Math.PI / 2;
+  m.position.set(x, y, z);
+  m.castShadow = true; m.receiveShadow = true;
+  g.add(m); return m;
+}
+
+function nigiri(g, x, y, z, rotY, fishCol, fatCol = null) {
+  const grp = new THREE.Group();
+  const rice = toon('#f4eee0');
+  addBox(grp, 0.1, 0.034, 0.04, rice, 0, 0.017, 0);
+  addCylZ(grp, 0.02, 0.034, rice, 0.048, 0.017, 0, 8);
+  addCylZ(grp, 0.02, 0.034, rice, -0.048, 0.017, 0, 8);
+  const fish = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), toon(fishCol));
+  fish.scale.set(1.55, 0.28, 0.5);
+  fish.position.set(0, 0.044, 0);
+  fish.castShadow = true; fish.receiveShadow = true;
+  grp.add(fish);
+  if (fatCol) {
+    addBox(grp, 0.08, 0.004, 0.006, toon(fatCol), 0, 0.058, 0.004);
+    addBox(grp, 0.07, 0.004, 0.005, toon(fatCol), 0, 0.056, -0.008);
+  }
+  grp.position.set(x, y, z);
+  grp.rotation.y = rotY;
+  g.add(grp);
+  return grp;
+}
+
+function sashimiSlice(g, x, y, z, rotY, col, len = 0.1) {
+  const sl = addBox(g, len, 0.018, 0.045, toon(col), x, y, z);
+  sl.rotation.y = rotY;
+  sl.rotation.z = 0.1;
+  return sl;
+}
 
 function counter(g) {
   // long hinoki bar along X, chef at -Z, guests at +Z
@@ -29,22 +64,22 @@ function fishCase(g) {
   const grp = new THREE.Group();
   addBox(grp, 3.2, 0.08, 0.55, steel(), 0, 0, 0);
   addBox(grp, 3.15, 0.06, 0.5, ice(), 0, 0.06, 0);
-  // glass hood
   const gl = toon('#c8dce8', { transparent: true, opacity: 0.28, side: THREE.DoubleSide });
   const hood = addBox(grp, 3.16, 0.28, 0.5, gl, 0, 0.24, 0);
   hood.castShadow = false;
-  const fish = [
-    ['#8a1c24', 1.05], ['#d8c48a', 0.7], ['#c45a40', 0.55],
-    ['#f0d0c0', 0.48], ['#2a4a6a', 0.75], ['#c4784a', 0.55],
+  // sashimi rows: tuna, salmon, white
+  const rows = [
+    { z: 0.12, col: '#8a1c24', fat: null },
+    { z: 0.0, col: '#c45a40', fat: '#f4ead0' },
+    { z: -0.12, col: '#f0e0cc', fat: null },
   ];
-  let x = -1.4;
-  for (const [col, len] of fish) {
-    const cx = x + len / 2;
-    addCylX(grp, 0.055, len, toon(col), cx, 0.13, 0.04, 10);
-    addCyl(grp, 0.045, 0.02, 0.08, toon(col), x + 0.04, 0.13, 0.04, 8);
-    addCyl(grp, 0.02, 0.02, 0.03, toon('#f4ead0'), x + 0.02, 0.135, 0.04, 8);
-    x += len + 0.1;
-  }
+  rows.forEach((row) => {
+    for (let i = 0; i < 8; i++) {
+      const x = -1.35 + i * 0.36;
+      sashimiSlice(grp, x, 0.125, row.z, 0.15 + (i % 3) * 0.05, row.col, 0.14);
+      if (row.fat) addBox(grp, 0.08, 0.004, 0.008, toon(row.fat), x, 0.128, row.z + 0.004);
+    }
+  });
   grp.position.set(-0.9, 1.02, -0.85);
   g.add(grp);
 }
@@ -137,6 +172,14 @@ function makeProcedural(layout) {
   fishCase(g);
   chefStation(g);
   settings(g);
+  // nigiri on the hinoki bar and cutting board — tuna, salmon, white
+  nigiri(g, -0.55, 1.055, -0.32, 0.15, '#8a1c24');
+  nigiri(g, -0.38, 1.055, -0.3, -0.1, '#c45a40', '#f4ead0');
+  nigiri(g, -0.2, 1.055, -0.33, 0.2, '#f0e0cc');
+  nigiri(g, 0.85, 1.055, -0.31, 0.05, '#8a1c24');
+  nigiri(g, 1.02, 1.055, -0.3, -0.18, '#c45a40', '#f4ead0');
+  nigiri(g, 1.35, 1.08, -0.72, 0.4, '#c45a40', '#f4ead0');
+  nigiri(g, 1.52, 1.08, -0.78, -0.2, '#f0e0cc');
   return g;
 }
 

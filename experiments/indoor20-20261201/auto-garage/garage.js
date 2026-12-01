@@ -27,23 +27,37 @@ function addCylZ(g, r, len, mat, x, y, z, seg = 10) {
 function car(g, x, y, z, rotY, body = '#3a5a8a') {
   const grp = new THREE.Group();
   const col = toon(body);
-  addBox(grp, 1.7, 0.42, 3.6, col, 0, 0.52, 0);
-  addBox(grp, 1.5, 0.42, 1.7, col, 0, 0.94, -0.15);
-  const glass = toon('#8ab0c8', { emissive: '#6a88a0', emissiveIntensity: 0.2 });
-  addBox(grp, 1.4, 0.32, 0.04, glass, 0, 0.98, -1.02);
-  addBox(grp, 1.4, 0.32, 0.04, glass, 0, 0.98, 0.72);
-  addBox(grp, 0.04, 0.28, 1.5, glass, -0.74, 0.96, -0.15);
-  addBox(grp, 0.04, 0.28, 1.5, glass, 0.74, 0.96, -0.15);
-  // wheels
-  for (const [wx, wz] of [[-0.72, -1.15], [0.72, -1.15], [-0.72, 1.15], [0.72, 1.15]]) {
-    addCylX(grp, 0.28, 0.18, rubber(), wx, 0.28, wz, 14);
-    addCylX(grp, 0.14, 0.08, chrome(), wx, 0.28, wz, 10);
+  // lower body, hood, trunk, cabin — stepped silhouette instead of two boxes
+  addBox(grp, 1.72, 0.36, 3.55, col, 0, 0.5, 0);
+  addBox(grp, 1.6, 0.16, 0.95, col, 0, 0.76, -1.18);
+  addBox(grp, 1.6, 0.18, 0.72, col, 0, 0.77, 1.32);
+  addBox(grp, 1.46, 0.36, 1.52, col, 0, 0.98, 0.06);
+  const glass = toon('#8ab0c8', { emissive: '#6a88a0', emissiveIntensity: 0.22 });
+  const ws = addBox(grp, 1.36, 0.34, 0.04, glass, 0, 0.98, -0.82);
+  ws.rotation.x = -0.48;
+  const rs = addBox(grp, 1.36, 0.28, 0.04, glass, 0, 0.96, 0.84);
+  rs.rotation.x = 0.38;
+  addBox(grp, 0.04, 0.24, 1.32, glass, -0.72, 0.98, 0.06);
+  addBox(grp, 0.04, 0.24, 1.32, glass, 0.72, 0.98, 0.06);
+  // fenders
+  for (const [wx, wz] of [[-0.86, -1.15], [0.86, -1.15], [-0.86, 1.15], [0.86, 1.15]]) {
+    addBox(grp, 0.12, 0.2, 0.55, col, wx, 0.5, wz);
   }
-  addBox(grp, 1.5, 0.12, 0.16, steelDark(), 0, 0.42, -1.82);
-  addBox(grp, 1.5, 0.12, 0.16, steelDark(), 0, 0.42, 1.82);
-  addBox(grp, 0.7, 0.06, 0.08, yellow(), -0.4, 0.5, -1.86);
-  addBox(grp, 0.18, 0.08, 0.06, red(), 0.45, 0.5, 1.86);
-  addBox(grp, 0.18, 0.08, 0.06, red(), -0.45, 0.5, 1.86);
+  // wheels + rims + hub
+  for (const [wx, wz] of [[-0.78, -1.15], [0.78, -1.15], [-0.78, 1.15], [0.78, 1.15]]) {
+    addCylX(grp, 0.3, 0.2, rubber(), wx, 0.3, wz, 16);
+    addCylX(grp, 0.18, 0.1, chrome(), wx, 0.3, wz, 12);
+    addCylX(grp, 0.06, 0.12, steelDark(), wx, 0.3, wz, 8);
+  }
+  addBox(grp, 1.55, 0.12, 0.16, steelDark(), 0, 0.42, -1.82);
+  addBox(grp, 1.55, 0.12, 0.16, steelDark(), 0, 0.42, 1.82);
+  const lamp = toon('#f4f0d0', { emissive: '#fff4c0', emissiveIntensity: 0.45 });
+  addBox(grp, 0.3, 0.1, 0.08, lamp, -0.48, 0.54, -1.86);
+  addBox(grp, 0.3, 0.1, 0.08, lamp, 0.48, 0.54, -1.86);
+  addBox(grp, 0.24, 0.09, 0.07, red(), 0.5, 0.54, 1.86);
+  addBox(grp, 0.24, 0.09, 0.07, red(), -0.5, 0.54, 1.86);
+  addBox(grp, 0.12, 0.08, 0.06, col, -0.88, 0.92, -0.7);
+  addBox(grp, 0.12, 0.08, 0.06, col, 0.88, 0.92, -0.7);
   grp.position.set(x, y, z);
   grp.rotation.y = rotY;
   g.add(grp);
@@ -52,20 +66,20 @@ function car(g, x, y, z, rotY, body = '#3a5a8a') {
 
 function twoPostLift(g, x, z, carY) {
   const grp = new THREE.Group();
-  // posts
+  const armY = carY + 0.18;
   for (const sx of [-1.15, 1.15]) {
     addBox(grp, 0.18, 3.35, 0.22, yellow(), sx, 1.7, 0);
     addBox(grp, 0.22, 0.12, 0.26, steelDark(), sx, 0.06, 0);
-  }
-  // arms under the car
-  const armY = carY + 0.21;
-  addBox(grp, 2.4, 0.08, 0.1, steel(), 0, armY, -0.7);
-  addBox(grp, 2.4, 0.08, 0.1, steel(), 0, armY, 0.7);
-  addBox(grp, 0.12, 0.1, 1.5, steel(), -0.7, armY, 0);
-  addBox(grp, 0.12, 0.1, 1.5, steel(), 0.7, armY, 0);
-  // pads
-  for (const [ax, az] of [[-0.7, -0.7], [0.7, -0.7], [-0.7, 0.7], [0.7, 0.7]]) {
-    addBox(grp, 0.2, 0.06, 0.2, rubber(), ax, armY + 0.07, az);
+    // sliding carriage on each post
+    addBox(grp, 0.3, 0.34, 0.38, steelDark(), sx, armY, 0);
+    addBox(grp, 0.06, 0.22, 0.28, yellow(), sx + (sx > 0 ? -0.14 : 0.14), armY, 0);
+    const inward = sx > 0 ? -1 : 1;
+    // shoulder + front/rear arms
+    addBox(grp, 0.7, 0.09, 0.12, steel(), sx + inward * 0.4, armY, 0);
+    for (const az of [-0.85, 0.85]) {
+      addBox(grp, 0.1, 0.08, 0.9, steel(), sx + inward * 0.62, armY, az * 0.45);
+      addBox(grp, 0.22, 0.07, 0.22, rubber(), sx + inward * 0.62, armY + 0.07, az);
+    }
   }
   grp.position.set(x, 0, z);
   g.add(grp);
@@ -117,17 +131,17 @@ function wrenchBoard(g, x, z, rotY) {
 
 function tireRack(g, x, z) {
   const grp = new THREE.Group();
-  // Open frame; tire faces point +Z so the default camera reads them as tires.
-  addBox(grp, 1.5, 0.06, 0.08, steelDark(), 0, 0.08, 0);
-  addBox(grp, 0.08, 1.7, 0.08, steelDark(), -0.7, 0.85, 0);
-  addBox(grp, 0.08, 1.7, 0.08, steelDark(), 0.7, 0.85, 0);
-  addBox(grp, 1.5, 0.05, 0.08, steel(), 0, 0.62, 0);
-  addBox(grp, 1.5, 0.05, 0.08, steel(), 0, 1.15, 0);
-  addBox(grp, 1.5, 0.05, 0.08, steel(), 0, 1.68, 0);
+  // Open frame on the back wall; tire faces point +Z toward the default camera.
+  addBox(grp, 1.85, 0.06, 0.08, steelDark(), 0, 0.08, 0);
+  addBox(grp, 0.08, 1.9, 0.08, steelDark(), -0.88, 0.95, 0);
+  addBox(grp, 0.08, 1.9, 0.08, steelDark(), 0.88, 0.95, 0);
+  addBox(grp, 1.85, 0.05, 0.08, steel(), 0, 0.66, 0);
+  addBox(grp, 1.85, 0.05, 0.08, steel(), 0, 1.24, 0);
+  addBox(grp, 1.85, 0.05, 0.08, steel(), 0, 1.82, 0);
   for (let r = 0; r < 3; r++) {
     for (let i = 0; i < 3; i++) {
-      addCylZ(grp, 0.24, 0.16, rubber(), -0.5 + i * 0.5, 0.38 + r * 0.52, 0.08, 14);
-      addCylZ(grp, 0.1, 0.06, steel(), -0.5 + i * 0.5, 0.38 + r * 0.52, 0.08, 10);
+      addCylZ(grp, 0.28, 0.2, rubber(), -0.64 + i * 0.64, 0.38 + r * 0.58, 0.14, 16);
+      addCylZ(grp, 0.13, 0.08, chrome(), -0.64 + i * 0.64, 0.38 + r * 0.58, 0.14, 12);
     }
   }
   grp.position.set(x, 0, z);
@@ -137,12 +151,16 @@ function tireRack(g, x, z) {
 function workbenchVice(g, x, z) {
   // vice only — the square_table GLB is the bench
   const grp = new THREE.Group();
-  addBox(grp, 0.22, 0.1, 0.16, steelDark(), 0, 0, 0);
-  addBox(grp, 0.08, 0.12, 0.14, steel(), -0.06, 0.08, 0);
-  addBox(grp, 0.08, 0.12, 0.14, steel(), 0.08, 0.08, 0);
-  addCylX(grp, 0.018, 0.2, chrome(), 0.12, 0.08, 0, 8);
-  addCyl(grp, 0.03, 0.03, 0.04, steelDark(), 0.22, 0.08, 0, 8);
+  addBox(grp, 0.42, 0.14, 0.3, steelDark(), 0, 0, 0);
+  addBox(grp, 0.12, 0.26, 0.28, steel(), -0.1, 0.16, 0);
+  addBox(grp, 0.12, 0.26, 0.28, steel(), 0.14, 0.16, 0);
+  addCylX(grp, 0.03, 0.4, chrome(), 0.1, 0.16, 0, 8);
+  addCylZ(grp, 0.1, 0.03, steelDark(), 0.32, 0.16, 0, 12);
+  addCylX(grp, 0.016, 0.22, chrome(), 0.32, 0.16, 0, 8);
+  addBox(grp, 0.1, 0.07, 0.2, rust(), 0.02, 0.24, 0);
   grp.position.set(x, 0.92, z);
+  // face the room so the screw wheel reads in the corner shot
+  grp.rotation.y = -0.6;
   g.add(grp);
 }
 
@@ -171,7 +189,7 @@ function signAndDoor(g, layout) {
     w: 1400, h: 280, bg: '#d9a01a', fg: '#1a1a1a',
     font: '700 150px "Noto Sans", sans-serif', border: '#1a1a1a', borderW: 20,
   });
-  addBox(g, 3.6, 0.55, 0.06, sign, 0, 3.55, -D / 2 + 0.1);
+  addBox(g, 2.5, 0.5, 0.06, sign, 2.05, 3.72, -D / 2 + 0.1);
   // closed roll-up suggestion + personnel door
   const z = D / 2 - 0.02;
   addBox(g, 3.6, 3.2, 0.08, toon('#6a7076'), 0, 1.7, z);
@@ -215,8 +233,8 @@ function makeProcedural(layout) {
   toolChest(g, -5.35, 2.4, Math.PI / 2);
   toolChest(g, -5.35, 3.15, Math.PI / 2);
   wrenchBoard(g, -2.85, -4.55, 0);
-  tireRack(g, 2.15, -4.55);
-  workbenchVice(g, 5.15, 2.55);
+  tireRack(g, 3.55, -4.5);
+  workbenchVice(g, 5.05, 2.62);
   return g;
 }
 

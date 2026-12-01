@@ -110,16 +110,6 @@
       "rotationY": 3.1416
     },
     {
-      "id": "board",
-      "kind": "chalkboard",
-      "position": [
-        4.95,
-        0,
-        -0.4
-      ],
-      "rotationY": 1.5708
-    },
-    {
       "id": "pendant_cockpit",
       "kind": "pendant_lamp",
       "position": [
@@ -185,14 +175,14 @@
     },
     "close": {
       "position": [
-        1.15,
-        1.42,
-        -0.7
+        0.42,
+        1.26,
+        -0.9
       ],
       "target": [
-        0.05,
-        1.08,
-        -2.25
+        0.0,
+        1.12,
+        -3.28
       ]
     }
   },
@@ -250,14 +240,14 @@
         "decay": 2
       },
       {
-        "color": 10079487,
-        "intensity": 0.35,
+        "color": 14281471,
+        "intensity": 0.85,
         "position": [
           0,
           1.3,
           -2.4
         ],
-        "distance": 3,
+        "distance": 3.6,
         "decay": 2
       }
     ]

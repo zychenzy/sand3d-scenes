@@ -17,8 +17,8 @@
   "anchors": {
     "deskX": -2.85,
     "reception": {
-      "x": 2.55,
-      "z": 2.65
+      "x": 3.15,
+      "z": -0.35
     }
   },
   "walkways": [
@@ -129,9 +129,9 @@
       "id": "stool_tech_1",
       "kind": "bar_stool",
       "position": [
-        -3.7,
+        -3.48,
         0,
-        -2.25
+        -1.85
       ],
       "rotationY": 1.5708
     },
@@ -139,9 +139,9 @@
       "id": "stool_tech_2",
       "kind": "bar_stool",
       "position": [
-        -3.7,
+        -3.48,
         0,
-        -0.7
+        -0.3
       ],
       "rotationY": 1.5708
     },
@@ -149,9 +149,9 @@
       "id": "stool_tech_3",
       "kind": "bar_stool",
       "position": [
-        -3.7,
+        -3.48,
         0,
-        0.85
+        1.25
       ],
       "rotationY": 1.5708
     },
@@ -159,9 +159,9 @@
       "id": "stool_tech_4",
       "kind": "bar_stool",
       "position": [
-        -3.7,
+        -3.48,
         0,
-        2.35
+        2.75
       ],
       "rotationY": 1.5708
     },
@@ -171,7 +171,7 @@
       "position": [
         3.55,
         0,
-        0.35
+        1.55
       ],
       "rotationY": -1.5708
     },
@@ -181,7 +181,7 @@
       "position": [
         3.55,
         0,
-        1.15
+        2.25
       ],
       "rotationY": -1.5708
     },
@@ -189,9 +189,9 @@
       "id": "register",
       "kind": "cash_register",
       "position": [
-        2.15,
+        2.75,
         0.96,
-        2.72
+        -0.28
       ],
       "rotationY": 3.1416
     },
@@ -199,9 +199,9 @@
       "id": "pos",
       "kind": "pos_terminal",
       "position": [
-        2.5,
+        3.1,
         0.96,
-        2.7
+        -0.3
       ],
       "rotationY": 3.1416
     },
@@ -229,9 +229,9 @@
       "id": "pendant_rec",
       "kind": "pendant_lamp",
       "position": [
-        2.5,
+        3.15,
         2.45,
-        2.6
+        -0.35
       ],
       "rotationY": 0
     },
@@ -239,9 +239,9 @@
       "id": "jar_rec",
       "kind": "jam_jar",
       "position": [
-        3.05,
+        3.55,
         0.96,
-        2.55
+        -0.4
       ],
       "rotationY": 0.4
     },
@@ -264,29 +264,29 @@
     "clearColor": "#1c1814"
   },
   "camera": {
-    "fov": 44,
+    "fov": 48,
     "position": [
-      3.55,
-      1.82,
-      2.85
+      1.55,
+      1.9,
+      3.3
     ],
     "target": [
-      -0.7,
-      0.95,
-      -0.55
+      0.35,
+      1.05,
+      -0.35
     ]
   },
   "cameraPresets": {
     "corner": {
       "position": [
-        -4.15,
-        1.8,
-        3.15
+        -3.7,
+        1.82,
+        3.25
       ],
       "target": [
-        1.15,
-        0.95,
-        -0.2
+        1.05,
+        1.0,
+        -0.25
       ]
     },
     "close": {

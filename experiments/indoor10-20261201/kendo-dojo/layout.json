@@ -9,7 +9,7 @@
       "height": 4.15
     },
     "notes": [
-      "Traditional Japanese kendo dojo: polished spring floor with a marked shiai-jo, raised tatami viewing strip on the +X side, shomen wall with a \u5263\u9053 scroll and kamidana, shinai racks and bogu stands off the court, and a taiko in the corner.",
+      "Traditional Japanese kendo dojo: polished spring floor with a marked shiai-jo, raised tatami viewing strip on the +X side, shomen wall with a 剣道 scroll and kamidana, shinai racks and bogu stands off the court, and a taiko in the corner.",
       "Benches on the tatami face -X toward the court. The training floor stays clear.",
       "Distinct from a boxing ring, fencing piste, or dance studio."
     ]
@@ -156,16 +156,16 @@
     "clearColor": "#1c1814"
   },
   "camera": {
-    "fov": 46,
+    "fov": 52,
     "position": [
-      2.45,
-      2.28,
-      3.85
+      1.45,
+      2.34,
+      4.08
     ],
     "target": [
-      -0.6,
-      1.2,
-      -0.85
+      0.2,
+      1.12,
+      -0.6
     ]
   },
   "cameraPresets": {
@@ -198,26 +198,26 @@
     "hemi": {
       "sky": 16775370,
       "ground": 6908262,
-      "intensity": 0.5
+      "intensity": 0.62
     },
     "key": {
       "color": 16773340,
       "intensity": 1.08,
       "position": [
-        1.6,
-        3.55,
-        1.8
+        0.9,
+        3.95,
+        1.15
       ],
       "target": [
-        -0.4,
-        0.2,
-        -0.4
+        -0.2,
+        0.4,
+        -0.2
       ],
       "shadowSpan": 10
     },
     "fill": {
       "color": 11919840,
-      "intensity": 0.28,
+      "intensity": 0.38,
       "position": [
         -3.2,
         3.2,
@@ -290,7 +290,7 @@
       "unlit default"
     ],
     "must_read": [
-      "Shomen wall with \u5263\u9053 scroll and kamidana, marked shiai-jo, tatami viewing strip, shinai racks, bogu stands, and a taiko.",
+      "Shomen wall with 剣道 scroll and kamidana, marked shiai-jo, tatami viewing strip, shinai racks, bogu stands, and a taiko.",
       "Clear training floor. Timber trusses and shoji clerestory. All cameras stand inside under the ceiling."
     ]
   }

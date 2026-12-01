@@ -569,6 +569,7 @@ export async function boot(opts) {
   props.name = 'props';
   scene.add(props);
   for (const inst of layout.instances || []) {
+    if (inst.skipLoad) continue;
     const proto = prototypes[inst.kind];
     if (!proto) continue;
     const node = proto.clone(true);

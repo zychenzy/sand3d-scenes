@@ -13,7 +13,8 @@ const dirt = () => toon('#6a4a30');
 const ballast = () => toon('#8a8680');
 const railMat = () => toon('#c5ccd3');
 const tieMat = () => toon('#3a2a1c');
-const water = () => toon('#2a8ad0');
+const water = () => toon('#3aa8e0');
+const waterDeep = () => toon('#1a6aa8');
 const steel = () => toon('#8a9098');
 const brass = () => toon('#c6a15a');
 
@@ -94,15 +95,20 @@ function landscapeBase(g) {
 
 function riverAndBridge(g) {
   const y = BENCH_Y + 0.035;
-  // Winding river across the back span
-  addBox(g, 2.8, 0.05, 0.62, water(), 1.15, y, -3.05);
-  addBox(g, 0.9, 0.05, 0.8, water(), 2.5, y, -2.65);
-  addBox(g, 1.1, 0.05, 0.4, water(), -0.4, y, -3.25);
-  // Near-side water so the river reads from the operator well / close camera.
-  addBox(g, 1.5, 0.05, 0.28, water(), 1.15, y + 0.01, -2.72);
-  // Grassy banks
-  addBox(g, 2.6, 0.03, 0.1, grassDark(), 1.15, y + 0.01, -3.28);
-  addBox(g, 2.6, 0.03, 0.1, grassDark(), 1.15, y + 0.01, -2.82);
+  // Wider winding river with a dark channel and bright highlights so it reads as water, not a sliver
+  addBox(g, 3.2, 0.04, 0.85, waterDeep(), 1.15, y, -3.05);
+  addBox(g, 3.0, 0.03, 0.62, water(), 1.15, y + 0.015, -3.05);
+  addBox(g, 1.2, 0.03, 0.9, water(), 2.6, y + 0.01, -2.6);
+  addBox(g, 1.3, 0.03, 0.55, water(), -0.5, y + 0.01, -3.25);
+  addBox(g, 1.8, 0.03, 0.42, water(), 1.15, y + 0.02, -2.62);
+  // water reaching the fascia so the river reads from the operator well
+  addBox(g, 1.6, 0.03, 0.36, water(), 1.15, y + 0.02, -2.38);
+  addBox(g, 1.2, 0.012, 0.1, toon('#8ec8f0'), 1.15, y + 0.035, -2.4);
+  // highlight ribbon
+  addBox(g, 2.4, 0.01, 0.08, toon('#8ec8f0'), 1.15, y + 0.03, -3.0);
+  // Grassy / sandy banks
+  addBox(g, 3.1, 0.04, 0.14, grassDark(), 1.15, y + 0.02, -3.48);
+  addBox(g, 3.1, 0.04, 0.14, dirt(), 1.15, y + 0.02, -2.58);
   // Truss bridge over the river at x=1.15, z=-3.05
   const bx = 1.15;
   const bz = -3.05;
@@ -123,6 +129,32 @@ function riverAndBridge(g) {
   addBox(g, 0.08, 0.1, 0.16, toon('#7a7468'), bx + 0.38, y + 0.04, bz);
 }
 
+function portal(g, x, y, z, rotY) {
+  const grp = new THREE.Group();
+  grp.position.set(x, y, z);
+  grp.rotation.y = rotY;
+  const stone = toon('#8a8478');
+  const stoneDark = toon('#5a564c');
+  // Stone wing walls + arch face, dark horseshoe opening
+  addBox(grp, 0.55, 0.36, 0.12, stone, 0, 0.1, 0);
+  addBox(grp, 0.62, 0.08, 0.16, stoneDark, 0, 0.3, 0.01);
+  addBox(grp, 0.08, 0.36, 0.16, stoneDark, -0.28, 0.1, 0.02);
+  addBox(grp, 0.08, 0.36, 0.16, stoneDark, 0.28, 0.1, 0.02);
+  const arch = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.14, 16, 1, false, 0, Math.PI), stone);
+  arch.rotation.z = Math.PI / 2;
+  arch.rotation.y = Math.PI / 2;
+  arch.position.set(0, 0.22, 0.01);
+  arch.castShadow = true;
+  grp.add(arch);
+  const mouth = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.22, 16, 1, false, 0, Math.PI), toon('#14110e'));
+  mouth.rotation.z = Math.PI / 2;
+  mouth.rotation.y = Math.PI / 2;
+  mouth.position.set(0, 0.16, 0.04);
+  grp.add(mouth);
+  addBox(grp, 0.28, 0.18, 0.16, toon('#14110e'), 0, 0.08, 0.04);
+  g.add(grp);
+}
+
 function hillTunnel(g) {
   const y = BENCH_Y + 0.04;
   const hx = -3.15;
@@ -138,15 +170,9 @@ function hillTunnel(g) {
   hill2.position.set(hx - 0.55, y + 0.1, hz + 0.35);
   hill2.castShadow = true;
   g.add(hill2);
-  // Tunnel mouths (dark arches)
-  const arch = toon('#14110e');
-  addCylZ(g, 0.12, 0.35, arch, hx + 0.55, y + 0.16, hz + 0.05);
-  addCylZ(g, 0.12, 0.35, arch, hx - 0.55, y + 0.16, hz - 0.15);
-  addBox(g, 0.08, 0.28, 0.08, toon('#8a8478'), hx + 0.72, y + 0.16, hz + 0.12);
-  addBox(g, 0.08, 0.28, 0.08, toon('#8a8478'), hx + 0.4, y + 0.16, hz + 0.12);
-  // Mouth facing the operator well so the tunnel reads from the default camera.
-  addBox(g, 0.36, 0.28, 0.08, toon('#8a8478'), hx + 0.15, y + 0.18, hz + 0.62);
-  addBox(g, 0.22, 0.2, 0.12, toon('#14110e'), hx + 0.15, y + 0.16, hz + 0.68);
+  // Real stone portals: one facing the operator well, one along the left loop
+  portal(g, hx + 0.15, y, hz + 0.72, 0);
+  portal(g, hx + 0.7, y, hz + 0.05, Math.PI / 2);
 }
 
 function tree(g, x, z, h = 0.28) {
@@ -212,7 +238,7 @@ function figureEightPts(cx, cz, rx, rz, n = 80) {
 }
 
 function layTrack(g, pts, y) {
-  const gauge = 0.028;
+  const gauge = 0.026;
   for (let i = 0; i < pts.length - 1; i++) {
     const [x0, z0] = pts[i];
     const [x1, z1] = pts[i + 1];
@@ -222,18 +248,22 @@ function layTrack(g, pts, y) {
     const ang = Math.atan2(dx, dz);
     const mx = (x0 + x1) / 2;
     const mz = (z0 + z1) / 2;
-    // ballast
-    const bal = addBox(g, 0.09, 0.012, len + 0.01, ballast(), mx, y, mz);
+    // Narrow gravel bed, brown ties clearly perpendicular, thin bright rails on top
+    const bal = addBox(g, 0.07, 0.008, len + 0.006, ballast(), mx, y, mz);
     bal.rotation.y = ang;
-    // ties every segment (dense enough)
-    const tie = addBox(g, 0.08, 0.01, Math.min(0.018, len * 0.8), tieMat(), mx, y + 0.008, mz);
-    tie.rotation.y = ang;
-    // two rails
+    const nTies = Math.max(1, Math.round(len / 0.028));
+    for (let t = 0; t < nTies; t++) {
+      const u = (t + 0.5) / nTies;
+      const tx = x0 + dx * u;
+      const tz = z0 + dz * u;
+      const tie = addBox(g, 0.07, 0.008, 0.012, tieMat(), tx, y + 0.007, tz);
+      tie.rotation.y = ang;
+    }
     const nx = Math.cos(ang) * gauge;
     const nz = -Math.sin(ang) * gauge;
-    const r1 = addBox(g, 0.008, 0.01, len + 0.004, railMat(), mx + nx, y + 0.016, mz + nz);
+    const r1 = addBox(g, 0.004, 0.008, len + 0.002, railMat(), mx + nx, y + 0.014, mz + nz);
     r1.rotation.y = ang;
-    const r2 = addBox(g, 0.008, 0.01, len + 0.004, railMat(), mx - nx, y + 0.016, mz - nz);
+    const r2 = addBox(g, 0.004, 0.008, len + 0.002, railMat(), mx - nx, y + 0.014, mz - nz);
     r2.rotation.y = ang;
   }
 }
@@ -242,15 +272,21 @@ function loco(g, x, y, z, rotY, color = '#2a2c30') {
   const grp = new THREE.Group();
   grp.position.set(x, y, z);
   grp.rotation.y = rotY;
-  addCylZ(grp, 0.032, 0.16, toon(color), 0.02, 0.04, 0);
-  addBox(grp, 0.07, 0.07, 0.07, toon(color), 0, 0.05, 0.1);
-  addCyl(grp, 0.012, 0.014, 0.05, toon('#1a1c1e'), 0, 0.1, -0.04, 8);
-  addBox(grp, 0.08, 0.02, 0.04, steel(), 0, 0.02, -0.1);
-  for (const zz of [-0.05, 0.02, 0.08]) {
-    addCylX(grp, 0.016, 0.07, toon('#1a1c1e'), 0, 0.016, zz, 10);
+  // Clear steam-loco silhouette: boiler, cab, stack, dome, cowcatcher, driving wheels
+  addCylZ(grp, 0.036, 0.2, toon(color), 0.0, 0.055, -0.02);
+  addBox(grp, 0.08, 0.09, 0.09, toon('#7a1c1c'), 0, 0.07, 0.12);
+  addBox(grp, 0.086, 0.02, 0.1, toon('#1a1c1e'), 0, 0.12, 0.12);
+  addCyl(grp, 0.016, 0.02, 0.07, toon('#1a1c1e'), 0, 0.12, -0.08, 8);
+  addCyl(grp, 0.012, 0.012, 0.03, brass(), 0, 0.1, 0.02, 8);
+  addBox(grp, 0.09, 0.025, 0.05, steel(), 0, 0.02, -0.14);
+  addBox(grp, 0.1, 0.01, 0.03, steel(), 0, 0.012, -0.17);
+  for (const zz of [-0.08, 0.0, 0.08, 0.14]) {
+    addCylX(grp, 0.02, 0.085, toon('#1a1c1e'), 0, 0.02, zz, 12);
+    addCylX(grp, 0.008, 0.02, steel(), 0.04, 0.02, zz, 8);
   }
-  // cowcatcher
-  addBox(grp, 0.06, 0.02, 0.03, steel(), 0, 0.02, -0.12);
+  // headlamp
+  addCylZ(grp, 0.012, 0.02, toon('#f4e6b0', { emissive: '#f0d090', emissiveIntensity: 0.6 }), 0, 0.07, -0.13);
+  grp.scale.set(1.35, 1.35, 1.35);
   g.add(grp);
 }
 

@@ -5,5 +5,5 @@ Shared GLBs cover a work stool, a side chair and table, a wall shelf, and a pend
 Filled procedurally:
 
 - Brick forge hearth, glowing firepot, hood and chimney breast meeting the enclosed roof.
-- Heavy anvil on a wood stump, hammer and tong rack, slack tub of water, coal scuttle, and a stock-metal rack.
+- London-pattern anvil (horn, face, waist, hardy hole) on a wood stump, hammer and tong rack on a light backboard, slack tub of water, coal scuttle, and a stock-metal rack.
 - Sooty brick wall skins. A clear path is kept around the anvil striking zone.

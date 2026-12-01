@@ -177,17 +177,26 @@ function flashWalls(g, layout) {
     grp.rotation.y = rotY;
     g.add(grp);
   }
-  // back wall grid 4 x 2
   let k = 0;
-  for (let row = 0; row < 2; row++) {
-    for (let col = 0; col < 5; col++) {
-      place(-3.6 + col * 1.8, 1.85 - row * 0.9, -D / 2 + 0.1, 0, kinds[k++ % kinds.length]);
+  // Denser back-wall flash: 6 x 3, slightly smaller frames, tighter gaps
+  function placeTight(x, y, z, rotY, kind, w = 0.42, h = 0.56) {
+    const mat = flashSheet(kind);
+    const grp = new THREE.Group();
+    addBox(grp, w, h, 0.03, frame, 0, 0, 0);
+    addBox(grp, w - 0.06, h - 0.06, 0.02, mat, 0, 0, 0.02);
+    grp.position.set(x, y, z);
+    grp.rotation.y = rotY;
+    g.add(grp);
+  }
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 6; col++) {
+      placeTight(-3.85 + col * 1.28, 2.15 - row * 0.68, -D / 2 + 0.1, 0, kinds[k++ % kinds.length]);
     }
   }
-  // left wall a smaller grid
-  for (let row = 0; row < 2; row++) {
-    for (let col = 0; col < 3; col++) {
-      place(-W / 2 + 0.1, 1.85 - row * 0.9, -1.8 + col * 1.15, Math.PI / 2, kinds[k++ % kinds.length]);
+  // Left wall 4 x 3
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 4; col++) {
+      placeTight(-W / 2 + 0.1, 2.15 - row * 0.68, -2.15 + col * 0.95, Math.PI / 2, kinds[k++ % kinds.length]);
     }
   }
 }
@@ -248,10 +257,17 @@ function instrumentTray(g, x, z, rotY) {
     addCyl(grp, 0.02, 0.022, 0.016, toon(caps[i]), cx, 0.95, cz, 10);
     addCyl(grp, 0.014, 0.014, 0.01, toon(caps[i]), cx, 0.962, cz, 8);
   }
-  // ink bottles
-  addCyl(grp, 0.028, 0.028, 0.08, inkBlack(), 0.16, 0.98, -0.1, 10);
-  addCyl(grp, 0.028, 0.028, 0.08, toon('#c0392b'), 0.16, 0.98, 0.0, 10);
-  addCyl(grp, 0.028, 0.028, 0.08, toon('#2a4a8a'), 0.16, 0.98, 0.1, 10);
+  // small ink bottles with necks and caps, not cup-scale cylinders
+  function inkBottle(col, lx, lz) {
+    addCyl(grp, 0.014, 0.016, 0.045, toon(col), lx, 0.96, lz, 10);
+    addCyl(grp, 0.008, 0.008, 0.016, toon(col), lx, 0.99, lz, 8);
+    addCyl(grp, 0.01, 0.01, 0.01, inkBlack(), lx, 1.005, lz, 8);
+  }
+  inkBottle('#161616', 0.16, -0.1);
+  inkBottle('#c0392b', 0.16, 0.0);
+  inkBottle('#2a4a8a', 0.16, 0.1);
+  inkBottle('#2e7a48', 0.22, -0.05);
+  inkBottle('#d9a01a', 0.22, 0.05);
   // coil tattoo machine
   addBox(grp, 0.04, 0.08, 0.04, steelDark(), -0.02, 1.02, 0.12);
   addBox(grp, 0.04, 0.08, 0.04, steelDark(), 0.04, 1.02, 0.12);
@@ -310,7 +326,7 @@ function ringLamp(g, x, z, rotY) {
 function stencilDesk(g, x, z, rotY) {
   const grp = new THREE.Group();
   addBox(grp, 1.2, 0.06, 0.62, woodMid(), 0, 0.74, 0);
-  addBox(grp, 1.14, 0.7, 0.56, wood(), 0, 0.35, 0);
+  addBox(grp, 1.14, 0.7, 0.56, woodMid(), 0, 0.35, 0);
   // lightbox surface
   const light = toon('#f7f1c8', { emissive: '#fff3b0', emissiveIntensity: 0.7 });
   noShadow(addBox(grp, 0.7, 0.02, 0.46, light, -0.15, 0.78, 0), false);
@@ -333,8 +349,17 @@ function stencilDesk(g, x, z, rotY) {
 
 function reception(g, x, z) {
   const grp = new THREE.Group();
-  addBox(grp, 2.3, 0.1, 0.7, woodMid(), 0, 0.96, 0);
-  addBox(grp, 2.2, 0.9, 0.6, wood(), 0, 0.45, 0);
+  addBox(grp, 2.3, 0.1, 0.7, toon('#c4a078'), 0, 0.96, 0);
+  addBox(grp, 2.2, 0.9, 0.6, woodMid(), 0, 0.45, 0);
+  // blotter + appointment book so the desk is not a dark slab
+  addBox(grp, 0.7, 0.01, 0.4, toon('#3a5a4a'), -0.55, 1.02, 0.05);
+  addBox(grp, 0.28, 0.03, 0.36, toon('#f4efe4'), -0.55, 1.04, 0.05);
+  addBox(grp, 0.18, 0.02, 0.22, toon('#7a1c1c'), -0.15, 1.03, 0.12);
+  const deskLbl = labelMat('FRONT DESK', {
+    w: 768, h: 160, bg: '#1a1a1a', fg: '#f4ead0',
+    font: '700 72px "Noto Sans", sans-serif',
+  });
+  addBox(grp, 0.7, 0.12, 0.02, deskLbl, -0.55, 0.7, 0.32);
   // sanitization sink
   addBox(grp, 0.5, 0.12, 0.4, steel(), 0.7, 1.04, 0);
   addBox(grp, 0.36, 0.08, 0.28, steelDark(), 0.7, 1.0, 0);
@@ -363,7 +388,7 @@ function shopSign(g, layout) {
     fonts: ['700 150px "Noto Sans", sans-serif', '700 190px "Noto Sans", sans-serif'],
     border: '#c0392b', borderW: 28, gap: 1.08,
   });
-  const sign = addBox(g, 2.85, 0.7, 0.06, mat, -0.45, 2.72, -D / 2 + 0.1);
+  const sign = addBox(g, 2.05, 0.56, 0.06, mat, -0.7, 2.68, -D / 2 + 0.1);
   sign.castShadow = false;
 }
 

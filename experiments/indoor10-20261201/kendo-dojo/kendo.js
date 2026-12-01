@@ -127,18 +127,22 @@ function shomen(g, layout) {
   addBox(g, 0.7, 0.16, 0.02, name, 0, 0.42, z + 0.12);
 }
 
-function shinai(g, x, y, z) {
+function shinai(g, x, y, z, tilt = 0) {
   const grp = new THREE.Group();
-  addCyl(grp, 0.016, 0.02, 0.72, bamboo(), 0, 0.42, 0, 8);
-  // nodes
-  for (let i = 0; i < 4; i++) addCyl(grp, 0.022, 0.022, 0.012, bambooDark(), 0, 0.18 + i * 0.16, 0, 8);
-  addCyl(grp, 0.022, 0.022, 0.28, leather(), 0, 0.14, 0, 8);
-  const tsuba = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.012, 16), lacquer());
-  tsuba.position.set(0, 0.29, 0);
+  // Pale take, dark nodes, white tsuka + sakigawa, large dark tsuba — readable mid-distance.
+  addCyl(grp, 0.015, 0.02, 0.78, toon('#e8d9a0'), 0, 0.48, 0, 8);
+  for (let i = 0; i < 5; i++) addCyl(grp, 0.022, 0.022, 0.014, bambooDark(), 0, 0.22 + i * 0.14, 0, 8);
+  addCyl(grp, 0.024, 0.024, 0.32, toon('#f4efe6'), 0, 0.16, 0, 8);
+  addCyl(grp, 0.026, 0.026, 0.03, toon('#7a1c1c'), 0, 0.04, 0, 8);
+  const tsuba = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.016, 16), lacquer());
+  tsuba.position.set(0, 0.33, 0);
   tsuba.castShadow = true;
   grp.add(tsuba);
-  addCyl(grp, 0.02, 0.016, 0.04, leather(), 0, 0.8, 0, 8);
+  // white leather tip (sakigawa)
+  addCyl(grp, 0.018, 0.01, 0.07, toon('#f7f1e4'), 0, 0.9, 0, 8);
+  addCyl(grp, 0.011, 0.008, 0.03, toon('#e8e0d0'), 0, 0.95, 0, 8);
   grp.position.set(x, y, z);
+  if (tilt) grp.rotation.z = tilt;
   g.add(grp);
   return grp;
 }
@@ -158,8 +162,11 @@ function shinaiRack(g, x, z, rotY, count = 8) {
   addBox(grp, 0.5, 0.16, 0.02, label, 0, 1.38, 0.08);
   for (let i = 0; i < count; i++) {
     const lx = -0.7 + i * (1.4 / (count - 1));
-    shinai(grp, lx, 0.2, 0.04);
+    shinai(grp, lx, 0.2, 0.05);
   }
+  // A couple of leaning shinai so the sword silhouette reads from mid-distance, not just as bars.
+  shinai(grp, -0.55, 0.12, 0.16, 0.35);
+  shinai(grp, 0.55, 0.12, 0.16, -0.32);
   grp.position.set(x, 0, z);
   grp.rotation.y = rotY;
   grp.name = 'shinai_rack';
@@ -204,7 +211,7 @@ function boguStand(g, x, z, rotY = 0) {
   g.add(grp);
 }
 
-function taiko(g, x, z) {
+function taiko(g, x, z, y = 0) {
   const grp = new THREE.Group();
   addCyl(grp, 0.32, 0.32, 0.42, woodDark(), 0, 0.7, 0, 20);
   addCyl(grp, 0.33, 0.33, 0.04, paper(), 0, 0.92, 0, 20);
@@ -220,7 +227,7 @@ function taiko(g, x, z) {
   // bachi
   addCylZ(grp, 0.012, 0.38, woodMid(), 0.22, 0.55, 0.28, 8);
   addCylZ(grp, 0.012, 0.38, woodMid(), 0.28, 0.55, 0.22, 8);
-  grp.position.set(x, 0, z);
+  grp.position.set(x, y, z);
   grp.name = 'taiko';
   g.add(grp);
 }
@@ -236,10 +243,10 @@ function shojiClerestory(g, layout) {
     const step = length / n;
     for (let i = 0; i < n; i++) {
       const lx = -length / 2 + step * (i + 0.5);
-      addBox(grp, step - 0.08, 0.7, 0.03, glow, lx, 0, 0.02);
-      addBox(grp, 0.04, 0.7, 0.04, frame, lx, 0, 0.03);
-      addBox(grp, step - 0.08, 0.04, 0.04, frame, lx, 0.15, 0.03);
-      addBox(grp, step - 0.08, 0.04, 0.04, frame, lx, -0.15, 0.03);
+      noShadow(addBox(grp, step - 0.08, 0.7, 0.03, glow, lx, 0, 0.02), false);
+      noShadow(addBox(grp, 0.04, 0.7, 0.04, frame, lx, 0, 0.03), false);
+      noShadow(addBox(grp, step - 0.08, 0.04, 0.04, frame, lx, 0.15, 0.03), false);
+      noShadow(addBox(grp, step - 0.08, 0.04, 0.04, frame, lx, -0.15, 0.03), false);
     }
     grp.position.set(x, 3.35, z);
     grp.rotation.y = rotY;
@@ -266,7 +273,7 @@ function trusses(g, layout) {
     const rafter = new THREE.Mesh(new THREE.BoxGeometry(W / 2 - 0.1, 0.1, 0.1), mid);
     rafter.position.set(-W / 4, H - 0.38, z);
     rafter.rotation.z = 0.22;
-    rafter.castShadow = true;
+    rafter.castShadow = false;
     rafter.receiveShadow = true;
     g.add(rafter);
     const rafter2 = rafter.clone();
@@ -329,8 +336,18 @@ function makeProcedural(layout) {
   boguStand(g, -4.85, -4.05, rot);
   boguStand(g, -4.2, -4.05, rot);
   boguStand(g, -3.55, -4.05, rot);
-  // taiko in the front-right corner, off the shiai-jo
-  taiko(g, 3.3, 0.55);
+  // Taiko on a small tatami pad beside the viewing strip, off the shiai-jo, in the default right frame
+  const padX = 3.48;
+  const padZ = 2.15;
+  addBox(g, 1.05, 0.08, 1.05, toon('#6a4a28'), padX, 0.12, padZ);
+  for (const [tx, tz] of [[-0.24, -0.24], [0.24, -0.24], [-0.24, 0.24], [0.24, 0.24]]) {
+    addBox(g, 0.46, 0.03, 0.46, tatami(), padX + tx, 0.175, padZ + tz);
+    addBox(g, 0.46, 0.032, 0.035, tatamiEdge(), padX + tx, 0.176, padZ + tz - 0.21);
+    addBox(g, 0.46, 0.032, 0.035, tatamiEdge(), padX + tx, 0.176, padZ + tz + 0.21);
+    addBox(g, 0.035, 0.032, 0.46, tatamiEdge(), padX + tx - 0.21, 0.176, padZ + tz);
+    addBox(g, 0.035, 0.032, 0.46, tatamiEdge(), padX + tx + 0.21, 0.176, padZ + tz);
+  }
+  taiko(g, padX, padZ, 0.16);
   return g;
 }
 

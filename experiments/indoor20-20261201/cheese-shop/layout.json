@@ -155,9 +155,9 @@
       "id": "feature_plinth",
       "kind": "museum_plinth",
       "position": [
-        3.55,
+        2.95,
         0,
-        1.15
+        1.25
       ],
       "rotationY": 0.15
     },
@@ -199,31 +199,31 @@
     "fogFar": 46
   },
   "camera": {
-    "fov": 42,
+    "fov": 44,
     "position": [
-      4.15,
-      1.92,
-      3.25
+      3.15,
+      2.12,
+      3.72
     ],
     "target": [
-      -0.2,
-      1.12,
-      -1.05
+      -0.15,
+      1.2,
+      -0.95
     ]
   },
   "cameraPresets": {
     "default": {
       "position": [
-        4.15,
-        1.92,
-        3.25
+        3.15,
+        2.12,
+        3.72
       ],
       "target": [
-        -0.2,
-        1.12,
-        -1.05
+        -0.15,
+        1.2,
+        -0.95
       ],
-      "fov": 42
+      "fov": 44
     },
     "corner": {
       "position": [
@@ -240,14 +240,14 @@
     },
     "close": {
       "position": [
-        0.15,
-        1.42,
-        0.65
+        0.35,
+        1.55,
+        0.82
       ],
       "target": [
-        -0.15,
-        1.08,
-        -1.2
+        -0.05,
+        1.14,
+        -1.15
       ],
       "fov": 36
     }
@@ -256,7 +256,7 @@
     "hemi": {
       "sky": 16775370,
       "ground": 7237230,
-      "intensity": 0.52
+      "intensity": 0.58
     },
     "key": {
       "color": 16773340,
@@ -269,7 +269,7 @@
     },
     "fill": {
       "color": 13421789,
-      "intensity": 0.28,
+      "intensity": 0.34,
       "position": [
         -6,
         6,
@@ -279,18 +279,18 @@
     "points": [
       {
         "color": 16769712,
-        "intensity": 0.55,
+        "intensity": 0.62,
         "position": [
           -0.2,
           2.35,
           -1.15
         ],
-        "distance": 4.0,
+        "distance": 4.2,
         "decay": 2
       },
       {
         "color": 16769712,
-        "intensity": 0.4,
+        "intensity": 0.45,
         "position": [
           2.2,
           2.35,
@@ -301,13 +301,35 @@
       },
       {
         "color": 16772016,
-        "intensity": 0.35,
+        "intensity": 0.48,
         "position": [
           4.15,
           1.4,
           -1.4
         ],
         "distance": 2.8,
+        "decay": 2
+      },
+      {
+        "color": 16774352,
+        "intensity": 0.42,
+        "position": [
+          0.1,
+          1.55,
+          -0.35
+        ],
+        "distance": 2.6,
+        "decay": 2
+      },
+      {
+        "color": 16774352,
+        "intensity": 0.32,
+        "position": [
+          0.0,
+          1.85,
+          -3.0
+        ],
+        "distance": 3.2,
         "decay": 2
       }
     ]

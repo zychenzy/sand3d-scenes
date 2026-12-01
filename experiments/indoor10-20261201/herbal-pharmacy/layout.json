@@ -145,7 +145,8 @@
         -1.15
       ],
       "rotationY": 3.1416,
-      "zone": "counter"
+      "zone": "counter",
+      "skipLoad": true
     },
     {
       "id": "stool_r",
@@ -156,7 +157,8 @@
         -1.15
       ],
       "rotationY": 3.05,
-      "zone": "counter"
+      "zone": "counter",
+      "skipLoad": true
     },
     {
       "id": "lamp",

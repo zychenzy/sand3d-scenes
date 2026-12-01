@@ -9,7 +9,7 @@ const woodMid = () => toon('#5a5854');
 const black = () => toon('#1a1c1e');
 const silver = () => toon('#c4c8cc');
 const steel = () => toon('#8a9098');
-const glass = () => toon('#c5e2ee', { transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false });
+const glass = () => toon('#d5e8f0', { transparent: true, opacity: 0.14, side: THREE.DoubleSide, emissive: '#f7fbfe', emissiveIntensity: 0.55, depthWrite: false });
 
 function body(g, x, y, z, rotY = 0, color = '#1a1c1e', accent = '#c4c8cc') {
   const grp = new THREE.Group();
@@ -22,7 +22,7 @@ function body(g, x, y, z, rotY = 0, color = '#1a1c1e', accent = '#c4c8cc') {
   tube.position.set(0, 0.05, 0.13);
   tube.castShadow = true;
   grp.add(tube);
-  const glassEl = new THREE.Mesh(new THREE.CircleGeometry(0.035, 16), toon('#7ec8e8', { transparent: true, opacity: 0.55 }));
+  const glassEl = new THREE.Mesh(new THREE.CircleGeometry(0.035, 16), toon('#7ec8e8', { transparent: true, opacity: 0.55, emissive: '#cfe8f4', emissiveIntensity: 0.3 }));
   glassEl.position.set(0, 0.05, 0.19);
   glassEl.castShadow = false;
   grp.add(glassEl);
@@ -43,7 +43,7 @@ function lens(g, x, y, z, rotY = 0, len = 0.12, r = 0.035, color = '#2a2c30') {
   ring.rotation.x = Math.PI / 2;
   ring.position.z = len * 0.4;
   grp.add(ring);
-  const glassEl = new THREE.Mesh(new THREE.CircleGeometry(r * 0.75, 16), toon('#7ec8e8', { transparent: true, opacity: 0.55 }));
+  const glassEl = new THREE.Mesh(new THREE.CircleGeometry(r * 0.75, 16), toon('#7ec8e8', { transparent: true, opacity: 0.55, emissive: '#cfe8f4', emissiveIntensity: 0.3 }));
   glassEl.position.z = len + 0.002;
   glassEl.castShadow = false;
   grp.add(glassEl);
@@ -51,44 +51,72 @@ function lens(g, x, y, z, rotY = 0, len = 0.12, r = 0.035, color = '#2a2c30') {
 }
 
 function priceCard(g, x, y, z, rotY, text) {
-  const m = addBox(g, 0.1, 0.06, 0.004, labelMat(text, '#f4efe4', '#1a120c', 256, 160, 64), x, y, z);
+  const m = addBox(g, 0.12, 0.07, 0.004, labelMat(text, '#f4efe4', '#1a120c', 256, 160, 64), x, y, z);
   m.rotation.y = rotY;
   m.castShadow = false;
 }
 
-function caseLedge(g, z, seed) {
-  // Open aisle-facing shelf in front of the GLB vitrines. Lenses point toward the aisle (-X).
-  const x = 3.85;
-  addBox(g, 0.5, 0.06, 1.2, woodMid(), x, 0.92, z);
-  addBox(g, 0.08, 0.92, 1.2, wood(), x + 0.22, 0.46, z);
-  addBox(g, 0.5, 0.06, 0.06, wood(), x, 0.92, z - 0.57);
-  addBox(g, 0.5, 0.06, 0.06, wood(), x, 0.92, z + 0.57);
-  body(g, x - 0.04, 0.95, z - 0.32, -Math.PI / 2, seed % 2 ? '#1a1c1e' : '#c4c8cc', seed % 2 ? '#c4c8cc' : '#1a1c1e');
-  body(g, x + 0.02, 0.95, z + 0.02, -Math.PI / 2 + 0.15, '#1a1c1e', '#c4c8cc');
-  lens(g, x - 0.02, 0.98, z + 0.32, -Math.PI / 2, 0.16, 0.04, '#2a2c30');
-  lens(g, x + 0.05, 0.98, z - 0.12, -Math.PI / 2, 0.12, 0.032, '#4a3a28');
-  priceCard(g, x - 0.22, 0.98, z - 0.5, Math.PI / 2, '¥ 4,280');
-  priceCard(g, x - 0.22, 0.98, z + 0.5, Math.PI / 2, '¥ 1,890');
+function glassCase(g, x, z, seed) {
+  // Framed glass vitrine facing the aisle (-X). Interior shelf of cameras/lenses + price cards.
+  const w = 0.7, h = 1.15, d = 1.15;
+  addBox(g, w, 0.08, d, wood(), x, 0.04, z);
+  addBox(g, w, 0.06, d, woodMid(), x, h, z);
+  addBox(g, 0.06, h - 0.08, d, wood(), x + w / 2 - 0.03, h / 2, z);
+  addBox(g, w, h - 0.08, 0.06, wood(), x, h / 2, z - d / 2 + 0.03);
+  addBox(g, w, h - 0.08, 0.06, wood(), x, h / 2, z + d / 2 - 0.03);
+  // Back panel (against the wall)
+  addBox(g, 0.04, h - 0.1, d - 0.08, toon('#d8d4cc'), x + w / 2 - 0.05, h / 2, z);
+  // Interior shelves
+  addBox(g, w - 0.12, 0.03, d - 0.12, woodMid(), x - 0.02, 0.42, z);
+  addBox(g, w - 0.12, 0.03, d - 0.12, woodMid(), x - 0.02, 0.78, z);
+  const strip = addBox(g, 0.03, 0.02, d - 0.16, toon('#f4fbff', { emissive: '#e8f4ff', emissiveIntensity: 0.85 }), x + 0.2, h - 0.08, z);
+  noShadow(strip);
+  // Glass front and a thin side pane
+  const front = addBox(g, 0.012, h - 0.16, d - 0.1, glass(), x - w / 2 + 0.02, h / 2, z);
+  noShadow(front); front.renderOrder = 2;
+  addBox(g, 0.03, h - 0.12, 0.03, steel(), x - w / 2 + 0.02, h / 2, z - d / 2 + 0.06);
+  addBox(g, 0.03, h - 0.12, 0.03, steel(), x - w / 2 + 0.02, h / 2, z + d / 2 - 0.06);
+  addBox(g, 0.03, 0.03, d - 0.08, steel(), x - w / 2 + 0.02, 0.1, z);
+  addBox(g, 0.03, 0.03, d - 0.08, steel(), x - w / 2 + 0.02, h - 0.06, z);
+  addCyl(g, 0.012, 0.012, 0.18, steel(), x - w / 2 - 0.02, 0.65, z, 8);
+  const face = -Math.PI / 2;
+  // Top shelf
+  body(g, x - 0.05, 0.81, z - 0.28, face + 0.1, seed % 2 ? '#1a1c1e' : '#c4c8cc', seed % 2 ? '#c4c8cc' : '#1a1c1e');
+  body(g, x + 0.02, 0.81, z + 0.05, face, '#1a1c1e', '#c4c8cc');
+  lens(g, x - 0.02, 0.84, z + 0.32, face, 0.16, 0.04, '#2a2c30');
+  // Lower shelf
+  body(g, x - 0.08, 0.45, z - 0.22, face - 0.12, '#1a1c1e', '#c4c8cc');
+  lens(g, x, 0.48, z + 0.08, face, 0.14, 0.038, '#4a3a28');
+  lens(g, x - 0.04, 0.48, z + 0.32, face, 0.11, 0.03, '#2a2c30');
+  priceCard(g, x - 0.18, 0.88, z - 0.38, Math.PI / 2, '¥ 4,280');
+  priceCard(g, x - 0.18, 0.88, z + 0.38, Math.PI / 2, '¥ 1,890');
+  priceCard(g, x - 0.18, 0.54, z + 0.18, Math.PI / 2, '¥ 2,640');
 }
 
 function filmFridge(g) {
-  const x = -4.35, z = -2.55;
-  // Open-front film fridge so the boxes read in toon (glass doors go solid grey).
-  addBox(g, 0.08, 1.5, 0.7, steel(), x - 0.32, 0.75, z);
-  addBox(g, 0.7, 0.08, 0.7, steel(), x, 0.06, z);
-  addBox(g, 0.7, 0.08, 0.7, toon('#1a3a5a'), x, 1.5, z);
-  addBox(g, 0.7, 1.4, 0.06, toon('#c5d8e4'), x, 0.75, z + 0.32);
-  addBox(g, 0.7, 1.4, 0.06, toon('#c5d8e4'), x, 0.75, z - 0.32);
-  addBox(g, 0.06, 1.4, 0.7, toon('#d0e4f0'), x - 0.34, 0.75, z);
+  // Against the back wall, door facing +Z into the shop
+  const x = 2.2, z = -3.35;
+  addBox(g, 0.7, 0.08, 0.58, steel(), x, 0.06, z);
+  addBox(g, 0.7, 0.08, 0.58, toon('#1a3a5a'), x, 1.5, z);
+  addBox(g, 0.7, 1.4, 0.06, toon('#c5d8e4'), x, 0.75, z - 0.26);
+  addBox(g, 0.06, 1.4, 0.58, toon('#d0e4f0'), x - 0.32, 0.75, z);
+  addBox(g, 0.06, 1.4, 0.58, toon('#d0e4f0'), x + 0.32, 0.75, z);
   const stocks = ['#c43a2a', '#f4e6b0', '#2a4a8a', '#1a1a16', '#e8e4dc', '#3a8a4a'];
   for (let row = 0; row < 4; row++) {
     const y = 0.22 + row * 0.32;
-    addBox(g, 0.58, 0.025, 0.55, toon('#e8eef2'), x + 0.02, y, z);
+    addBox(g, 0.58, 0.025, 0.45, toon('#e8eef2'), x, y, z);
     for (let i = 0; i < 3; i++) {
-      addBox(g, 0.12, 0.1, 0.08, toon(stocks[(row + i) % stocks.length]), x - 0.16 + i * 0.16, y + 0.06, z + 0.05);
+      addBox(g, 0.12, 0.1, 0.08, toon(stocks[(row + i) % stocks.length]), x - 0.16 + i * 0.16, y + 0.06, z + 0.08);
     }
   }
-  addBox(g, 0.32, 0.09, 0.02, labelMat('FILM  4°C', '#1a3a5a', '#e8f0ff', 512, 128, 56), x + 0.3, 1.42, z);
+  const door = addBox(g, 0.62, 1.36, 0.014, glass(), x, 0.78, z + 0.28);
+  noShadow(door); door.renderOrder = 2;
+  addBox(g, 0.04, 1.4, 0.03, steel(), x - 0.31, 0.78, z + 0.28);
+  addBox(g, 0.04, 1.4, 0.03, steel(), x + 0.31, 0.78, z + 0.28);
+  addBox(g, 0.62, 0.04, 0.03, steel(), x, 0.12, z + 0.28);
+  addBox(g, 0.62, 0.04, 0.03, steel(), x, 1.46, z + 0.28);
+  addCyl(g, 0.012, 0.012, 0.2, steel(), x + 0.22, 0.85, z + 0.32, 8);
+  addBox(g, 0.32, 0.09, 0.02, labelMat('FILM  4°C', '#1a3a5a', '#e8f0ff', 512, 128, 56), x, 1.58, z + 0.3);
 }
 
 function checkout(g) {
@@ -109,9 +137,27 @@ function hooksAndBags(g) {
   addBox(g, 0.04, 0.22, 0.9, labelMat('STRAPS / BAGS', '#2a2a28', '#f0e6b0', 768, 200, 56), x + 0.08, 2.15, -1.15);
 }
 
+function floorDressing(g) {
+  // Modest bags / crate along the checkout and left wall, aisle stays clear
+  const bag = (x, z, rot, col) => {
+    const grp = new THREE.Group();
+    grp.position.set(x, 0, z);
+    grp.rotation.y = rot;
+    addBox(grp, 0.28, 0.18, 0.16, toon(col), 0, 0.1, 0);
+    addBox(grp, 0.08, 0.04, 0.04, toon('#1a1a16'), 0, 0.2, 0);
+    addBox(grp, 0.22, 0.04, 0.04, toon(col), 0, 0.22, 0);
+    g.add(grp);
+  };
+  bag(2.15, -2.85, 0.3, '#2a2a28');
+  bag(2.4, -2.65, -0.4, '#5a3a28');
+  addBox(g, 0.4, 0.16, 0.28, toon('#3a3a38'), 1.35, 0.08, -3.25);
+  addBox(g, 0.12, 0.08, 0.08, toon('#c43a2a'), 1.35, 0.2, -3.32);
+  addBox(g, 0.12, 0.08, 0.08, toon('#f4e6b0'), 1.48, 0.2, -3.2);
+  addBox(g, 0.12, 0.08, 0.08, toon('#2a4a8a'), 1.22, 0.2, -3.18);
+}
+
 function signage(g, layout) {
-  const { width: W, depth: D } = layout.meta.room;
-  // Above the camera cases, facing the aisle, so default/close can read it.
+  const { width: W } = layout.meta.room;
   const grp = new THREE.Group();
   grp.position.set(W / 2 - 0.12, 2.55, -0.45);
   grp.rotation.y = -Math.PI / 2;
@@ -125,6 +171,7 @@ function deskDress(g, layout) {
   body(g, d.x + 0.15, 0.76, d.z - 0.15, 0.6, '#1a1c1e', '#c4c8cc');
   lens(g, d.x + 0.05, 0.8, d.z + 0.2, 0.4, 0.12, 0.03);
   addBox(g, 0.16, 0.01, 0.12, toon('#e8e4dc'), d.x - 0.05, 0.765, d.z + 0.05);
+  priceCard(g, d.x + 0.22, 0.82, d.z + 0.05, 0.4, 'TEST');
 }
 
 function makeShell(layout) {
@@ -141,17 +188,28 @@ function makeShell(layout) {
 function makeProcedural(layout) {
   const g = new THREE.Group();
   g.name = 'procedural';
-  caseLedge(g, -2.05, 0);
-  caseLedge(g, -0.45, 1);
-  caseLedge(g, 1.15, 2);
+  // Cases sit at the former vitrine positions, slightly proud of the wall
+  glassCase(g, 4.15, -2.05, 0);
+  glassCase(g, 4.15, -0.45, 1);
+  glassCase(g, 4.15, 1.15, 2);
   filmFridge(g);
   checkout(g);
   hooksAndBags(g);
   signage(g, layout);
   deskDress(g, layout);
+  floorDressing(g);
   const mat = addBox(g, 2.2, 0.02, 5.4, toon('#4a4a48'), 1.15, 0.015, -0.2);
   noShadow(mat); mat.userData.receiveShadow = true;
   return g;
 }
 
-boot({ makeShell, makeProcedural, readyText: 'ready — cameras · T toon · U unlit · 1 2 3 cameras' });
+boot({
+  makeShell,
+  makeProcedural,
+  readyText: 'ready — cameras · T toon · U unlit · 1 2 3 cameras',
+  afterProps(layout, { props }) {
+    for (const node of props.children) {
+      if (/^vitrine_/.test(node.name)) node.visible = false;
+    }
+  },
+});

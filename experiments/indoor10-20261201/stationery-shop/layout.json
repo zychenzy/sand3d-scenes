@@ -368,44 +368,44 @@
     "fogFar": 46
   },
   "camera": {
-    "fov": 42,
+    "fov": 46,
     "position": [
-      4.05,
+      3.55,
       1.95,
-      3.35
+      3.45
     ],
     "target": [
-      -0.2,
-      1.15,
-      -1.05
+      -0.55,
+      1.12,
+      -0.85
     ]
   },
   "cameraPresets": {
     "default": {
       "position": [
-        4.05,
+        3.55,
         1.95,
-        3.35
+        3.45
       ],
       "target": [
-        -0.2,
-        1.15,
-        -1.05
-      ],
-      "fov": 42
-    },
-    "corner": {
-      "position": [
-        -2.55,
-        1.88,
-        3.55
-      ],
-      "target": [
-        0.7,
+        -0.55,
         1.12,
         -0.85
       ],
-      "fov": 42
+      "fov": 46
+    },
+    "corner": {
+      "fov": 44,
+      "position": [
+        1.55,
+        1.85,
+        3.58
+      ],
+      "target": [
+        -2.15,
+        1.02,
+        1.15
+      ]
     },
     "close": {
       "position": [
@@ -511,7 +511,7 @@
       "unlit default"
     ],
     "must_read": [
-      "A stationery boutique: paper-drawer wall, fountain-pen cases, ink bottles, and notebook tables \u2014 not a bookstore.",
+      "A stationery boutique: paper-drawer wall, fountain-pen cases, ink bottles, and notebook tables — not a bookstore.",
       "The testing stool faces the desk. Walkways around the tables stay clear.",
       "PAPER & INK / STATIONERY signage stays legible.",
       "Fully enclosed ceiling and finished walls; cameras stand inside the room."
