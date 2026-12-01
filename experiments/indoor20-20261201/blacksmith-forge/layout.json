@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "title": "Blacksmith Forge",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 8.8,
+      "depth": 7.2,
+      "height": 4.25
+    },
+    "notes": [
+      "Working forge: brick hearth with a glowing firepot and hood, anvil on a stump, hammer and tong rack, slack tub, coal scuttle, stock-metal rack, and a work stool clear of the striking zone.",
+      "Sooty brick walls and an enclosed roof with a chimney breast. Not a hardware retail aisle and not a generic makerspace."
+    ]
+  },
+  "anchors": {
+    "anvil": {
+      "x": 0.15,
+      "z": -1.55
+    },
+    "forge": {
+      "x": 0.15,
+      "z": -2.95
+    }
+  },
+  "walkways": [
+    {
+      "id": "striking_zone",
+      "x": [
+        -1.15,
+        1.45
+      ],
+      "z": [
+        -2.5,
+        -0.45
+      ]
+    }
+  ],
+  "assets": {
+    "bar_stool": {
+      "glb": "assets/bar_stool__319fcb56afe8.glb",
+      "targetHeight": 0.62,
+      "tint": "#3a2a20"
+    },
+    "dining_chair": {
+      "glb": "assets/dining_chair__5e1f7a56da4a.glb",
+      "targetHeight": 0.86,
+      "tint": "#4a3224"
+    },
+    "square_table": {
+      "glb": "assets/square_table__7aaf2767b5f0.glb",
+      "targetHeight": 0.76,
+      "tint": "#5a3a24"
+    },
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.4
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.46
+    }
+  },
+  "instances": [
+    {
+      "id": "work_stool",
+      "kind": "bar_stool",
+      "position": [
+        2.2,
+        0.0,
+        -0.2
+      ],
+      "rotationY": -0.9
+    },
+    {
+      "id": "side_chair",
+      "kind": "dining_chair",
+      "position": [
+        2.95,
+        0.0,
+        2.15
+      ],
+      "rotationY": 3.5
+    },
+    {
+      "id": "work_table",
+      "kind": "square_table",
+      "position": [
+        2.85,
+        0.0,
+        1.35
+      ],
+      "rotationY": 0.1
+    },
+    {
+      "id": "shelf_tools",
+      "kind": "wall_shelf",
+      "position": [
+        -4.22,
+        1.55,
+        0.8
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "pendant_work",
+      "kind": "pendant_lamp",
+      "position": [
+        2.7,
+        3.15,
+        1.2
+      ],
+      "rotationY": 0
+    }
+  ],
+  "shell": {
+    "floorColor": "#5a5348",
+    "wallColor": "#6a3a2a",
+    "woodColor": "#3a2418",
+    "ceilingColor": "#4a4036",
+    "clearColor": "#1a1210"
+  },
+  "camera": {
+    "fov": 46,
+    "position": [
+      2.65,
+      1.95,
+      2.7
+    ],
+    "target": [
+      -0.15,
+      0.95,
+      -1.45
+    ]
+  },
+  "cameraPresets": {
+    "corner": {
+      "position": [
+        -3.5,
+        2.05,
+        2.75
+      ],
+      "target": [
+        0.55,
+        1.0,
+        -1.25
+      ]
+    },
+    "close": {
+      "position": [
+        1.2,
+        1.32,
+        -0.25
+      ],
+      "target": [
+        0.05,
+        0.72,
+        -2.15
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16770400,
+      "ground": 4210752,
+      "intensity": 0.32
+    },
+    "key": {
+      "color": 16767136,
+      "intensity": 0.72,
+      "position": [
+        1.6,
+        3.55,
+        1.4
+      ],
+      "target": [
+        0.1,
+        0.4,
+        -1.6
+      ],
+      "shadowSpan": 8
+    },
+    "fill": {
+      "color": 7907296,
+      "intensity": 0.18,
+      "position": [
+        -2.6,
+        3.0,
+        2.0
+      ]
+    },
+    "points": [
+      {
+        "color": 16745792,
+        "intensity": 1.15,
+        "position": [
+          0.15,
+          1.05,
+          -2.85
+        ],
+        "distance": 5.5,
+        "decay": 2
+      },
+      {
+        "color": 16752800,
+        "intensity": 0.55,
+        "position": [
+          0.15,
+          1.7,
+          -2.4
+        ],
+        "distance": 4.5,
+        "decay": 2
+      },
+      {
+        "color": 16764064,
+        "intensity": 0.35,
+        "position": [
+          2.7,
+          3.05,
+          1.2
+        ],
+        "distance": 4.5,
+        "decay": 2
+      },
+      {
+        "color": 16764064,
+        "intensity": 0.28,
+        "position": [
+          -2.2,
+          3.1,
+          1.0
+        ],
+        "distance": 5.0,
+        "decay": 2
+      }
+    ]
+  },
+  "acceptance": {
+    "shots": [
+      "toon default",
+      "toon corner",
+      "toon close",
+      "unlit default"
+    ],
+    "must_read": [
+      "Glowing firepot and hood, anvil on a stump, hammer/tong rack, slack tub, coal scuttle, stock rack, stool clear of the striking zone.",
+      "Sooty brick walls, chimney/hood, clear path around the anvil. Cameras inside under the ceiling."
+    ]
+  }
+}

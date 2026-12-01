@@ -1,0 +1,315 @@
+{
+  "meta": {
+    "title": "Fromagerie",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 10.8,
+      "depth": 8.2,
+      "height": 3.35
+    },
+    "notes": [
+      "A fromagerie, not a grocery or cafe: wooden shelves of waxed cheese wheels and labeled wedges, a marble cutting counter with a wire and scale, ceramic crocks, a small refrigerated case, and a tasting board.",
+      "The chalkboard reads FROMAGERIE / AFFINAGE. A barstool faces the cutting counter (rotation near 0, default stool facing is -Z).",
+      "A mid-room aisle stays clear between the stool and the front. The room is fully enclosed with a beamed ceiling."
+    ]
+  },
+  "anchors": {
+    "counter": {
+      "x": -0.2,
+      "z": -1.15,
+      "w": 3.6,
+      "d": 0.78,
+      "h": 0.94
+    },
+    "stoolZ": -0.22,
+    "fridge": {
+      "x": 4.15,
+      "z": -1.4
+    }
+  },
+  "assets": {
+    "chalkboard": {
+      "glb": "assets/chalkboard__72286e591df6.glb",
+      "targetHeight": 1.5
+    },
+    "jam_jar": {
+      "glb": "assets/jam_jar__4e43eb29aa14.glb",
+      "targetHeight": 0.18
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.5
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.3,
+      "tint": "#7a4a32"
+    },
+    "bar_stool": {
+      "glb": "assets/bar_stool__319fcb56afe8.glb",
+      "targetHeight": 0.76
+    },
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.55
+    },
+    "museum_plinth": {
+      "glb": "assets/museum_plinth__6bce39246b2c.glb",
+      "targetHeight": 0.92,
+      "tint": "#d8d0c4"
+    }
+  },
+  "instances": [
+    {
+      "id": "stool_cut",
+      "kind": "bar_stool",
+      "position": [
+        -0.85,
+        0,
+        -0.22
+      ],
+      "rotationY": 0.05
+    },
+    {
+      "id": "stool_taste",
+      "kind": "bar_stool",
+      "position": [
+        0.55,
+        0,
+        -0.22
+      ],
+      "rotationY": -0.06
+    },
+    {
+      "id": "board_left",
+      "kind": "chalkboard",
+      "position": [
+        -5.15,
+        0,
+        2.55
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "pendant_counter",
+      "kind": "pendant_lamp",
+      "position": [
+        -0.2,
+        2.12,
+        -1.15
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_shop",
+      "kind": "pendant_lamp",
+      "position": [
+        2.2,
+        2.12,
+        1.4
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "shelf_side",
+      "kind": "wall_shelf",
+      "position": [
+        -5.15,
+        1.55,
+        2.15
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "crock_1",
+      "kind": "jam_jar",
+      "position": [
+        -1.55,
+        0.94,
+        -1.25
+      ],
+      "rotationY": 0.3
+    },
+    {
+      "id": "crock_2",
+      "kind": "jam_jar",
+      "position": [
+        -1.35,
+        0.94,
+        -1.05
+      ],
+      "rotationY": 0.8
+    },
+    {
+      "id": "crock_shelf",
+      "kind": "jam_jar",
+      "position": [
+        -5.1,
+        1.7,
+        2.15
+      ],
+      "rotationY": 0.2
+    },
+    {
+      "id": "feature_plinth",
+      "kind": "museum_plinth",
+      "position": [
+        3.55,
+        0,
+        1.15
+      ],
+      "rotationY": 0.15
+    },
+    {
+      "id": "pot_l",
+      "kind": "flowerpot",
+      "position": [
+        -4.95,
+        0,
+        3.55
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "pot_r",
+      "kind": "flowerpot",
+      "position": [
+        4.95,
+        0,
+        3.55
+      ],
+      "rotationY": 1.0
+    }
+  ],
+  "shell": {
+    "floorColor": "#c4a06a",
+    "wallColor": "#f0e6d6",
+    "brickColor": "#8a5a42",
+    "woodColor": "#5a3a28",
+    "beamColor": "#3a2418",
+    "ceilingColor": "#f7f0e4",
+    "soffitColor": "#faf4ea",
+    "foundColor": "#4a3428",
+    "wallOuter": "#6a4a34",
+    "outsideColor": "#5a4a3c",
+    "clearColor": "#5a4a3c",
+    "fogColor": "#e6d8c4",
+    "fogNear": 20,
+    "fogFar": 46
+  },
+  "camera": {
+    "fov": 42,
+    "position": [
+      4.15,
+      1.92,
+      3.25
+    ],
+    "target": [
+      -0.2,
+      1.12,
+      -1.05
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "position": [
+        4.15,
+        1.92,
+        3.25
+      ],
+      "target": [
+        -0.2,
+        1.12,
+        -1.05
+      ],
+      "fov": 42
+    },
+    "corner": {
+      "position": [
+        -4.15,
+        1.88,
+        3.25
+      ],
+      "target": [
+        0.55,
+        1.12,
+        -0.95
+      ],
+      "fov": 42
+    },
+    "close": {
+      "position": [
+        0.15,
+        1.42,
+        0.65
+      ],
+      "target": [
+        -0.15,
+        1.08,
+        -1.2
+      ],
+      "fov": 36
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775370,
+      "ground": 7237230,
+      "intensity": 0.52
+    },
+    "key": {
+      "color": 16773340,
+      "intensity": 1.08,
+      "position": [
+        7,
+        11,
+        5.5
+      ]
+    },
+    "fill": {
+      "color": 13421789,
+      "intensity": 0.28,
+      "position": [
+        -6,
+        6,
+        3
+      ]
+    },
+    "points": [
+      {
+        "color": 16769712,
+        "intensity": 0.55,
+        "position": [
+          -0.2,
+          2.35,
+          -1.15
+        ],
+        "distance": 4.0,
+        "decay": 2
+      },
+      {
+        "color": 16769712,
+        "intensity": 0.4,
+        "position": [
+          2.2,
+          2.35,
+          1.4
+        ],
+        "distance": 3.6,
+        "decay": 2
+      },
+      {
+        "color": 16772016,
+        "intensity": 0.35,
+        "position": [
+          4.15,
+          1.4,
+          -1.4
+        ],
+        "distance": 2.8,
+        "decay": 2
+      }
+    ]
+  }
+}

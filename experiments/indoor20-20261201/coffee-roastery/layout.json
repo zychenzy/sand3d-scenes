@@ -1,0 +1,293 @@
+{
+  "meta": {
+    "title": "Coffee roastery",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 11.2,
+      "depth": 8.6,
+      "height": 3.5
+    },
+    "notes": [
+      "A production coffee roastery, not a cafe: a large drum roaster with hopper, cyclone/chaff collector and cooling tray, stacked burlap green-bean sacks with origin stencils, bean-bin shelves, and roast-log clipboards.",
+      "A cupping table holds spoons and sample bowls. The work stool and chair face the cupping table (chair rotation pi, facing -Z toward the table).",
+      "No espresso-bar seating. Industrial lights under a fully enclosed ceiling. A clear aisle runs in front of the roaster."
+    ]
+  },
+  "anchors": {
+    "roaster": {
+      "x": -1.35,
+      "z": -2.15
+    },
+    "cupping": {
+      "x": 2.55,
+      "z": 1.35
+    },
+    "chair": {
+      "x": 2.55,
+      "z": 2.15
+    }
+  },
+  "assets": {
+    "square_table": {
+      "glb": "assets/square_table__7aaf2767b5f0.glb",
+      "targetHeight": 0.74
+    },
+    "dining_chair": {
+      "glb": "assets/dining_chair__5e1f7a56da4a.glb",
+      "targetHeight": 0.9
+    },
+    "library_lamp": {
+      "glb": "assets/library_lamp__06accd4e0351.glb",
+      "targetHeight": 0.38
+    },
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.58
+    },
+    "thermos": {
+      "glb": "assets/thermos__c85ee7b8828b.glb",
+      "targetHeight": 0.28
+    },
+    "jam_jar": {
+      "glb": "assets/jam_jar__4e43eb29aa14.glb",
+      "targetHeight": 0.12
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.28,
+      "tint": "#5a4a32"
+    }
+  },
+  "instances": [
+    {
+      "id": "cupping_table",
+      "kind": "square_table",
+      "position": [
+        2.55,
+        0,
+        1.35
+      ],
+      "rotationY": 0.05
+    },
+    {
+      "id": "cupping_chair",
+      "kind": "dining_chair",
+      "position": [
+        2.55,
+        0,
+        2.15
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "cupping_chair_b",
+      "kind": "dining_chair",
+      "position": [
+        1.75,
+        0,
+        1.35
+      ],
+      "rotationY": 1.5708
+    },
+    {
+      "id": "cupping_lamp",
+      "kind": "library_lamp",
+      "position": [
+        2.85,
+        0.74,
+        1.15
+      ],
+      "rotationY": 0.5
+    },
+    {
+      "id": "bin_shelf_a",
+      "kind": "wall_shelf",
+      "position": [
+        5.35,
+        1.35,
+        -1.6
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "bin_shelf_b",
+      "kind": "wall_shelf",
+      "position": [
+        5.35,
+        1.35,
+        -0.2
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "sample_1",
+      "kind": "jam_jar",
+      "position": [
+        2.35,
+        0.74,
+        1.2
+      ],
+      "rotationY": 0.3
+    },
+    {
+      "id": "sample_2",
+      "kind": "jam_jar",
+      "position": [
+        2.55,
+        0.74,
+        1.5
+      ],
+      "rotationY": 0.8
+    },
+    {
+      "id": "sample_3",
+      "kind": "jam_jar",
+      "position": [
+        2.75,
+        0.74,
+        1.25
+      ],
+      "rotationY": -0.2
+    },
+    {
+      "id": "thermos_lab",
+      "kind": "thermos",
+      "position": [
+        2.15,
+        0.74,
+        1.55
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "pot_corner",
+      "kind": "flowerpot",
+      "position": [
+        5.15,
+        0,
+        3.75
+      ],
+      "rotationY": 0.6
+    }
+  ],
+  "shell": {
+    "floorColor": "#6a5a4a",
+    "wallColor": "#e4d8c8",
+    "brickColor": "#6a4a38",
+    "woodColor": "#4a3426",
+    "beamColor": "#3a2a20",
+    "ceilingColor": "#ece4d6",
+    "soffitColor": "#f0e8da",
+    "foundColor": "#3a2c22",
+    "wallOuter": "#5a4030",
+    "outsideColor": "#4a4034",
+    "clearColor": "#4a4034",
+    "fogColor": "#c8bba8",
+    "fogNear": 22,
+    "fogFar": 48
+  },
+  "camera": {
+    "fov": 42,
+    "position": [
+      4.35,
+      2.05,
+      3.45
+    ],
+    "target": [
+      -0.6,
+      1.15,
+      -1.25
+    ]
+  },
+  "cameraPresets": {
+    "default": {
+      "position": [
+        4.35,
+        2.05,
+        3.45
+      ],
+      "target": [
+        -0.6,
+        1.15,
+        -1.25
+      ],
+      "fov": 42
+    },
+    "corner": {
+      "position": [
+        -4.55,
+        2.0,
+        3.45
+      ],
+      "target": [
+        0.5,
+        1.15,
+        -0.9
+      ],
+      "fov": 42
+    },
+    "close": {
+      "position": [
+        0.85,
+        1.55,
+        -0.15
+      ],
+      "target": [
+        -1.35,
+        1.15,
+        -2.2
+      ],
+      "fov": 36
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775370,
+      "ground": 6047286,
+      "intensity": 0.5
+    },
+    "key": {
+      "color": 16773340,
+      "intensity": 1.1,
+      "position": [
+        7,
+        11,
+        6
+      ]
+    },
+    "fill": {
+      "color": 12964064,
+      "intensity": 0.28,
+      "position": [
+        -7,
+        6,
+        4
+      ]
+    },
+    "points": [
+      {
+        "color": 16769712,
+        "intensity": 0.5,
+        "position": [
+          -1.35,
+          2.4,
+          -2.15
+        ],
+        "distance": 4.5,
+        "decay": 2
+      },
+      {
+        "color": 16769712,
+        "intensity": 0.4,
+        "position": [
+          2.55,
+          2.2,
+          1.35
+        ],
+        "distance": 3.4,
+        "decay": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "title": "Wine Cellar",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 9.6,
+      "depth": 8.0,
+      "height": 3.35
+    },
+    "notes": [
+      "Cool beamed wine cellar with brick walls, oak barrels on racks, diamond bottle bins, and a tasting table with glasses and an open bottle.",
+      "Tasting chairs face the table. A small service counter holds a corkscrew and decanter.",
+      "Not a brewery taproom and not a restaurant dining room."
+    ]
+  },
+  "anchors": {
+    "table": {
+      "x": 0.55,
+      "z": 0.35
+    },
+    "counter": {
+      "x": 2.8,
+      "z": 2.85
+    }
+  },
+  "walkways": [
+    {
+      "id": "taste_aisle",
+      "x": [
+        -0.35,
+        1.45
+      ],
+      "z": [
+        1.45,
+        2.35
+      ]
+    },
+    {
+      "id": "entry",
+      "x": [
+        -1.0,
+        1.0
+      ],
+      "z": [
+        2.9,
+        3.9
+      ]
+    }
+  ],
+  "assets": {
+    "square_table": {
+      "glb": "assets/square_table__7aaf2767b5f0.glb",
+      "targetHeight": 0.76
+    },
+    "dining_chair": {
+      "glb": "assets/dining_chair__5e1f7a56da4a.glb",
+      "targetHeight": 0.9
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.48
+    },
+    "jam_jar": {
+      "glb": "assets/jam_jar__4e43eb29aa14.glb",
+      "targetHeight": 0.18
+    },
+    "cup_mug": {
+      "glb": "assets/cup_mug__6da6f7f87b8d.glb",
+      "targetHeight": 0.12
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.28,
+      "tint": "#6a2430"
+    },
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.42
+    },
+    "bar_stool": {
+      "glb": "assets/bar_stool__319fcb56afe8.glb",
+      "targetHeight": 0.7
+    }
+  },
+  "instances": [
+    {
+      "id": "taste_table",
+      "kind": "square_table",
+      "position": [
+        0.55,
+        0,
+        0.35
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "chair_taste_n",
+      "kind": "dining_chair",
+      "position": [
+        0.55,
+        0,
+        1.15
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "chair_taste_s",
+      "kind": "dining_chair",
+      "position": [
+        0.55,
+        0,
+        -0.45
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_table",
+      "kind": "pendant_lamp",
+      "position": [
+        0.55,
+        2.35,
+        0.35
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_l",
+      "kind": "pendant_lamp",
+      "position": [
+        -2.4,
+        2.35,
+        -1.4
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_r",
+      "kind": "pendant_lamp",
+      "position": [
+        2.4,
+        2.35,
+        -1.4
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "jar_decanter",
+      "kind": "jam_jar",
+      "position": [
+        2.55,
+        0.92,
+        2.7
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "pot_corner",
+      "kind": "flowerpot",
+      "position": [
+        -4.35,
+        0,
+        3.5
+      ],
+      "rotationY": 0.5
+    },
+    {
+      "id": "shelf_counter",
+      "kind": "wall_shelf",
+      "position": [
+        2.8,
+        1.55,
+        3.85
+      ],
+      "rotationY": 3.1416
+    },
+    {
+      "id": "stool_counter",
+      "kind": "bar_stool",
+      "position": [
+        2.15,
+        0,
+        2.55
+      ],
+      "rotationY": 1.2
+    }
+  ],
+  "shell": {
+    "floorColor": "#6a4a32",
+    "wallColor": "#8a4a3a",
+    "woodColor": "#3a2418",
+    "ceilingColor": "#c4a888",
+    "clearColor": "#1c1814"
+  },
+  "camera": {
+    "fov": 44,
+    "position": [
+      3.15,
+      1.75,
+      2.95
+    ],
+    "target": [
+      -0.35,
+      1.0,
+      -0.7
+    ]
+  },
+  "cameraPresets": {
+    "corner": {
+      "position": [
+        -3.4,
+        1.72,
+        2.85
+      ],
+      "target": [
+        0.7,
+        1.0,
+        -0.55
+      ]
+    },
+    "close": {
+      "position": [
+        1.55,
+        1.28,
+        1.7
+      ],
+      "target": [
+        0.55,
+        0.95,
+        0.25
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16770400,
+      "ground": 5451830,
+      "intensity": 0.4
+    },
+    "key": {
+      "color": 16767820,
+      "intensity": 0.95,
+      "position": [
+        1.4,
+        2.85,
+        1.4
+      ],
+      "target": [
+        0,
+        0.4,
+        0
+      ],
+      "shadowSpan": 8
+    },
+    "fill": {
+      "color": 10053171,
+      "intensity": 0.22,
+      "position": [
+        -2.8,
+        2.4,
+        1.6
+      ]
+    },
+    "points": [
+      {
+        "color": 16764000,
+        "intensity": 0.55,
+        "position": [
+          0.55,
+          2.15,
+          0.35
+        ],
+        "distance": 4,
+        "decay": 2
+      },
+      {
+        "color": 16764000,
+        "intensity": 0.4,
+        "position": [
+          -2.4,
+          2.15,
+          -1.4
+        ],
+        "distance": 4,
+        "decay": 2
+      },
+      {
+        "color": 16764000,
+        "intensity": 0.4,
+        "position": [
+          2.4,
+          2.15,
+          -1.4
+        ],
+        "distance": 4,
+        "decay": 2
+      }
+    ]
+  }
+}

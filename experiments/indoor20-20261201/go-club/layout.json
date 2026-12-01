@@ -1,0 +1,331 @@
+{
+  "meta": {
+    "title": "Go Club",
+    "units": "metres",
+    "style": "Toon hard",
+    "room": {
+      "width": 9.4,
+      "depth": 7.6,
+      "height": 3.35
+    },
+    "notes": [
+      "Quiet Go club with six low square tables, each carrying a wooden 19×19 go board and paired stone bowls, plus floor cushions, a kifu wall and demonstration board, a tea side table, and 围棋 / GO CLUB signage.",
+      "Not a chess club and not a mahjong parlor."
+    ]
+  },
+  "anchors": {
+    "tables": [
+      {
+        "x": -2.55,
+        "z": -2.05
+      },
+      {
+        "x": -2.55,
+        "z": 0.15
+      },
+      {
+        "x": -2.55,
+        "z": 2.25
+      },
+      {
+        "x": 2.55,
+        "z": -2.05
+      },
+      {
+        "x": 2.55,
+        "z": 0.15
+      },
+      {
+        "x": 2.55,
+        "z": 2.25
+      }
+    ],
+    "closeBoard": {
+      "x": 2.55,
+      "z": -2.05
+    }
+  },
+  "walkways": [
+    {
+      "id": "center_aisle",
+      "x": [
+        -1.05,
+        1.05
+      ],
+      "z": [
+        -3.0,
+        2.55
+      ]
+    }
+  ],
+  "assets": {
+    "coffee_table": {
+      "glb": "assets/coffee_table__29a509d8be0b.glb",
+      "targetHeight": 0.4,
+      "tint": "#7a5130"
+    },
+    "cup_mug": {
+      "glb": "assets/cup_mug__6da6f7f87b8d.glb",
+      "targetHeight": 0.1
+    },
+    "thermos": {
+      "glb": "assets/thermos__c85ee7b8828b.glb",
+      "targetHeight": 0.28
+    },
+    "pendant_lamp": {
+      "glb": "assets/pendant_lamp__1b528c6ab04e.glb",
+      "targetHeight": 0.42
+    },
+    "flowerpot": {
+      "glb": "assets/flowerpot__4a270f247734.glb",
+      "targetHeight": 0.26,
+      "tint": "#7a4a32"
+    },
+    "wall_shelf": {
+      "glb": "assets/wall_shelf__8732f5e14a30.glb",
+      "targetHeight": 0.4
+    },
+    "display_bookcase": {
+      "glb": "assets/display_bookcase__b68cc93dc444.glb",
+      "targetHeight": 1.55,
+      "tint": "#6a4630"
+    }
+  },
+  "instances": [
+    {
+      "id": "tea_table",
+      "kind": "coffee_table",
+      "position": [
+        0.0,
+        0.0,
+        2.78
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "tea_thermos",
+      "kind": "thermos",
+      "position": [
+        0.12,
+        0.4,
+        2.78
+      ],
+      "rotationY": 0.3
+    },
+    {
+      "id": "tea_cup_1",
+      "kind": "cup_mug",
+      "position": [
+        -0.16,
+        0.4,
+        2.7
+      ],
+      "rotationY": 0.4
+    },
+    {
+      "id": "tea_cup_2",
+      "kind": "cup_mug",
+      "position": [
+        -0.02,
+        0.4,
+        2.92
+      ],
+      "rotationY": -0.5
+    },
+    {
+      "id": "kifu_case",
+      "kind": "display_bookcase",
+      "position": [
+        -4.15,
+        0.0,
+        -3.25
+      ],
+      "rotationY": 0.0
+    },
+    {
+      "id": "corner_plant",
+      "kind": "flowerpot",
+      "position": [
+        4.15,
+        0.0,
+        3.25
+      ],
+      "rotationY": 0.5
+    },
+    {
+      "id": "shelf_side",
+      "kind": "wall_shelf",
+      "position": [
+        4.52,
+        1.45,
+        -2.4
+      ],
+      "rotationY": -1.5708
+    },
+    {
+      "id": "pendant_l",
+      "kind": "pendant_lamp",
+      "position": [
+        -2.55,
+        2.55,
+        0.15
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_r",
+      "kind": "pendant_lamp",
+      "position": [
+        2.55,
+        2.55,
+        0.15
+      ],
+      "rotationY": 0
+    },
+    {
+      "id": "pendant_c",
+      "kind": "pendant_lamp",
+      "position": [
+        0.0,
+        2.55,
+        3.05
+      ],
+      "rotationY": 0
+    }
+  ],
+  "shell": {
+    "floorColor": "#c4a07a",
+    "wallColor": "#efe6d6",
+    "woodColor": "#5a3a24",
+    "ceilingColor": "#f4eee4",
+    "clearColor": "#1c1814"
+  },
+  "camera": {
+    "fov": 46,
+    "position": [
+      3.15,
+      1.85,
+      3.05
+    ],
+    "target": [
+      -0.2,
+      0.9,
+      -0.8
+    ]
+  },
+  "cameraPresets": {
+    "corner": {
+      "position": [
+        -3.85,
+        1.9,
+        3.15
+      ],
+      "target": [
+        0.55,
+        0.95,
+        -0.9
+      ]
+    },
+    "close": {
+      "position": [
+        2.55,
+        1.12,
+        -0.82
+      ],
+      "target": [
+        2.55,
+        0.36,
+        -2.05
+      ]
+    }
+  },
+  "lights": {
+    "hemi": {
+      "sky": 16775370,
+      "ground": 6908262,
+      "intensity": 0.55
+    },
+    "key": {
+      "color": 16773340,
+      "intensity": 1.05,
+      "position": [
+        1.4,
+        2.85,
+        1.6
+      ],
+      "target": [
+        0,
+        0.2,
+        0
+      ],
+      "shadowSpan": 8
+    },
+    "fill": {
+      "color": 11919840,
+      "intensity": 0.3,
+      "position": [
+        -2.8,
+        2.6,
+        1.8
+      ]
+    },
+    "points": [
+      {
+        "color": 16770976,
+        "intensity": 0.4,
+        "position": [
+          -2.55,
+          2.45,
+          -2.05
+        ],
+        "distance": 4.5,
+        "decay": 2
+      },
+      {
+        "color": 16770976,
+        "intensity": 0.4,
+        "position": [
+          2.55,
+          2.45,
+          -2.05
+        ],
+        "distance": 4.5,
+        "decay": 2
+      },
+      {
+        "color": 16770976,
+        "intensity": 0.38,
+        "position": [
+          -2.55,
+          2.45,
+          2.25
+        ],
+        "distance": 4.5,
+        "decay": 2
+      },
+      {
+        "color": 16770976,
+        "intensity": 0.38,
+        "position": [
+          2.55,
+          2.45,
+          2.25
+        ],
+        "distance": 4.5,
+        "decay": 2
+      }
+    ]
+  },
+  "acceptance": {
+    "shots": [
+      "toon default",
+      "toon corner",
+      "toon close",
+      "unlit default"
+    ],
+    "must_read": [
+      "Six low tables with readable 19×19 go boards and stone bowls, cushions, kifu / demo board, tea table, 围棋 signage.",
+      "Enclosed ceiling. Close camera reads the grid. All cameras stand inside under the ceiling."
+    ]
+  }
+}
