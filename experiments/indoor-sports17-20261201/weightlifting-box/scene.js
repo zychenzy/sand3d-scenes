@@ -74,19 +74,34 @@ function frontWall(g, layout) {
   noShadow(addBox(g, 1.22, 0.56, 0.03, toon('#ffffff', { map: timer, emissive: '#441810', emissiveIntensity: 0.35 }), 0, 2.45, z + 0.09), false);
 }
 
-function plate(g, r, t, color, x, y, z, rotY = 0) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, t, 24), toon(color));
-  m.rotation.z = Math.PI / 2;
-  m.rotation.y = rotY;
-  m.position.set(x, y, z);
-  m.castShadow = true; m.receiveShadow = true;
-  g.add(m);
-  // hub
-  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, t + 0.01, 12), chrome());
-  hub.rotation.z = Math.PI / 2;
-  hub.position.set(x, y, z);
-  g.add(hub);
-  return m;
+function plate(g, r, t, color, x, y, z, axis = 'x') {
+  // True circular bumper: CylinderGeometry(r, r, thickness, 32) at uniform scale.
+  // axis 'x' = coaxial with a barbell sleeve; 'z' = coaxial with a plate-tree peg.
+  const grp = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r, t, 32), toon(color));
+  body.castShadow = true;
+  body.receiveShadow = true;
+  grp.add(body);
+  // Subtle face rims so stacked discs read as separate round plates, not a fused capsule.
+  const rimT = Math.min(0.007, t * 0.2);
+  const rimMat = toon(color);
+  for (const side of [1, -1]) {
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.003, r - 0.004, rimT, 32), rimMat);
+    rim.position.y = side * (t / 2 - rimT * 0.35);
+    rim.castShadow = true;
+    rim.receiveShadow = true;
+    grp.add(rim);
+  }
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, t + 0.006, 20), steel());
+  grp.add(collar);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, t + 0.012, 20), chrome());
+  grp.add(hub);
+  if (axis === 'z') grp.rotation.x = Math.PI / 2;
+  else grp.rotation.z = Math.PI / 2;
+  grp.position.set(x, y, z);
+  grp.scale.set(1, 1, 1);
+  g.add(grp);
+  return grp;
 }
 
 function barbell(g, x, y, z, rotY, load) {
@@ -99,8 +114,8 @@ function barbell(g, x, y, z, rotY, load) {
   addCylX(grp, 0.016, 0.04, steelDark(), 0.42, 0, 0, 8);
   let ox = 0.78;
   for (const p of load) {
-    plate(grp, p.r, p.t, p.c, ox, 0, 0);
-    plate(grp, p.r, p.t, p.c, -ox, 0, 0);
+    plate(grp, p.r, p.t, p.c, ox, 0, 0, 'x');
+    plate(grp, p.r, p.t, p.c, -ox, 0, 0, 'x');
     ox += p.t + 0.01;
   }
   // collars
@@ -152,17 +167,24 @@ function plateTree(g, x, z, rotY = 0) {
   const grp = new THREE.Group();
   addBox(grp, 0.4, 0.06, 0.7, steelDark(), 0, 0.05, 0);
   addCyl(grp, 0.03, 0.03, 1.15, steel(), 0, 0.62, 0, 10);
-  // horns
+  // Horns point along +Z; every bumper is a circular disc coaxial with its peg
+  // (never offset sideways, which fused silhouettes into ovals with a row of hubs).
   const horns = [
-    { y: 0.95, z: 0.18, r: 0.225, t: 0.05, c: IWF.red, n: 4 },
-    { y: 0.7, z: 0.18, r: 0.205, t: 0.045, c: IWF.blue, n: 3 },
-    { y: 0.48, z: 0.18, r: 0.185, t: 0.04, c: IWF.yellow, n: 3 },
-    { y: 0.28, z: 0.18, r: 0.16, t: 0.035, c: IWF.green, n: 3 },
+    { y: 0.95, r: 0.225, t: 0.05, c: IWF.red, n: 4 },
+    { y: 0.7, r: 0.205, t: 0.045, c: IWF.blue, n: 3 },
+    { y: 0.48, r: 0.185, t: 0.04, c: IWF.yellow, n: 3 },
+    { y: 0.28, r: 0.16, t: 0.035, c: IWF.green, n: 3 },
   ];
+  const gap = 0.014;
+  const first = 0.08;
   for (const h of horns) {
-    addCylZ(grp, 0.018, 0.28, chrome(), 0, h.y, h.z * 0.3, 8);
+    const stack = h.n * h.t + (h.n - 1) * gap;
+    const tip = first + stack + 0.045;
+    const hornLen = tip + 0.02;
+    addCylZ(grp, 0.018, hornLen, chrome(), 0, h.y, hornLen / 2 - 0.02, 12);
     for (let i = 0; i < h.n; i++) {
-      plate(grp, h.r, h.t, h.c, 0, h.y, 0.12 + i * (h.t + 0.008));
+      const pz = first + h.t / 2 + i * (h.t + gap);
+      plate(grp, h.r, h.t, h.c, 0, h.y, pz, 'z');
     }
   }
   grp.position.set(x, 0, z);
